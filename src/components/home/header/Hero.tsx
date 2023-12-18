@@ -1,0 +1,40 @@
+import React from 'react';
+import Image from "next/image";
+import heroImage from "../../../assets/building.jpg"
+import logo from "../../../assets/logopng.png"
+import semilogopng from "../../../assets/semilogopng.png"
+import Link from "next/link";
+import {Button} from "@mui/material";
+
+export default function Hero() {
+    return (
+        <div className={"relative"}>
+            <Image src={heroImage} alt={"hero image"} style={{height: "90vh", objectFit: "cover",}}/>
+            <div className={"absolute top-0 left-0 w-full h-full bg-[rgba(0,0,0,0.4)]"}></div>
+            <div className={"absolute top-0 left-0 w-full  bg-[rgba(0,0,0,0.4)]"}>
+                <nav className={"flex justify-around p-3 items-center gap-x-[40%]"}>
+                    <div><Image src={semilogopng} alt={"logo"} width={100}/></div>
+                    <ul className={"flex gap-5 text-white"}>
+                        <li><Link href={"#"}>خدمات ها</Link></li>
+                        <li><Link href={"#"}>بلاگ</Link></li>
+                        <li><Link href={"#"}>موقعیت مکانی</Link></li>
+                        <li><Link href={"#"}>درباره ما</Link></li>
+                        <li><Link href={"#"}>تماس با ما</Link></li>
+                    </ul>
+                </nav>
+            </div>
+            <div className={"absolute right-[10%] top-1/3 w-1/3 p-5 text-white flex flex-col gap-5"}>
+                <h1 className={"text-3xl"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ</h1>
+                <p className={"text-md"}> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از
+                    طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط
+                    فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در
+                    شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت
+                    بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در
+                    این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و
+                    زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا
+                    مورد استفاده قرار گیرد.</p>
+                <Button variant={"contained"} className={"rounded-full w-fit font-bold bg-[#1976d2]"} >دریافت نوبت</Button>
+            </div>
+        </div>
+    );
+}
