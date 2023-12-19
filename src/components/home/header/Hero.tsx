@@ -5,15 +5,15 @@ import logo from "../../../assets/logopng.png"
 import semilogopng from "../../../assets/semilogopng.png"
 import Link from "next/link";
 import {Button} from "@mui/material";
-
+import bimesalamat from "../../../assets/trustedby/bime-salamat.svg"
 export default function Hero() {
     return (
         <div className={"relative"}>
-            <Image src={heroImage} alt={"hero image"} style={{height: "90vh", objectFit: "cover",}}/>
+            <Image src={heroImage} alt={"hero image"} style={{height: "100vh", objectFit: "cover",}}/>
             <div className={"absolute top-0 left-0 w-full h-full bg-[rgba(0,0,0,0.4)]"}></div>
             <div className={"absolute top-0 left-0 w-full  bg-[rgba(0,0,0,0.4)]"}>
                 <nav className={"flex justify-around p-3 items-center gap-x-[40%]"}>
-                    <div><Image src={semilogopng} alt={"logo"} width={100}/></div>
+                    <div><Image src={semilogopng} alt={"logo"} width={50}/></div>
                     <ul className={"flex gap-5 text-white"}>
                         <li><Link href={"#"}>خدمات ها</Link></li>
                         <li><Link href={"#"}>بلاگ</Link></li>
@@ -23,7 +23,7 @@ export default function Hero() {
                     </ul>
                 </nav>
             </div>
-            <div className={"absolute right-[10%] top-1/3 w-1/3 p-5 text-white flex flex-col gap-5"}>
+            <div className={"absolute right-[10%] top-[20%] w-1/3 p-5 text-white flex flex-col gap-5"}>
                 <h1 className={"text-3xl"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ</h1>
                 <p className={"text-md"}> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از
                     طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط
@@ -34,6 +34,25 @@ export default function Hero() {
                     زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا
                     مورد استفاده قرار گیرد.</p>
                 <Button variant={"contained"} className={"rounded-full w-fit font-bold bg-[#1976d2]"} >دریافت نوبت</Button>
+            </div>
+            <div className={"absolute right-[10%] bottom-0 px-5"}>
+                <h2 className={"text-white"}>شرکت ها و سازمان هایی که به ما اعتماد کردند : </h2>
+                <div className={"flex items-center gap-5"}>
+                    <Image src={bimesalamat} alt={""}  style={{
+                        width:"200px",
+                        height:"200px"
+                    }}/>
+                    <Image src={bimesalamat} alt={""}  style={{
+                        width:"200px",
+                        height:"200px"
+                    }}/><Image src={bimesalamat} alt={""}  style={{
+                        width:"200px",
+                        height:"200px"
+                    }}/><Image src={bimesalamat} alt={""}  style={{
+                        width:"200px",
+                        height:"200px"
+                    }}/>
+                </div>
             </div>
         </div>
     );
