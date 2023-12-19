@@ -2,9 +2,9 @@ import React from 'react';
 
 export default function Statistics() {
     return (
-        <div className={"w-full h-4/6 flex justify-around pt-32 gap-5"}>
+        <div className={"w-full h-[300px] flex justify-around items-center  gap-5"}>
             <div className={"w-fit flex flex-col items-center gap-3"}>
-                <strong>10</strong>
+                <strong className={"text-4xl"}>10</strong>
                 <p>دپارتمان های تخصصی </p>
                 <div className={"flex relative items-center w-full"}>
                     <div
@@ -13,7 +13,7 @@ export default function Statistics() {
                 </div>
             </div>
             <div className={"w-fit flex flex-col items-center gap-3"}>
-                <strong>+5000</strong>
+                <strong className={"text-4xl"}>+5000</strong>
                 <p>عملیات جراحی موفق </p>
                 <div className={"flex relative items-center w-full"}>
                     <div
@@ -22,7 +22,7 @@ export default function Statistics() {
                 </div>
             </div>
             <div className={"w-fit flex flex-col items-center gap-3"}>
-                <strong>25</strong>
+                <strong className={"text-4xl"}>25</strong>
                 <p>سال های فعالیت </p>
                 <div className={"flex relative items-center w-full"}>
                     <div
@@ -31,7 +31,7 @@ export default function Statistics() {
                 </div>
             </div>
             <div className={"w-fit flex flex-col items-center gap-3"}>
-                <strong>+200</strong>
+                <strong className={"text-4xl"}>+200</strong>
                 <p>برنامه اطلاع رسانی جامعه </p>
                 <div className={"flex relative items-center w-full"}>
                     <div
