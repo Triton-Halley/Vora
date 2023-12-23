@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from "next/image";
 import heroImage from "../../../assets/building.jpg"
-import logo from "../../../assets/logopng.png"
+import "@/app/globals.css"
 import semilogopng from "../../../assets/semilogopng.png"
 import Link from "next/link";
 import {Button} from "@mui/material";
@@ -23,7 +23,7 @@ export default function Hero() {
                     </ul>
                 </nav>
             </div>
-            <div className={"absolute right-[10%] top-[20%] w-1/3 p-5 text-white flex flex-col gap-5"}>
+            <div className={"absolute right-[10%] top-[20%] w-1/3 p-5 text-white flex flex-col gap-5 Button"}>
                 <h1 className={"text-3xl"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ</h1>
                 <p className={"text-md"}> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از
                     طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط
@@ -33,7 +33,7 @@ export default function Hero() {
                     این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و
                     زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا
                     مورد استفاده قرار گیرد.</p>
-                <Button variant={"contained"} className={"rounded-full w-fit font-bold bg-[#1976d2]"} >دریافت نوبت</Button>
+                <Button variant={"contained"} className={"rounded-full w-fit font-bold bg-[#5c54a0]"} >دریافت نوبت</Button>
             </div>
             <div className={"absolute right-[10%] bottom-0 px-5"}>
                 <h2 className={"text-white"}>شرکت ها و سازمان هایی که به ما اعتماد کردند : </h2>

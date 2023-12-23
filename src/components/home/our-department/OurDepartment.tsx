@@ -25,7 +25,7 @@ export default function OurDepartment() {
         })
     }, [])
     return (
-        <div className={"w-full flex flex-col items-center justify-center"}>
+        <div className={"w-full h-[500px] flex flex-col items-center "}>
             <strong className={"text-3xl"}>دپارتمان های ما</strong>
             <div className={"w-10/12 flex items-center justify-center pt-10"}>
                 {openDepartment.map((dep) => {

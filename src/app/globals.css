@@ -10,7 +10,7 @@
     font-display: swap;
 }
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -20,5 +20,25 @@
 
 body {
     font-family: Vazirmatn, serif !important;
-    height: 2000px;
+
+    background-color: #F5F4FA;
+}
+
+.initiator-bg {
+    background: rgb(239,238,247);
+    background: linear-gradient(180deg, rgba(239,238,247,1) 75%, rgba(245,244,250,1) 100%);
+}
+.image-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-gap: 1rem;
+    padding: 1rem;
+    position: relative;
+}
+.TextField-rounded fieldset {
+    border-radius: 8px;
+}
+
+.Button:hover button{
+    background-color: #5c54a0;
 }
