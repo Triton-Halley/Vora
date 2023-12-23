@@ -11,7 +11,7 @@ export default function EmployeeAndInitiator() {
         <div className={"w-full mb-10 flex justify-center"}>
             <div className={"w-10/12  flex items-center gap-10 flex-col initiator-bg rounded-lg"}>
                 <StatisticsInitiator/>
-                <div className={"w-10/12 shadow-lg rounded-lg bg-[#efeef7]"}>
+                <div className={"w-10/12 shadow-over-element rounded-lg bg-[#efeef7]"}>
                     <div className={"w-full flex justify-center flex-col gap-10 items-center p-10"}>
                         <strong className={"text-4xl"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم</strong>
                         <div className={"flex w-full justify-around"}>
@@ -24,8 +24,8 @@ export default function EmployeeAndInitiator() {
                         <strong className={"text-3xl"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
                             چاپ</strong>
                         <div className={"grid grid-cols-12 gap-5 justify-center"}>
-                            {Array.from({length: 30}).map(() => {
-                                return <Avatar img={person2}/>
+                            {Array.from({length: 30}).map((_,i) => {
+                                return <Avatar key={i} img={person2}/>
                             })}
                         </div>
                         <p className={"text-xl font-semibold w-1/2 text-center"}> لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است</p>

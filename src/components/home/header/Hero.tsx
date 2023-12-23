@@ -4,7 +4,7 @@ import heroImage from "../../../assets/building.jpg"
 import "@/app/globals.css"
 import semilogopng from "../../../assets/semilogopng.png"
 import Link from "next/link";
-import {Button} from "@mui/material";
+// import {Button} from "@mui/material";
 import bimesalamat from "../../../assets/trustedby/bime-salamat.svg"
 export default function Hero() {
     return (
@@ -14,13 +14,15 @@ export default function Hero() {
             <div className={"absolute top-0 left-0 w-full  bg-[rgba(0,0,0,0.4)]"}>
                 <nav className={"flex justify-around p-3 items-center gap-x-[40%]"}>
                     <div><Image src={semilogopng} alt={"logo"} width={50}/></div>
-                    <ul className={"flex gap-5 text-white"}>
+                    <ul className={"flex gap-5 text-white items-center"}>
                         <li><Link href={"#"}>خدمات ها</Link></li>
                         <li><Link href={"#"}>بلاگ</Link></li>
                         <li><Link href={"#"}>موقعیت مکانی</Link></li>
                         <li><Link href={"#"}>درباره ما</Link></li>
                         <li><Link href={"#"}>تماس با ما</Link></li>
+                        <Link href={"/signin"} className={"bg-primary rounded px-4 py-1"}>ورود</Link>
                     </ul>
+
                 </nav>
             </div>
             <div className={"absolute right-[10%] top-[20%] w-1/3 p-5 text-white flex flex-col gap-5 Button"}>
@@ -33,7 +35,7 @@ export default function Hero() {
                     این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و
                     زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا
                     مورد استفاده قرار گیرد.</p>
-                <Button variant={"contained"} className={"rounded-full w-fit font-bold bg-[#5c54a0]"} >دریافت نوبت</Button>
+                {/*<Button variant={"contained"} className={"rounded-full w-fit font-bold bg-[#5c54a0]"} >دریافت نوبت</Button>*/}
             </div>
             <div className={"absolute right-[10%] bottom-0 px-5"}>
                 <h2 className={"text-white"}>شرکت ها و سازمان هایی که به ما اعتماد کردند : </h2>

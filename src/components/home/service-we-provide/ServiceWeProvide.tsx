@@ -45,8 +45,8 @@ export default function ServiceWeProvide() {
                    <div className={"text-gray-500"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است</div>
                </div>
                <div className={"w-full grid grid-cols-3 gap-10"}>
-                   {s.map(service => {
-                       return <Service img={service.img} description={service.description} title={service.title}/>
+                   {s.map((service,i) => {
+                       return <Service key={i} img={service.img} description={service.description} title={service.title}/>
                    })}
                </div>
            </div>
