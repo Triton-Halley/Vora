@@ -1,5 +1,6 @@
 "use client";
 import React, {useRef, useState} from 'react';
+import { useRouter } from 'next/navigation'
 import Image from "next/image";
 import heroImage from "@/assets/building.jpg"
 import {Box, FormControl, FormLabel, Input, Button} from "@mui/joy";
@@ -11,17 +12,23 @@ export default function Login() {
     const username = useRef<HTMLInputElement | null>(null);
     const password = useRef<HTMLInputElement | null>(null);
     const [showPassword, setShowPassword] = useState<boolean>(false);
-
-
+    const router = useRouter()
+    const [loading,setLoading] = useState(false)
 
 
     async function onSubmit(){
+        setLoading(true)
         const result = await  signIn("credentials" , {
             redirect:false,
             username:username.current?.value,
             password:password.current?.value
         })
-        console.log(result);
+        setLoading(false)
+        if(result){
+            if(result.ok){
+                router.push("/dashboard")
+            }
+        }
     }
 
     return (
@@ -58,7 +65,7 @@ export default function Login() {
                         </Box>
                         <Box className={"w-full flex justify-center"}>
                             <Button variant={"solid"} size={"lg"}
-                                    className={"bg-primary hover:bg-[#403b70] duration-300 hover:scale-105 transition-all w-36"} onClick={onSubmit}>ورود</Button>
+                                    className={"bg-primary hover:bg-[#403b70] duration-300 hover:scale-105 transition-all w-36"} onClick={onSubmit}>{loading ? "loading ... " :"ورود"}</Button>
                         </Box>
                     </div>
                 </div>

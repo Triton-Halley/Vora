@@ -20,11 +20,9 @@ const handler = NextAuth({
                         throw new Error("username and password is empty");
 
                     }
-                    const hashed_password = hashString(credentials.password)
                     const user = await findUserByUsername(credentials.username);
                     if (user) {
-                        console.log("user :" , comapre(hashed_password,user.password) , hashed_password,user.password)
-                        if (comapre(hashed_password,user.password)) {
+                        if (comapre(credentials.password,user.password)) {
                             return {username: user.username, password: credentials.password}
                         }
                         // wrong password
