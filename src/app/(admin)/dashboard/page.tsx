@@ -6,19 +6,22 @@ import {useRouter} from "next/navigation";
 const Page = () => {
     const {status} = useSession();
     const router = useRouter();
-    if(status === "unauthenticated"){
-        router.push("/signin")
-    }
-    if(status === "loading"){
+
+    if (status === "loading") {
         return <div>
             Loading ...
         </div>
+    } else if (status === "unauthenticated") {
+        router.push("/signin")
+        // return ;
+    } else {
+        return (
+            <div>
+                dashboard
+            </div>
+        );
     }
-    return (
-        <div>
-           dashboard
-        </div>
-    );
+
 };
 
 export default Page;
