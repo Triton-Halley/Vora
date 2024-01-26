@@ -6,10 +6,11 @@ import semilogopng from "../../../assets/semilogopng.png"
 import Link from "next/link";
 // import {Button} from "@mui/material";
 import bimesalamat from "../../../assets/trustedby/bime-salamat.svg"
+import {Button} from "@mui/joy";
 export default function Hero() {
     return (
         <div className={"relative"}>
-            <Image src={heroImage} alt={"hero image"} style={{height: "100vh", objectFit: "cover",}}/>
+            <Image src={heroImage} alt={"hero image"} style={{height: "100vh", objectFit: "cover", width:"100vw"}}/>
             <div className={"absolute top-0 left-0 w-full h-full bg-[rgba(0,0,0,0.4)]"}></div>
             <div className={"absolute top-0 left-0 w-full  bg-[rgba(0,0,0,0.4)]"}>
                 <nav className={"flex justify-around p-3 items-center gap-x-[40%]"}>
@@ -35,7 +36,7 @@ export default function Hero() {
                     این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و
                     زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا
                     مورد استفاده قرار گیرد.</p>
-                {/*<Button variant={"contained"} className={"rounded-full w-fit font-bold bg-[#5c54a0]"} >دریافت نوبت</Button>*/}
+                <Button variant={"solid"} className={"rounded-full w-fit font-bold bg-[#5c54a0]"} >دریافت نوبت</Button>
             </div>
             <div className={"absolute right-[10%] bottom-0 px-5"}>
                 <h2 className={"text-white"}>شرکت ها و سازمان هایی که به ما اعتماد کردند : </h2>

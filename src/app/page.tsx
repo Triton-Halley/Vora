@@ -1,4 +1,3 @@
-"use client"
 import Image from 'next/image'
 import Hero from "@/components/home/header/Hero";
 import Statistics from "@/components/home/statis/Statistics";
@@ -8,7 +7,11 @@ import AffordablePrices from "@/components/home/affordable-prices/AffordablePric
 import EmployeeAndInitiator from "@/components/home/hospital-initiator-employee/EmployeeAndInitiator";
 import Footer from "@/components/home/footer/Footer";
 
+
 export default function Home() {
+
+
+
     return (
         <>
             <Hero/>

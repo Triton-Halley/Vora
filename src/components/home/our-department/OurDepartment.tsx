@@ -1,3 +1,4 @@
+"use client";
 import React, {useCallback, useState} from 'react';
 import Department from "@/components/home/our-department/Department";
 import departmentImage from "@/assets/departmentCover.jpg"

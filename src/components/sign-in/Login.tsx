@@ -1,12 +1,29 @@
 "use client";
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import Image from "next/image";
 import heroImage from "@/assets/building.jpg"
 import {Box, FormControl, FormLabel, Input, Button} from "@mui/joy";
+import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
+import VisibilityOffRoundedIcon from '@mui/icons-material/VisibilityOffRounded';
+import {signIn} from "next-auth/react";
 
 export default function Login() {
-    const username = useRef<HTMLInputElement>();
-    const password = useRef<HTMLInputElement>();
+    const username = useRef<HTMLInputElement | null>(null);
+    const password = useRef<HTMLInputElement | null>(null);
+    const [showPassword, setShowPassword] = useState<boolean>(false);
+
+
+
+
+    async function onSubmit(){
+        const result = await  signIn("credentials" , {
+            redirect:false,
+            username:username.current?.value,
+            password:password.current?.value
+        })
+        console.log(result);
+    }
+
     return (
         <div className={"w-full flex justify-center items-center h-screen relative"}>
             <Image src={heroImage} alt={"background"} className={"blur-sm"} style={{
@@ -15,20 +32,36 @@ export default function Login() {
                 height: "100%"
             }}/>
             <div
-                className={"absolute rounded flex justify-center flex-col items-center w-6/12 bg-background-overlay h-3/6 TextField-rounded"}>
-                <FormControl>
-                    <Box>
-                        <FormLabel className={"text-white"}>نام کاربری</FormLabel>
-                        <Input/>
-                    </Box>
-                    <Box>
-                        <FormLabel className={"text-white"}>رمزعبور</FormLabel>
-                        <Input/>
-                    </Box>
-                    <Box>
-                        <Button variant={"soft"}>ورود</Button>
-                    </Box>
-                </FormControl>
+                className={"absolute flex justify-center flex-col items-center w-6/12 bg-background-overlay h-3/6 TextField-rounded rounded-xl"}>
+                <div className={"w-6/12 bg-background p-10 rounded-xl text-black"}>
+                    <div className={"flex justify-center w-full text-2xl font-semibold my-5"}><h1>ورود</h1></div>
+                    <div className={"flex flex-col gap-5"}>
+                        <Box className={"flex flex-col gap-2"}>
+                            <FormLabel className={" text-xl"}>نام کاربری</FormLabel>
+                            <Input size={"lg"} slotProps={{
+                                input: {
+                                    ref: username
+                                }
+                            }}/>
+                        </Box>
+                        <Box className={"flex flex-col gap-2"}>
+                            <FormLabel className={"text-xl"}>رمز عبور</FormLabel>
+                            <Input size={"lg"} type={showPassword ? "text" : "password"} slotProps={{
+                                input: {
+                                    ref: password
+                                }
+                            }} endDecorator={<>
+                                <Box className={"bg-transparent cursor-pointer flex flex-col justify-center items-center"} onClick={()=>setShowPassword((p)=>!p)}>
+                                    {showPassword ? <VisibilityOffRoundedIcon/> : <VisibilityRoundedIcon/>}
+                                </Box>
+                            </>}/>
+                        </Box>
+                        <Box className={"w-full flex justify-center"}>
+                            <Button variant={"solid"} size={"lg"}
+                                    className={"bg-primary hover:bg-[#403b70] duration-300 hover:scale-105 transition-all w-36"} onClick={onSubmit}>ورود</Button>
+                        </Box>
+                    </div>
+                </div>
             </div>
         </div>
     );
