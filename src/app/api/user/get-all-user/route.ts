@@ -1,11 +1,27 @@
-import {fetch_users, create_users} from "../../../../services/database/dbService"
-import {NextApiRequest, NextApiResponse} from "next";
+import { fetch_users, create_users } from "../../../../services/database/dbService"
+import { NextApiRequest, NextApiResponse } from "next";
+import { getServerSession } from "next-auth";
+import { authOption } from "@/app/api/auth/[...nextauth]/route"
+const handler = async (request: NextApiRequest, response: NextApiResponse) => {
+    const session = await getServerSession(authOption);
+    if (session) {
+        console.log(session)
+        return new Response("you are signed in", {
+            status: 200
+        })
+    } else {
+        return new Response("", {
+            status: 401
+        })
+    }
 
-const handler = async (request: NextApiRequest) => {
+
+
+
     try {
         const created_user = await fetch_users()
         return new Response(JSON.stringify(created_user), {
-            status:200,
+            status: 200,
         })
         // return Response.json(created_user)
 
@@ -17,4 +33,4 @@ const handler = async (request: NextApiRequest) => {
 }
 
 
-export {handler as GET}
+export { handler as GET }

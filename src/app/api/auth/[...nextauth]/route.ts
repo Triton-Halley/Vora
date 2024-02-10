@@ -1,7 +1,7 @@
-import NextAuth, {AuthOptions, RequestInternal, Session, User} from "next-auth"
+import NextAuth, { AuthOptions, RequestInternal, Session, User } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
-import {comapre, hashString} from "@/services/security/hashing";
-import {findUserByUsername} from "@/services/database/dbService";
+import { comapre, hashString } from "@/services/security/hashing";
+import { findUserByUsername } from "@/services/database/dbService";
 
 const handler = NextAuth({
     providers: [
@@ -10,8 +10,8 @@ const handler = NextAuth({
             id: "credentials",
             name: "credentials",
             credentials: {
-                username: {label: "username", type: "text",},
-                password: {label: "password", type: "password"}
+                username: { label: "username", type: "text", },
+                password: { label: "password", type: "password" }
             },
             //@ts-ignore
             async authorize(credentials, req) {
@@ -22,8 +22,8 @@ const handler = NextAuth({
                     }
                     const user = await findUserByUsername(credentials.username);
                     if (user) {
-                        if (comapre(credentials.password,user.password)) {
-                            return {username: user.username, password: credentials.password}
+                        if (comapre(credentials.password, user.password)) {
+                            return { username: user.username, password: credentials.password }
                         }
                         // wrong password
                         throw new Error("Wrong Password")
@@ -58,20 +58,22 @@ const handler = NextAuth({
         debug(code, metadata) {
             console.log(code, metadata)
         }
-    },
-    callbacks: {
-        async jwt({token, user}) {
-            return {...token, ...user};
+    }, callbacks: {
+        async jwt({ token, user }) {
+            if (user) {
+                token.username = user?.username
+            }
+            return token;
         },
-        async session({session, token, user}) {
-            session.user = {...token} as { token: string, username: string };
+        async session({ session, token, user }) {
+            session.user.username = token.username
+            session.token = token
             return session;
         },
-        async signIn({credentials, user, profile, account, email}) {
+        async signIn({ credentials, user, profile, account, email }) {
             console.log("this is sign In callback", credentials)
             return true;
         }
     }
 })
-
-export {handler as POST, handler as GET}
+export { handler as POST, handler as GET, handler as authOption }
