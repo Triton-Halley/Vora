@@ -4,7 +4,7 @@ import { AdapterUser } from "next-auth/adapters"
 declare module "next-auth" {
     interface Session {
         user?: {
-            username: string;
+            username?: string;
         };
         token: JWT
     }
@@ -18,6 +18,7 @@ declare module "next-auth" {
 declare module "next-auth/jwt" {
     interface JWT {
         username: string;
+        user: User | AdapterUser
         iat: number;
         exp: number;
         jti: string

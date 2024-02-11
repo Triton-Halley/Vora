@@ -1,19 +1,25 @@
 import { fetch_users, create_users } from "../../../../services/database/dbService"
 import { NextApiRequest, NextApiResponse } from "next";
-import { getServerSession } from "next-auth";
-import { authOption } from "@/app/api/auth/[...nextauth]/route"
+import { getServerSession } from "next-auth/next"
+import { authOptions } from "@/app/api/auth/[...nextauth]/route"
+import { cookies, headers } from 'next/headers';
+
 const handler = async (request: NextApiRequest, response: NextApiResponse) => {
-    const session = await getServerSession(authOption);
-    if (session) {
-        console.log(session)
-        return new Response("you are signed in", {
-            status: 200
-        })
-    } else {
-        return new Response("", {
-            status: 401
-        })
-    }
+
+    const res = { getHeader() { }, setCookie() { }, setHeader() { } };
+
+    // @ts-ignore
+    // const session = await getServerSession(request, res, authOptions);
+    // if (session) {
+    //     console.log(session)
+    //     return new Response("you are signed in", {
+    //         status: 200
+    //     })
+    // } else {
+    //     return new Response("", {
+    //         status: 401
+    //     })
+    // }
 
 
 

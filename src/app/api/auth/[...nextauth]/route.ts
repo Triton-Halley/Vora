@@ -1,9 +1,9 @@
-import NextAuth, { AuthOptions, RequestInternal, Session, User } from "next-auth"
+import NextAuth, { AuthOptions, NextAuthOptions, RequestInternal, Session, User } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { comapre, hashString } from "@/services/security/hashing";
 import { findUserByUsername } from "@/services/database/dbService";
 
-const handler = NextAuth({
+const authOptions: NextAuthOptions = NextAuth({
     providers: [
         CredentialsProvider({
             type: "credentials",
@@ -61,14 +61,21 @@ const handler = NextAuth({
     }, callbacks: {
         async jwt({ token, user }) {
             if (user) {
-                token.username = user?.username
+                // token.username = user?.username
+                token.user = { ...user };
             }
-            return token;
+            return { ...token, user };
         },
         async session({ session, token, user }) {
-            session.user.username = token.username
+            if (session.user) {
+                session.user = token.user
+            }
+            // if (token?.user) {
+            //     session.user = token.user
+            //     sex
+            // }
             session.token = token
-            return session;
+            return { ...session, user };
         },
         async signIn({ credentials, user, profile, account, email }) {
             console.log("this is sign In callback", credentials)
@@ -76,4 +83,4 @@ const handler = NextAuth({
         }
     }
 })
-export { handler as POST, handler as GET, handler as authOption }
+export { authOptions as POST, authOptions as GET, authOptions }

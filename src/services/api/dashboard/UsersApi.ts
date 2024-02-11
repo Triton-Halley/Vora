@@ -1,11 +1,11 @@
-import axios, { AxiosRequestConfig } from "axios"
+import axios, { AxiosRequestConfig, AxiosResponse } from "axios"
 
 export default class UserApi {
     private constructor() {
 
     }
 
-    public static async getAllUser(requestOption?: AxiosRequestConfig) {
-        return axios.get("/api", requestOption)
+    public static async getAllUser<T>(requestOption?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+        return axios.get("/api/user/get-all-user", requestOption)
     }
 }
