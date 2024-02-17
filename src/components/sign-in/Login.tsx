@@ -1,31 +1,32 @@
 "use client";
-import React, {useRef, useState} from 'react';
+import React, { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation'
 import Image from "next/image";
 import heroImage from "@/assets/building.jpg"
-import {Box, FormControl, FormLabel, Input, Button} from "@mui/joy";
+import { Box, FormControl, FormLabel, Input, Button } from "@mui/joy";
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
 import VisibilityOffRoundedIcon from '@mui/icons-material/VisibilityOffRounded';
-import {signIn} from "next-auth/react";
+import { signIn } from "next-auth/react";
+import Navigation from '../navigation/Navigation';
 
 export default function Login() {
     const username = useRef<HTMLInputElement | null>(null);
     const password = useRef<HTMLInputElement | null>(null);
     const [showPassword, setShowPassword] = useState<boolean>(false);
     const router = useRouter()
-    const [loading,setLoading] = useState(false)
+    const [loading, setLoading] = useState(false)
 
 
-    async function onSubmit(){
+    async function onSubmit() {
         setLoading(true)
-        const result = await  signIn("credentials" , {
-            redirect:false,
-            username:username.current?.value,
-            password:password.current?.value
+        const result = await signIn("credentials", {
+            redirect: false,
+            username: username.current?.value,
+            password: password.current?.value
         })
         setLoading(false)
-        if(result){
-            if(result.ok){
+        if (result) {
+            if (result.ok) {
                 router.push("/dashboard")
             }
         }
@@ -37,7 +38,10 @@ export default function Login() {
                 objectFit: "cover",
                 width: "100%",
                 height: "100%"
-            }}/>
+            }} />
+            <div className='absolute z-50 top-0 w-full bg-[rgba(0,0,0,0.5)]'>
+                <Navigation />
+            </div>
             <div
                 className={"absolute flex justify-center flex-col items-center w-6/12 bg-background-overlay h-3/6 TextField-rounded rounded-xl"}>
                 <div className={"w-6/12 bg-background p-10 rounded-xl text-black"}>
@@ -49,7 +53,7 @@ export default function Login() {
                                 input: {
                                     ref: username
                                 }
-                            }}/>
+                            }} />
                         </Box>
                         <Box className={"flex flex-col gap-2"}>
                             <FormLabel className={"text-xl"}>رمز عبور</FormLabel>
@@ -58,14 +62,14 @@ export default function Login() {
                                     ref: password
                                 }
                             }} endDecorator={<>
-                                <Box className={"bg-transparent cursor-pointer flex flex-col justify-center items-center"} onClick={()=>setShowPassword((p)=>!p)}>
-                                    {showPassword ? <VisibilityOffRoundedIcon/> : <VisibilityRoundedIcon/>}
+                                <Box className={"bg-transparent cursor-pointer flex flex-col justify-center items-center"} onClick={() => setShowPassword((p) => !p)}>
+                                    {showPassword ? <VisibilityOffRoundedIcon /> : <VisibilityRoundedIcon />}
                                 </Box>
-                            </>}/>
+                            </>} />
                         </Box>
                         <Box className={"w-full flex justify-center"}>
                             <Button variant={"solid"} size={"lg"}
-                                    className={"bg-primary hover:bg-[#403b70] duration-300 hover:scale-105 transition-all w-36"} onClick={onSubmit}>{loading ? "loading ... " :"ورود"}</Button>
+                                className={"bg-primary hover:bg-[#403b70] duration-300 hover:scale-105 transition-all w-36"} onClick={onSubmit}>{loading ? "loading ... " : "ورود"}</Button>
                         </Box>
                     </div>
                 </div>
