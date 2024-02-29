@@ -1,9 +1,6 @@
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
-@import "react-quill/dist/quill.snow.css";
-@import "react-quill/dist/quill.core.css";
-@import "react-quill/dist/quill.bubble.css";
 
 @font-face {
     font-family: Vazirmatn FD NL;
@@ -19,6 +16,7 @@
     box-sizing: border-box;
     direction: rtl;
     font-family: Vazirmatn FD NL, serif !important;
+    font-size: 14px;
 }
 
 body {
