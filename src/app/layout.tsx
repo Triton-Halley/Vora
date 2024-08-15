@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import React from "react";
+import Footer from '@/components/footer/Footer';
 
 
 
@@ -16,7 +17,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fa">
-      <body >{children}</body>
+      <body >
+        {children}
+        <Footer />
+      </body>
     </html>
   )
 }
