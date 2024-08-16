@@ -2,7 +2,6 @@
 import React, {useCallback, useState} from 'react';
 import Department from "@/components/home/our-department/Department";
 import departmentImage from "@/assets/departmentCover.jpg"
-import {any} from "prop-types";
 
 export default function OurDepartment() {
     const [openDepartment, setOpenDepartment] = useState<any[]>(Array.from({length: 12}, (i, index) => {

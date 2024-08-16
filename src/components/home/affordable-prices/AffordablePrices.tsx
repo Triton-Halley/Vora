@@ -1,6 +1,15 @@
+"use client"
 import React from 'react';
 import AffordableList from "@/components/home/affordable-prices/AffordableList";
-
+import { Carousel } from "flowbite-react";
+import Image from 'next/image';
+import image1 from "@/assets/building.jpg"
+import image2 from "@/assets/departmentCover.jpg"
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, A11y } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 const a = [
     {
         title: "لورم ایپسوم متن ساختگی با تولید",
@@ -25,8 +34,7 @@ export default function AffordablePrices() {
                 <div className={"w-full flex justify-between h-[150px]"}>
                     <div className={"w-1/2"}>
                         <div className={"w-2/3"}>
-                            <strong className={"text-4xl"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت
-                                چاپ</strong>
+                            <strong className={"text-4xl"}>گزارش پیشرفت پروژه</strong>
                         </div>
                     </div>
                     <div className={"w-1/2"}>
@@ -41,12 +49,29 @@ export default function AffordablePrices() {
                 <div className={"w-full flex items-center"}>
                     <div className={"w-1/2"}>
                         <div
-                            className={"w-8/12 h-[400px] rounded-2xl bg-white shadow-2xl flex justify-center items-center"}>VIDEO
+                            className={"w-8/12 h-[400px] rounded-2xl bg-white shadow-2xl overflow-hidden"}>
+                            <Swiper
+                                spaceBetween={20}
+                                className='w-full h-full'
+                                modules={[Navigation, Pagination, A11y]}
+                                navigation
+                                pagination={{ clickable: true }}
+                            >
+
+
+                                <SwiperSlide>
+                                    <Image src={image1} alt='image' width={400} height={400} className='w-full h-full object-cover' />
+                                </SwiperSlide>
+                                <SwiperSlide>
+                                    <Image src={image2} alt='image1' width={400} height={400} className='w-full h-full object-cover ' />
+                                </SwiperSlide>
+
+                            </Swiper>
                         </div>
                     </div>
                     <div className={"w-1/2 flex flex-col items-start gap-5"}>
                         {a.map(item => {
-                            return <AffordableList key={item.title} title={item.title} description={item.description} id={item.id}/>
+                            return <AffordableList key={item.title} title={item.title} description={item.description} id={item.id} />
                         })}
                     </div>
                 </div>

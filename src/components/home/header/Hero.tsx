@@ -6,7 +6,6 @@ import semilogopng from "../../../assets/semilogopng.png"
 import Link from "next/link";
 // import {Button} from "@mui/material";
 import bimesalamat from "../../../assets/trustedby/bime-salamat.svg"
-import { Button } from "@mui/joy";
 import Navigation from '@/components/navigation/navigation';
 export default function Hero() {
     return (
@@ -27,7 +26,7 @@ export default function Hero() {
                     این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و
                     زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا
                     مورد استفاده قرار گیرد.</p>
-                <Button variant={"solid"} className={"rounded-full w-fit font-bold bg-[#5c54a0]"} >دریافت نوبت</Button>
+                <Link href={"/partnership-cooperation"} className={"rounded-full w-fit font-bold bg-[#5c54a0] p-2"} >درخواست همکاری</Link>
             </div>
             {/* <div className={"absolute right-[10%] bottom-0 px-5"}>
                 <h2 className={"text-white"}>شرکت ها و سازمان هایی که به ما اعتماد کردند : </h2>

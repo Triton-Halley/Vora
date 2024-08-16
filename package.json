@@ -16,9 +16,11 @@
     "next": "14.0.4",
     "react": "^18",
     "react-dom": "^18",
+    "swiper": "^11.1.9",
     "vazirmatn": "^33.0.3"
   },
   "devDependencies": {
+    "@svgr/webpack": "^8.1.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^18",

@@ -1,0 +1,5 @@
+export { default as Deadline } from "./Deadline.svg"
+export { default as MedialRecord } from "./Medical record.svg"
+export { default as Schedule } from "./Schedule.svg"
+export { default as TestResult } from "./Test results.svg"
+export { default as Calender } from "./Calendar.svg"

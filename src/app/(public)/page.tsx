@@ -6,6 +6,7 @@ import ServiceWeProvide from "@/components/home/service-we-provide/ServiceWeProv
 import AffordablePrices from "@/components/home/affordable-prices/AffordablePrices";
 import EmployeeAndInitiator from "@/components/home/hospital-initiator-employee/EmployeeAndInitiator";
 import Footer from "@/components/footer/Footer";
+import QuickActionService from '@/components/home/quick-action-service/quick-action-service';
 
 
 export default function Home() {
@@ -17,7 +18,8 @@ export default function Home() {
             <Hero />
             <Statistics />
             <OurDepartment />
-            <ServiceWeProvide />
+            <QuickActionService />
+            {/* <ServiceWeProvide /> */}
             <AffordablePrices />
             <EmployeeAndInitiator />
         </>

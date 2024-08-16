@@ -13,7 +13,8 @@ export type TNavigationMenu = {
     name: string;
     title: string;
     path: string;
-    children?: TNavigationMenu[]
+    children?: TNavigationMenu[];
+    icon?: any
 }
 
 
@@ -23,40 +24,6 @@ const navigation_data: TNavigationMenu[] = [
         name: "departments",
         title: "واحدها",
         path: "/departments",
-        children: [
-            {
-                name: "contactus",
-                title: "ارتباط با ما",
-                path: "/contact-us",
-            },
-            {
-                name: "partnership-and-cooperation",
-                title: "مشارکت و همکاری ",
-                path: "/partnership-cooperation",
-                children: [
-                    {
-                        name: "contactus",
-                        title: "ارتباط با ما",
-                        path: "/contact-us",
-                    },
-                    {
-                        name: "partnership-and-cooperation",
-                        title: "مشارکت و همکاری ",
-                        path: "/partnership-cooperation",
-                    },
-                    {
-                        name: "feedback",
-                        title: "پشنهادات و انتقادات",
-                        path: "/feedback",
-                    }
-                ]
-            },
-            {
-                name: "feedback",
-                title: "پشنهادات و انتقادات",
-                path: "/feedback",
-            }
-        ]
     },
     {
         name: "guidAndEducation",
@@ -120,6 +87,28 @@ const navigation_data: TNavigationMenu[] = [
             }
         ]
     },
+    {
+        name: "location",
+        title: "موقعیت مکانی",
+        path: "#",
+        children: [
+            {
+                name: "neshan",
+                title: "نشان",
+                path: "#"
+            },
+            {
+                name: "balad",
+                title: "بلد",
+                path: "#"
+            },
+            {
+                name: "google",
+                title: "گوگل مپ",
+                path: "#"
+            }
+        ]
+    }
 
 ]
 
@@ -136,14 +125,14 @@ export default function Navigation() {
                                 <div className="flex flex-shrink-0 items-center ml-4">
                                     <Image src={semilogopng} alt={"logo"} width={50} />
                                 </div>
-                                <div className="hidden  sm:flex sm:space-x-8">
+                                <div className="flex gap-5 items-center">
                                     {/* Current: "border-indigo-500 text-gray-900", Default: "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700" */}
                                     {navigation_data.map((nav, i) => (
                                         <Fragment key={`${nav.name}-${i}`}>
                                             {nav.children ? (<>
                                                 <Submenu menu={nav} depth={0} />
-                                            </>) : (<Link href={nav.path} className={`inline-flex items-center sm:ml-6 border-b-2  px-1 pt-1 text-sm font-medium  hover:border-gray-300 transition-colors duration-200 hover:text-gray-300 
-                                                ${path.includes(nav.path) ? "border-indigo-500 text-white" : "border-transparent text-gray-400"}`}>
+                                            </>) : (<Link href={nav.path} className={`text-[1rem] font-semibold  transition-colors duration-200 hover:text-gray-300 
+                                                ${path.includes(nav.path) ? "text-indigo-500" : "text-inherit"}`}>
                                                 {nav.title}
                                             </Link>)}
                                         </Fragment>
@@ -167,6 +156,7 @@ export default function Navigation() {
                     <DisclosurePanel className="sm:hidden">
                         <div className="space-y-1 pb-3 pt-2">
                             {/* Current: "bg-indigo-50 border-indigo-500 text-indigo-700", Default: "border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700" */}
+                            
                             <DisclosureButton
                                 as="a"
                                 href="#"
