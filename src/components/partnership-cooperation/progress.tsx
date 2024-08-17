@@ -1,14 +1,12 @@
 import { CheckIcon } from '@heroicons/react/24/solid'
 import React from 'react'
+import { TStep } from './register'
 
-const steps = [
-    { id: '01', name: 'Job details', href: '#', status: 'complete' },
-    { id: '02', name: 'Application form', href: '#', status: 'current' },
-    { id: '03', name: 'Preview', href: '#', status: 'upcoming' },
-]
+export interface IProgressProps {
+    steps: TStep[]
+}
 
-
-export default function Progress() {
+export default function Progress({ steps }: IProgressProps) {
     return (
         <nav aria-label="Progress" dir='rtl'>
             <ol role="list" className="divide-y divide-gray-300 rounded-md border border-gray-300 md:flex md:divide-y-0">
@@ -20,7 +18,7 @@ export default function Progress() {
                                     <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-indigo-600 group-hover:bg-indigo-800">
                                         <CheckIcon className="h-6 w-6 text-white" aria-hidden="true" />
                                     </span>
-                                    <span className="ml-4 text-sm font-medium text-gray-900">{step.name}</span>
+                                    <span className="mr-4 text-sm font-medium text-gray-900">{step.name}</span>
                                 </span>
                             </a>
                         ) : step.status === 'current' ? (
@@ -28,7 +26,7 @@ export default function Progress() {
                                 <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border-2 border-indigo-600">
                                     <span className="text-indigo-600">{step.id}</span>
                                 </span>
-                                <span className="ml-4 text-sm font-medium text-indigo-600">{step.name}</span>
+                                <span className="mr-4 text-sm font-medium text-indigo-600">{step.name}</span>
                             </a>
                         ) : (
                             <a href={step.href} className="group flex items-center">
@@ -36,7 +34,7 @@ export default function Progress() {
                                     <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border-2 border-gray-300 group-hover:border-gray-400">
                                         <span className="text-gray-500 group-hover:text-gray-900">{step.id}</span>
                                     </span>
-                                    <span className="ml-4 text-sm font-medium text-gray-500 group-hover:text-gray-900">{step.name}</span>
+                                    <span className="mr-4 text-sm font-medium text-gray-500 group-hover:text-gray-900">{step.name}</span>
                                 </span>
                             </a>
                         )}
