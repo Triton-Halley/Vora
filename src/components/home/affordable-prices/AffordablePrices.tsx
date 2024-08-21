@@ -1,7 +1,6 @@
 "use client"
 import React from 'react';
 import AffordableList from "@/components/home/affordable-prices/AffordableList";
-import { Carousel } from "flowbite-react";
 import Image from 'next/image';
 import image1 from "@/assets/building.jpg"
 import image2 from "@/assets/departmentCover.jpg"

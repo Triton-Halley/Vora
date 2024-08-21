@@ -13,30 +13,30 @@ export default function Progress({ steps }: IProgressProps) {
                 {steps.map((step, stepIdx) => (
                     <li key={step.name} className="relative md:flex md:flex-1">
                         {step.status === 'complete' ? (
-                            <a href={step.href} className="group flex w-full items-center">
+                            <div className="group flex w-full items-center cursor-pointer">
                                 <span className="flex items-center px-6 py-4 text-sm font-medium">
                                     <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-indigo-600 group-hover:bg-indigo-800">
                                         <CheckIcon className="h-6 w-6 text-white" aria-hidden="true" />
                                     </span>
                                     <span className="mr-4 text-sm font-medium text-gray-900">{step.name}</span>
                                 </span>
-                            </a>
+                            </div>
                         ) : step.status === 'current' ? (
-                            <a href={step.href} className="flex items-center px-6 py-4 text-sm font-medium" aria-current="step">
+                            <div className="flex items-center cursor-pointer px-6 py-4 text-sm font-medium" aria-current="step">
                                 <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border-2 border-indigo-600">
                                     <span className="text-indigo-600">{step.id}</span>
                                 </span>
                                 <span className="mr-4 text-sm font-medium text-indigo-600">{step.name}</span>
-                            </a>
+                            </div>
                         ) : (
-                            <a href={step.href} className="group flex items-center">
+                            <div className="group cursor-pointer flex items-center">
                                 <span className="flex items-center px-6 py-4 text-sm font-medium">
                                     <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border-2 border-gray-300 group-hover:border-gray-400">
                                         <span className="text-gray-500 group-hover:text-gray-900">{step.id}</span>
                                     </span>
                                     <span className="mr-4 text-sm font-medium text-gray-500 group-hover:text-gray-900">{step.name}</span>
                                 </span>
-                            </a>
+                            </div>
                         )}
                         {stepIdx !== steps.length - 1 ? (
                             <>

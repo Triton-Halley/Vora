@@ -1,8 +1,12 @@
 "use client"
-import React, { useReducer } from 'react'
+import React, { useCallback, useReducer } from 'react'
 import Progress from './progress'
-
+import z from "zod"
+import { useForm } from "react-hook-form"
+import { zodResolver } from '@hookform/resolvers/zod'
+import CooperationType from './form-component/cooperation-type'
 export type TStep = {
+  uniqueId: string;
   id: string;
   name: string;
   status: 'complete' | 'current' | 'upcoming'
@@ -42,28 +46,31 @@ export type TRegister = {
 }
 
 const partnershipSteps = [
-  { id: '01', name: 'نوع همکاری', status: 'current' },
-  { id: '02', name: 'مشخصات هویتی', status: 'upcoming' },
-  { id: '03', name: 'مشخصات تحصیلی', status: 'upcoming' },
-  { id: '04', name: 'سهام درخواستی', status: 'current' },
-  { id: '05', name: 'سوابق کاری', status: 'upcoming' },
-  { id: '06', name: 'اطلاعات کاری', status: 'upcoming' },
-  { id: '07', name: 'معرف', status: 'upcoming' },
+  { uniqueId: "1", id: '01', name: 'نوع همکاری', status: 'current' },
+  { uniqueId: "2", id: '02', name: 'مشخصات هویتی', status: 'upcoming' },
+  { uniqueId: "3", id: '03', name: 'مشخصات تحصیلی', status: 'upcoming' },
+  { uniqueId: "4", id: '04', name: 'سهام درخواستی', status: 'current' },
+  { uniqueId: "5", id: '05', name: 'سوابق کاری', status: 'upcoming' },
+  { uniqueId: "6", id: '06', name: 'اطلاعات کاری', status: 'upcoming' },
+  { uniqueId: "7", id: '07', name: 'معرف', status: 'upcoming' },
 ]
 const employmentSteps = [
-  { id: '01', name: 'نوع همکاری', status: 'current' },
-  { id: '02', name: 'مشخصات هویتی', status: 'upcoming' },
-  { id: '03', name: 'مشخصات فردی', status: 'upcoming' },
-  { id: '04', name: 'مشخصات ظاهری', status: 'upcoming' },
-  { id: '05', name: 'مشخصات تحصیلی', status: 'upcoming' },
-  { id: '06', name: 'شعل درخواستی', status: 'upcoming' },
-  { id: '07', name: 'دوره های آموزشی', status: 'upcoming' },
-  { id: '08', name: 'مهارت ها', status: 'upcoming' },
-  { id: '09', name: 'سوابق کاری', status: 'upcoming' },
-  { id: '10', name: 'اطلاعات کاری', status: 'upcoming' },
-  { id: '11', name: 'معرف', status: 'upcoming' },
-  { id: '12', name: 'معرفی آشنایان', status: 'upcoming' },
+  { uniqueId: "8", id: '01', name: 'نوع همکاری', status: 'current' },
+  { uniqueId: "9", id: '02', name: 'مشخصات هویتی', status: 'upcoming' },
+  { uniqueId: "10", id: '03', name: 'مشخصات فردی', status: 'upcoming' },
+  { uniqueId: "11", id: '04', name: 'مشخصات ظاهری', status: 'upcoming' },
+  { uniqueId: "12", id: '05', name: 'مشخصات تحصیلی', status: 'upcoming' },
+  { uniqueId: "13", id: '06', name: 'شعل درخواستی', status: 'upcoming' },
+  { uniqueId: "14", id: '07', name: 'دوره های آموزشی', status: 'upcoming' },
+  { uniqueId: "15", id: '08', name: 'مهارت ها', status: 'upcoming' },
+  { uniqueId: "16", id: '09', name: 'سوابق کاری', status: 'upcoming' },
+  { uniqueId: "17", id: '10', name: 'اطلاعات کاری', status: 'upcoming' },
+  { uniqueId: "18", id: '11', name: 'معرف', status: 'upcoming' },
+  { uniqueId: "19", id: '12', name: 'معرفی آشنایان', status: 'upcoming' },
 ]
+
+
+
 function reducerFunc(state: TRegister, action: TReducerAction) {
   switch (action.type) {
     case EActionType.COOPERATION_TYPE:
@@ -96,6 +103,13 @@ function reducerFunc(state: TRegister, action: TReducerAction) {
   }
 }
 
+
+const form_schema = z.object({
+  type: z.enum(["partnership", "employment"])
+})
+
+export type form_type = z.infer<typeof form_schema>;
+
 export default function Register() {
 
   const [state, dispatch] = useReducer(reducerFunc, {
@@ -105,13 +119,66 @@ export default function Register() {
     data: {
       type: "partnership"
     }
-
   } as TRegister)
 
+  const form = useForm<form_type>({
+    resolver: zodResolver(form_schema)
+  })
+
+
+  const get_form = useCallback(() => {
+    switch (state.state.current_step.uniqueId) {
+      case "1":
+        return <CooperationType form={form} onSubmit={(data: form_type) => { dispatch() }} />;
+      case "2":
+        return;
+      case "3":
+        return;
+      case "4":
+        return;
+      case "5":
+        return;
+      case "6":
+        return;
+      case "7":
+        return;
+      case "8":
+        return;
+      case "9":
+        return;
+      case "10":
+        return;
+      case "11":
+        return;
+      case "12":
+        return;
+      case "13":
+        return;
+      case "14":
+        return;
+      case "15":
+        return;
+      case "16":
+        return;
+      case "17":
+        return;
+      case "18":
+        return;
+      case "19":
+        return;
+      default:
+        throw new Error("wrong unique Id");
+    }
+  }, [state.state.current_step.uniqueId])
+
+
   return (
-    <div className='w-full flex justify-center my-5'>
-      <div className='w-10/12'>
+    <div className='w-full flex justify-center my-10'>
+      <div className='w-11/12'>
         <Progress steps={state.state.steps} />
+        <div className=''>
+
+        </div>
       </div>
 
     </div>

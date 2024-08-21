@@ -11,13 +11,17 @@
   "dependencies": {
     "@headlessui/react": "^2.1.2",
     "@heroicons/react": "^2.1.5",
+    "@hookform/resolvers": "^3.9.0",
+    "@t3-oss/env-nextjs": "^0.11.0",
     "axios": "^1.6.7",
     "fs-extra": "^11.2.0",
     "next": "14.0.4",
     "react": "^18",
     "react-dom": "^18",
+    "react-hook-form": "^7.52.2",
     "swiper": "^11.1.9",
-    "vazirmatn": "^33.0.3"
+    "vazirmatn": "^33.0.3",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
