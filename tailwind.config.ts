@@ -1,4 +1,3 @@
-const flowbite = require("flowbite-react/tailwind");
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
@@ -7,7 +6,6 @@ module.exports = {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './src/**/*.{js,ts,jsx,tsx,mdx}',
-    flowbite.content(),
   ],
   prefix: "",
   theme: {
@@ -27,6 +25,5 @@ module.exports = {
   },
 
   plugins: [
-    flowbite.plugin(),
   ],
 }

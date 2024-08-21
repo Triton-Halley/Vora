@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import './globals.css'
 import React from "react";
 import Footer from '@/components/footer/Footer';
-import { ThemeModeScript } from "flowbite-react";
 
 
 export const metadata: Metadata = {
@@ -17,9 +16,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <head>
-        <ThemeModeScript />
-      </head>
       <body >
         {children}
         <Footer />
