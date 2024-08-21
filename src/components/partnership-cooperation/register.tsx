@@ -1,16 +1,17 @@
-"use client"
-import React, { useCallback, useReducer } from 'react'
-import Progress from './progress'
-import z from "zod"
-import { useForm } from "react-hook-form"
-import { zodResolver } from '@hookform/resolvers/zod'
-import CooperationType from './form-component/cooperation-type'
+"use client";
+import React, { useCallback, useReducer } from "react";
+import Progress from "./progress";
+import z from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import CooperationType from "./form-component/cooperation-type";
+import IdentityProfile from "./form-component/identity-profile";
 export type TStep = {
   uniqueId: string;
   id: string;
   name: string;
-  status: 'complete' | 'current' | 'upcoming'
-}
+  status: "complete" | "current" | "upcoming";
+};
 
 enum EActionType {
   // PARTNERSHIP,
@@ -27,65 +28,84 @@ enum EActionType {
   REQUESTED_POSITION,
   COURSES,
   SKILLS,
-  INTRODUCE_RELATIONS
+  INTRODUCE_RELATIONS,
 }
 
 type TReducerAction = {
   type: EActionType;
-  payload: unknown
-}
+  payload: form_type;
+};
 
 export type TRegister = {
   state: {
     steps: TStep[];
-    current_step: TStep
+    current_step: TStep;
   };
   data: {
-    type: "partnership" | "employment"
-  }
-}
+    type: "partnership" | "employment";
+  };
+};
 
 const partnershipSteps = [
-  { uniqueId: "1", id: '01', name: 'نوع همکاری', status: 'current' },
-  { uniqueId: "2", id: '02', name: 'مشخصات هویتی', status: 'upcoming' },
-  { uniqueId: "3", id: '03', name: 'مشخصات تحصیلی', status: 'upcoming' },
-  { uniqueId: "4", id: '04', name: 'سهام درخواستی', status: 'current' },
-  { uniqueId: "5", id: '05', name: 'سوابق کاری', status: 'upcoming' },
-  { uniqueId: "6", id: '06', name: 'اطلاعات کاری', status: 'upcoming' },
-  { uniqueId: "7", id: '07', name: 'معرف', status: 'upcoming' },
-]
+  { uniqueId: "1", id: "01", name: "نوع همکاری", status: "current" },
+  { uniqueId: "2", id: "02", name: "مشخصات هویتی", status: "upcoming" },
+  { uniqueId: "3", id: "03", name: "مشخصات تحصیلی", status: "upcoming" },
+  { uniqueId: "4", id: "04", name: "سهام درخواستی", status: "upcoming" },
+  { uniqueId: "5", id: "05", name: "سوابق کاری", status: "upcoming" },
+  { uniqueId: "6", id: "06", name: "اطلاعات کاری", status: "upcoming" },
+  { uniqueId: "7", id: "07", name: "معرف", status: "upcoming" },
+];
 const employmentSteps = [
-  { uniqueId: "8", id: '01', name: 'نوع همکاری', status: 'current' },
-  { uniqueId: "9", id: '02', name: 'مشخصات هویتی', status: 'upcoming' },
-  { uniqueId: "10", id: '03', name: 'مشخصات فردی', status: 'upcoming' },
-  { uniqueId: "11", id: '04', name: 'مشخصات ظاهری', status: 'upcoming' },
-  { uniqueId: "12", id: '05', name: 'مشخصات تحصیلی', status: 'upcoming' },
-  { uniqueId: "13", id: '06', name: 'شعل درخواستی', status: 'upcoming' },
-  { uniqueId: "14", id: '07', name: 'دوره های آموزشی', status: 'upcoming' },
-  { uniqueId: "15", id: '08', name: 'مهارت ها', status: 'upcoming' },
-  { uniqueId: "16", id: '09', name: 'سوابق کاری', status: 'upcoming' },
-  { uniqueId: "17", id: '10', name: 'اطلاعات کاری', status: 'upcoming' },
-  { uniqueId: "18", id: '11', name: 'معرف', status: 'upcoming' },
-  { uniqueId: "19", id: '12', name: 'معرفی آشنایان', status: 'upcoming' },
-]
-
-
+  { uniqueId: "8", id: "01", name: "نوع همکاری", status: "current" },
+  { uniqueId: "9", id: "02", name: "مشخصات هویتی", status: "upcoming" },
+  { uniqueId: "10", id: "03", name: "مشخصات فردی", status: "upcoming" },
+  { uniqueId: "11", id: "04", name: "مشخصات ظاهری", status: "upcoming" },
+  { uniqueId: "12", id: "05", name: "مشخصات تحصیلی", status: "upcoming" },
+  { uniqueId: "13", id: "06", name: "شعل درخواستی", status: "upcoming" },
+  { uniqueId: "14", id: "07", name: "دوره های آموزشی", status: "upcoming" },
+  { uniqueId: "15", id: "08", name: "مهارت ها", status: "upcoming" },
+  { uniqueId: "16", id: "09", name: "سوابق کاری", status: "upcoming" },
+  { uniqueId: "17", id: "10", name: "اطلاعات کاری", status: "upcoming" },
+  { uniqueId: "18", id: "11", name: "معرف", status: "upcoming" },
+  { uniqueId: "19", id: "12", name: "معرفی آشنایان", status: "upcoming" },
+];
 
 function reducerFunc(state: TRegister, action: TReducerAction) {
   switch (action.type) {
     case EActionType.COOPERATION_TYPE:
       return {
-        ...state, state: {
-          steps: action.payload === "PARTNERSHIP" ? partnershipSteps.map(step => step.id === "01" ?
-            { ...step, status: "complete" } : step) : employmentSteps.map(step => step.id === "01" ?
-              { ...step, status: "complete" } : step),
+        ...state,
+        state: {
+          steps:
+            action.payload.type === "partnership"
+              ? partnershipSteps.map((step) => {
+                if (step.uniqueId === "1") {
+                  return { ...step, status: "complete" }
+                }
+                if (step.uniqueId === "2") {
+                  return { ...step, status: "current" }
+                }
+                return step;
+
+              })
+              : employmentSteps.map((step) => {
+                if (step.uniqueId === "8") {
+                  return { ...step, status: "complete" }
+                }
+                if (step.uniqueId === "9") {
+                  return { ...step, status: "current" }
+                }
+                return step;
+              }
+              ),
           current_step: {
+            uniqueId: (action.payload.type === "partnership" ? "2" : "9"),
             id: "02",
             name: "مشخصات هویتی",
-            status: "current"
-          }
-        }
-      } as TRegister
+            status: "current",
+          },
+        },
+      } as TRegister;
     case EActionType.IDENTITY_PROFILE:
     case EActionType.EDUCATION_PROFILE:
     case EActionType.REQUESTED_STOCK:
@@ -99,39 +119,63 @@ function reducerFunc(state: TRegister, action: TReducerAction) {
     case EActionType.SKILLS:
     case EActionType.INTRODUCE_RELATIONS:
     default:
-      return { ...state }
+      return { ...state };
   }
 }
 
-
 const form_schema = z.object({
-  type: z.enum(["partnership", "employment"])
-})
+  type: z.enum(["partnership", "employment"]),
+  firstName: z.string().min(1, "فیلد نام ضروری است"),
+  lastName: z.string().min(1, "فیلد نام خانوادگی ضروری است"),
+  fatherName: z.string(),
+  nationalId: z.number(),
+  birthdayDate: z.date(),
+  birthLocation: z.string(),
+  gender: z.enum(["men", "women"]),
+  religion: z.enum(["Islam", "Zoroastrian", "Klimi", "Assyrian", "christian", "Jew", "others"]),
+  nationality: z.enum(["iranian", "foreign"]),
+  avatar: z.instanceof(File)
+});
 
 export type form_type = z.infer<typeof form_schema>;
 
 export default function Register() {
-
   const [state, dispatch] = useReducer(reducerFunc, {
     state: {
-      steps: employmentSteps
+      steps: employmentSteps,
+      current_step: {
+        uniqueId: "1",
+        id: "01",
+        name: "نوع همکاری",
+        status: "current",
+      },
     },
     data: {
-      type: "partnership"
-    }
-  } as TRegister)
+      type: "partnership",
+    },
+  } as TRegister);
 
   const form = useForm<form_type>({
-    resolver: zodResolver(form_schema)
-  })
-
-
+    resolver: zodResolver(form_schema),
+  });
+  console.log("state :‌", state);
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
       case "1":
-        return <CooperationType form={form} onSubmit={(data: form_type) => { dispatch() }} />;
+        return (
+          <CooperationType
+            form={form}
+            onSubmit={(data: form_type) => {
+              console.log("form data :", data);
+              dispatch({ type: EActionType.COOPERATION_TYPE, payload: data });
+            }}
+          />
+        );
       case "2":
-        return;
+        return <IdentityProfile form={form} onSubmit={(data: form_type) => {
+          dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
+          console.log("form data :", data);
+        }} />;
       case "3":
         return;
       case "4":
@@ -169,18 +213,14 @@ export default function Register() {
       default:
         throw new Error("wrong unique Id");
     }
-  }, [state.state.current_step.uniqueId])
-
+  }, [form, state.state.current_step.uniqueId]);
 
   return (
-    <div className='w-full flex justify-center my-10'>
-      <div className='w-11/12'>
+    <div className="w-full flex justify-center my-10">
+      <div className="w-11/12">
         <Progress steps={state.state.steps} />
-        <div className=''>
-
-        </div>
+        <div className="p-5">{get_form()}</div>
       </div>
-
     </div>
-  )
+  );
 }
