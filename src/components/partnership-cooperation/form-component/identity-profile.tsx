@@ -1,171 +1,237 @@
 import React from 'react'
-import { UseFormReturn } from 'react-hook-form'
+import { useForm, UseFormReturn } from 'react-hook-form'
 import { form_type } from '../register'
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { UserCircleIcon } from '@heroicons/react/24/solid';
 
+export const form_schema = z.object({
+    firstName: z.string().min(1, "فیلد نام ضروری است"),
+    lastName: z.string().min(1, "فیلد نام خانوادگی ضروری است"),
+    fatherName: z.string(),
+    nationalId: z.number(),
+    birthdayDate: z.date(),
+    birthLocation: z.string(),
+    gender: z.enum(["men", "women"]),
+    religion: z.enum(["Islam", "Zoroastrian", "Klimi", "Assyrian", "christian", "Jew", "others"]),
+    nationality: z.enum(["iranian", "foreign"]),
+    avatar: z.instanceof(File)
+})
+
+export type TFormIdentityProfile = z.infer<typeof form_schema>;
 
 export interface IIdentityProfileProps {
-    form: UseFormReturn<form_type>
-    onSubmit: (data: form_type) => void
+    onSubmit: (data: TFormIdentityProfile) => void
 }
 
-export default function IdentityProfile({ form, onSubmit }: IIdentityProfileProps) {
+export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
+
+    const { handleSubmit, register, formState: { errors } } = useForm<TFormIdentityProfile>({
+        resolver: zodResolver(form_schema)
+    })
+
     return (
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="sm:col-span-4">
-                <label htmlFor="username" className="block text-sm font-medium leading-6 text-gray-900">
-                    Username
-                </label>
-                <div className="mt-2">
-                    <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                        <span className="flex select-none items-center pl-3 text-gray-500 sm:text-sm">workcation.com/</span>
-                        <input
-                            type="text"
-                            name="username"
-                            id="username"
-                            autoComplete="username"
-                            className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                            placeholder="janesmith"
-                        />
+        <form onSubmit={handleSubmit(onSubmit)} >
+
+            <div className='grid grid-cols-3 gap-5'>
+                <div className="">
+                    <label htmlFor="firstName" className="block text-sm font-medium leading-6 text-gray-900">
+                        نام
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("firstName")}
+                                id="firstName"
+                                autoComplete="name"
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="نام"
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div className="sm:col-span-4">
-                <label htmlFor="username" className="block text-sm font-medium leading-6 text-gray-900">
-                    Username
-                </label>
-                <div className="mt-2">
-                    <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                        <span className="flex select-none items-center pl-3 text-gray-500 sm:text-sm">workcation.com/</span>
-                        <input
-                            type="text"
-                            name="username"
-                            id="username"
-                            autoComplete="username"
-                            className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                            placeholder="janesmith"
-                        />
+                <div className="">
+                    <label htmlFor="lastName" className="block text-sm font-medium leading-6 text-gray-900">
+                        نام خانوادگی
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("lastName")}
+                                id="lastName"
+                                autoComplete="family-name"
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="نام خانوادگی"
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div className="sm:col-span-4">
-                <label htmlFor="username" className="block text-sm font-medium leading-6 text-gray-900">
-                    Username
-                </label>
-                <div className="mt-2">
-                    <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                        <span className="flex select-none items-center pl-3 text-gray-500 sm:text-sm">workcation.com/</span>
-                        <input
-                            type="text"
-                            name="username"
-                            id="username"
-                            autoComplete="username"
-                            className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                            placeholder="janesmith"
-                        />
+                <div className="">
+                    <label htmlFor="fatherName" className="block text-sm font-medium leading-6 text-gray-900">
+                        نام پدر
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("fatherName")}
+                                id="fatherName"
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="نام پدر"
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div className="sm:col-span-4">
-                <label htmlFor="username" className="block text-sm font-medium leading-6 text-gray-900">
-                    Username
-                </label>
-                <div className="mt-2">
-                    <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                        <span className="flex select-none items-center pl-3 text-gray-500 sm:text-sm">workcation.com/</span>
-                        <input
-                            type="date"
-                            name="username"
-                            id="username"
-                            autoComplete="username"
-                            className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                            placeholder="janesmith"
-                        />
+                <div className="">
+                    <label htmlFor="nationalId" className="block text-sm font-medium leading-6 text-gray-900">
+                        کدملی
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("nationalId")}
+                                id="nationalId"
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="کدملی"
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div className="sm:col-span-4">
-                <label htmlFor="username" className="block text-sm font-medium leading-6 text-gray-900">
-                    Username
-                </label>
-                <div className="mt-2">
-                    <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                        <span className="flex select-none items-center pl-3 text-gray-500 sm:text-sm">workcation.com/</span>
-                        <input
-                            type="text"
-                            name="username"
-                            id="username"
-                            autoComplete="username"
-                            className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                            placeholder="janesmith"
-                        />
+                <div className="">
+                    <label htmlFor="birthdayDate" className="block text-sm font-medium leading-6 text-gray-900">
+                        تاریخ تولد
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("birthdayDate")}
+                                id="birthdayDate"
+                                autoComplete="bday-day"
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <label
-                htmlFor="cooperation-type"
-                className="block text-sm font-medium leading-6 text-gray-900"
-            >
-                نوع همکاری
-            </label>
-            <div className="mt-2">
-                <select
-                    {...form.register("type")}
-                    id="cooperation-type"
-                    className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
+                <div className="">
+                    <label htmlFor="birthLocation" className="block text-sm font-medium leading-6 text-gray-900">
+                        محل تولد
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("birthLocation")}
+                                id="birthLocation"
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="محل تولد"
+                            />
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label
+                        htmlFor="gender"
+                        className="block text-sm font-medium leading-6 text-gray-900"
+                    >
+                        جنسیت
+                    </label>
+                    <div className="mt-2">
+                        <select
+                            {...register("gender")}
+                            id="gender"
+                            className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
-                >
-                    <option value={"partnership"}>خرید سهام</option>
-                    <option value={"employment"}>استخدام</option>
-                </select>
-                {form.formState.errors.type && (
-                    <span className="text-red-500">
-                        {form.formState.errors.type.message}
-                    </span>
-                )}
-            </div>
-            <label
-                htmlFor="cooperation-type"
-                className="block text-sm font-medium leading-6 text-gray-900"
-            >
-                نوع همکاری
-            </label>
-            <div className="mt-2">
-                <select
-                    {...form.register("type")}
-                    id="cooperation-type"
-                    className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
+                        >
+                            <option value={"men"}>مرد</option>
+                            <option value={"women"}>زن</option>
+                        </select>
+                        {errors.gender && (
+                            <span className="text-red-500">
+                                {errors.gender.message}
+                            </span>
+                        )}
+                    </div>
+                </div>
+                <div>
+                    <label
+                        htmlFor="religion"
+                        className="block text-sm font-medium leading-6 text-gray-900"
+                    >
+                        دین
+                    </label>
+                    <div className="mt-2">
+                        <select
+                            {...register("religion")}
+                            id="religion"
+                            className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
-                >
-                    <option value={"partnership"}>خرید سهام</option>
-                    <option value={"employment"}>استخدام</option>
-                </select>
-                {form.formState.errors.type && (
-                    <span className="text-red-500">
-                        {form.formState.errors.type.message}
-                    </span>
-                )}
-            </div>
-            <label
-                htmlFor="cooperation-type"
-                className="block text-sm font-medium leading-6 text-gray-900"
-            >
-                نوع همکاری
-            </label>
-            <div className="mt-2">
-                <select
-                    {...form.register("type")}
-                    id="cooperation-type"
-                    className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
+                        >
+                            <option value={"Islam"}>اسلام</option>
+                            <option value={"Zoroastrian"}>زرتشتی</option>
+                            <option value={"Klimi"}>کلیمی</option>
+                            <option value={"Assyrian"}>آشوری</option>
+                            <option value={"christian"}>مسیحی</option>
+                            <option value={"Jew"}>یهودی</option>
+                            <option value={"others"}>سایر ادیان</option>
+                        </select>
+                        {errors.religion && (
+                            <span className="text-red-500">
+                                {errors.religion.message}
+                            </span>
+                        )}
+                    </div>
+                </div>
+                <div>
+                    <label
+                        htmlFor="nationality"
+                        className="block text-sm font-medium leading-6 text-gray-900"
+                    >
+                        ملیت
+                    </label>
+                    <div className="mt-2">
+                        <select
+                            {...register("nationality")}
+                            id="nationality"
+                            className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
+                        >
+                            <option value={"iranian"}>ایرانی</option>
+                            <option value={"foreign"}>اتباع خارجی</option>
+                        </select>
+                        {errors.nationality && (
+                            <span className="text-red-500">
+                                {errors.nationality.message}
+                            </span>
+                        )}
+                    </div>
+                </div>
+            </div>
+            <div className='border-t w-full border-gray-300 mt-5'></div>
+            <div className="col-span-full">
+                <label htmlFor="photo" className="block text-sm font-medium leading-6 text-gray-900">
+                    عکس پرسنلی
+                </label>
+                <div className="mt-2 flex items-center gap-x-3">
+                    <UserCircleIcon className="h-12 w-12 text-gray-300" aria-hidden="true" />
+                    <input
+                        id='photo'
+                        type="file"
+                        className="rounded-md bg-white text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+                    />
+                </div>
+            </div>
+            <div className="w-full flex justify-center mt-5 gap-2">
+
+                <button
+                    type="submit"
+                    className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
-                    <option value={"partnership"}>خرید سهام</option>
-                    <option value={"employment"}>استخدام</option>
-                </select>
-                {form.formState.errors.type && (
-                    <span className="text-red-500">
-                        {form.formState.errors.type.message}
-                    </span>
-                )}
+                    قبلی
+                </button>
+                <button
+                    type="submit"
+                    className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                >
+                    بعدی
+                </button>
             </div>
         </form>
     )

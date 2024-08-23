@@ -1,16 +1,29 @@
 import React from "react";
-import { UseFormReturn } from "react-hook-form";
-import { form_type } from "../register";
+import { useForm, UseFormReturn } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 export interface ICooperationTypeProps {
-  form: UseFormReturn<form_type>;
-  onSubmit: (data: form_type) => void;
+  onSubmit: (data: TFormCooperationType) => void;
 }
 
+
+
+
+export const form_schema = z.object({
+  type: z.enum(["partnership", "employment"]),
+})
+
+export type TFormCooperationType = z.infer<typeof form_schema>;
+
 export default function CooperationType({
-  form,
   onSubmit,
 }: ICooperationTypeProps) {
+
+  const form = useForm<TFormCooperationType>({
+    resolver: zodResolver(form_schema)
+  })
+
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
       <label

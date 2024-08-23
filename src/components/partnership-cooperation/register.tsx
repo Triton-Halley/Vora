@@ -4,7 +4,7 @@ import Progress from "./progress";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import CooperationType from "./form-component/cooperation-type";
+import CooperationType, { TFormCooperationType } from "./form-component/cooperation-type";
 import IdentityProfile from "./form-component/identity-profile";
 export type TStep = {
   uniqueId: string;
@@ -33,7 +33,7 @@ enum EActionType {
 
 type TReducerAction = {
   type: EActionType;
-  payload: form_type;
+  payload: unknown;
 };
 
 export type TRegister = {
@@ -124,17 +124,7 @@ function reducerFunc(state: TRegister, action: TReducerAction) {
 }
 
 const form_schema = z.object({
-  type: z.enum(["partnership", "employment"]),
-  firstName: z.string().min(1, "فیلد نام ضروری است"),
-  lastName: z.string().min(1, "فیلد نام خانوادگی ضروری است"),
-  fatherName: z.string(),
-  nationalId: z.number(),
-  birthdayDate: z.date(),
-  birthLocation: z.string(),
-  gender: z.enum(["men", "women"]),
-  religion: z.enum(["Islam", "Zoroastrian", "Klimi", "Assyrian", "christian", "Jew", "others"]),
-  nationality: z.enum(["iranian", "foreign"]),
-  avatar: z.instanceof(File)
+
 });
 
 export type form_type = z.infer<typeof form_schema>;
@@ -164,15 +154,14 @@ export default function Register() {
       case "1":
         return (
           <CooperationType
-            form={form}
-            onSubmit={(data: form_type) => {
+            onSubmit={(data: TFormCooperationType) => {
               console.log("form data :", data);
               dispatch({ type: EActionType.COOPERATION_TYPE, payload: data });
             }}
           />
         );
       case "2":
-        return <IdentityProfile form={form} onSubmit={(data: form_type) => {
+        return <IdentityProfile onSubmit={(data: form_type) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data :", data);
         }} />;
