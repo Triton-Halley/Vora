@@ -8,8 +8,8 @@ import { UserCircleIcon } from '@heroicons/react/24/solid';
 export const form_schema = z.object({
     firstName: z.string().min(1, "فیلد نام ضروری است"),
     lastName: z.string().min(1, "فیلد نام خانوادگی ضروری است"),
-    fatherName: z.string(),
-    nationalId: z.number(),
+    fatherName: z.string().min(1, "فیلد نام پدر ضروری است"),
+    nationalId: z.string().min(10),
     birthdayDate: z.date(),
     birthLocation: z.string(),
     gender: z.enum(["men", "women"]),
@@ -48,6 +48,11 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 placeholder="نام"
                             />
                         </div>
+                        {errors.firstName && (
+                            <span className="text-red-500">
+                                {errors.firstName.message}
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div className="">
@@ -64,6 +69,11 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 placeholder="نام خانوادگی"
                             />
                         </div>
+                        {errors.lastName && (
+                            <span className="text-red-500">
+                                {errors.lastName.message}
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div className="">
@@ -79,6 +89,11 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 placeholder="نام پدر"
                             />
                         </div>
+                        {errors.fatherName && (
+                            <span className="text-red-500">
+                                {errors.fatherName.message}
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div className="">
@@ -90,10 +105,16 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <input
                                 {...register("nationalId")}
                                 id="nationalId"
+                                type='number'
                                 className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="کدملی"
                             />
                         </div>
+                        {errors.nationalId && (
+                            <span className="text-red-500">
+                                {errors.nationalId.message}
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div className="">
@@ -109,6 +130,11 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                             />
                         </div>
+                        {errors.birthdayDate && (
+                            <span className="text-red-500">
+                                {errors.birthdayDate.message}
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div className="">
@@ -124,6 +150,11 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 placeholder="محل تولد"
                             />
                         </div>
+                        {errors.birthLocation && (
+                            <span className="text-red-500">
+                                {errors.birthLocation.message}
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div>
@@ -143,12 +174,12 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <option value={"men"}>مرد</option>
                             <option value={"women"}>زن</option>
                         </select>
-                        {errors.gender && (
-                            <span className="text-red-500">
-                                {errors.gender.message}
-                            </span>
-                        )}
                     </div>
+                    {errors.gender && (
+                        <span className="text-red-500">
+                            {errors.gender.message}
+                        </span>
+                    )}
                 </div>
                 <div>
                     <label
@@ -172,12 +203,12 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <option value={"Jew"}>یهودی</option>
                             <option value={"others"}>سایر ادیان</option>
                         </select>
-                        {errors.religion && (
-                            <span className="text-red-500">
-                                {errors.religion.message}
-                            </span>
-                        )}
                     </div>
+                    {errors.religion && (
+                        <span className="text-red-500">
+                            {errors.religion.message}
+                        </span>
+                    )}
                 </div>
                 <div>
                     <label
@@ -196,12 +227,12 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <option value={"iranian"}>ایرانی</option>
                             <option value={"foreign"}>اتباع خارجی</option>
                         </select>
-                        {errors.nationality && (
-                            <span className="text-red-500">
-                                {errors.nationality.message}
-                            </span>
-                        )}
                     </div>
+                    {errors.nationality && (
+                        <span className="text-red-500">
+                            {errors.nationality.message}
+                        </span>
+                    )}
                 </div>
             </div>
             <div className='border-t w-full border-gray-300 mt-5'></div>

@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import CooperationType, { TFormCooperationType } from "./form-component/cooperation-type";
 import IdentityProfile from "./form-component/identity-profile";
+import EducationProfile from "./form-component/education-profile";
 export type TStep = {
   uniqueId: string;
   id: string;
@@ -166,7 +167,10 @@ export default function Register() {
           console.log("form data :", data);
         }} />;
       case "3":
-        return;
+        return <EducationProfile onSubmit={(data: form_type) => {
+          dispatch({ type: EActionType.EDUCATION_PROFILE, payload: data });
+          console.log("form data :", data);
+        }} />;
       case "4":
         return;
       case "5":
