@@ -43,3 +43,10 @@ body {
 .Button:hover button{
     background-color: #5c54a0;
 }
+
+.datepicker-form-component input {
+    width: 100%;
+    background-color: transparent;
+    outline: none;
+    padding: 6px 4px;
+}
