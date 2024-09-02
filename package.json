@@ -21,6 +21,7 @@
     "react-hook-form": "^7.52.2",
     "swiper": "^11.1.9",
     "vazirmatn": "^33.0.3",
+    "zaman": "^2.1.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {
