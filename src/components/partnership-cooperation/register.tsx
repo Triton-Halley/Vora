@@ -4,15 +4,30 @@ import Progress from "./progress";
 import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import CooperationType, { TFormCooperationType } from "./form-component/cooperation-type";
-import IdentityProfile from "./form-component/identity-profile";
-import EducationProfile from "./form-component/education-profile";
+import CooperationType, { ICooperationType, TFormCooperationType } from "./form-component/cooperation-type";
+import IdentityProfile, { IIdentityProfile, TFormIdentityProfile } from "./form-component/identity-profile";
+import EducationProfile, { IFormEducationProfile, TFormEducationProfile } from "./form-component/education-profile";
 export type TStep = {
-  uniqueId: string;
+  uniqueId: number;
   id: string;
   name: string;
   status: "complete" | "current" | "upcoming";
 };
+
+export interface IRegisterData {
+  type: "partnership" | "employment";
+  firstName: string;
+  lastName: string;
+  fatherName: string;
+  nationalId: string;
+  birthdayDate: string;
+  birthLocation: string;
+  gender: "men" | "women";
+  religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
+  nationality: "iranian" | "foreign";
+  avatar: FileList;
+  education: IFormEducationProfile[]
+}
 
 enum EActionType {
   // PARTNERSHIP,
@@ -34,7 +49,7 @@ enum EActionType {
 
 type TReducerAction = {
   type: EActionType;
-  payload: unknown;
+  payload: IRegisterData | unknown;
 };
 
 export type TRegister = {
@@ -42,82 +57,109 @@ export type TRegister = {
     steps: TStep[];
     current_step: TStep;
   };
-  data: {
-    type: "partnership" | "employment";
-  };
+  data: IRegisterData;
 };
 
-const partnershipSteps = [
-  { uniqueId: "1", id: "01", name: "نوع همکاری", status: "current" },
-  { uniqueId: "2", id: "02", name: "مشخصات هویتی", status: "upcoming" },
-  { uniqueId: "3", id: "03", name: "مشخصات تحصیلی", status: "upcoming" },
-  { uniqueId: "4", id: "04", name: "سهام درخواستی", status: "upcoming" },
-  { uniqueId: "5", id: "05", name: "سوابق کاری", status: "upcoming" },
-  { uniqueId: "6", id: "06", name: "اطلاعات کاری", status: "upcoming" },
-  { uniqueId: "7", id: "07", name: "معرف", status: "upcoming" },
+const partnershipSteps: TStep[] = [
+  { uniqueId: 1, id: "01", name: "نوع همکاری", status: "current" },
+  { uniqueId: 2, id: "02", name: "مشخصات هویتی", status: "upcoming" },
+  { uniqueId: 3, id: "03", name: "مشخصات تحصیلی", status: "upcoming" },
+  { uniqueId: 4, id: "04", name: "سهام درخواستی", status: "upcoming" },
+  { uniqueId: 5, id: "05", name: "سوابق کاری", status: "upcoming" },
+  { uniqueId: 6, id: "06", name: "اطلاعات کاری", status: "upcoming" },
+  { uniqueId: 7, id: "07", name: "معرف", status: "upcoming" },
 ];
-const employmentSteps = [
-  { uniqueId: "8", id: "01", name: "نوع همکاری", status: "current" },
-  { uniqueId: "9", id: "02", name: "مشخصات هویتی", status: "upcoming" },
-  { uniqueId: "10", id: "03", name: "مشخصات فردی", status: "upcoming" },
-  { uniqueId: "11", id: "04", name: "مشخصات ظاهری", status: "upcoming" },
-  { uniqueId: "12", id: "05", name: "مشخصات تحصیلی", status: "upcoming" },
-  { uniqueId: "13", id: "06", name: "شعل درخواستی", status: "upcoming" },
-  { uniqueId: "14", id: "07", name: "دوره های آموزشی", status: "upcoming" },
-  { uniqueId: "15", id: "08", name: "مهارت ها", status: "upcoming" },
-  { uniqueId: "16", id: "09", name: "سوابق کاری", status: "upcoming" },
-  { uniqueId: "17", id: "10", name: "اطلاعات کاری", status: "upcoming" },
-  { uniqueId: "18", id: "11", name: "معرف", status: "upcoming" },
-  { uniqueId: "19", id: "12", name: "معرفی آشنایان", status: "upcoming" },
+const employmentSteps: TStep[] = [
+  { uniqueId: 8, id: "01", name: "نوع همکاری", status: "current" },
+  { uniqueId: 9, id: "02", name: "مشخصات هویتی", status: "upcoming" },
+  { uniqueId: 10, id: "03", name: "مشخصات فردی", status: "upcoming" },
+  { uniqueId: 11, id: "04", name: "مشخصات ظاهری", status: "upcoming" },
+  { uniqueId: 12, id: "05", name: "مشخصات تحصیلی", status: "upcoming" },
+  { uniqueId: 13, id: "06", name: "شعل درخواستی", status: "upcoming" },
+  { uniqueId: 14, id: "07", name: "دوره های آموزشی", status: "upcoming" },
+  { uniqueId: 15, id: "08", name: "مهارت ها", status: "upcoming" },
+  { uniqueId: 16, id: "09", name: "سوابق کاری", status: "upcoming" },
+  { uniqueId: 17, id: "10", name: "اطلاعات کاری", status: "upcoming" },
+  { uniqueId: 18, id: "11", name: "معرف", status: "upcoming" },
+  { uniqueId: 19, id: "12", name: "معرفی آشنایان", status: "upcoming" },
 ];
 
-function reducerFunc(state: TRegister, action: TReducerAction) {
+function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
+  var temp = 0;
   switch (action.type) {
     case EActionType.COOPERATION_TYPE:
+      const cooperation_payload = action.payload as IRegisterData;
       return {
         ...state,
         state: {
           steps:
-            action.payload.type === "partnership"
+            cooperation_payload.type === "partnership"
               ? partnershipSteps.map((step) => {
-                if (step.uniqueId === "1") {
+                if (step.uniqueId === 1) {
                   return { ...step, status: "complete" }
                 }
-                if (step.uniqueId === "2") {
+                if (step.uniqueId === 2) {
                   return { ...step, status: "current" }
                 }
                 return step;
 
               })
               : employmentSteps.map((step) => {
-                if (step.uniqueId === "8") {
+                if (step.uniqueId === 8) {
                   return { ...step, status: "complete" }
                 }
-                if (step.uniqueId === "9") {
+                if (step.uniqueId === 9) {
                   return { ...step, status: "current" }
                 }
                 return step;
-              }
-              ),
+              }),
           current_step: {
-            uniqueId: (action.payload.type === "partnership" ? "2" : "9"),
+            uniqueId: (cooperation_payload.type === "partnership" ? 2 : 9),
             id: "02",
             name: "مشخصات هویتی",
             status: "current",
           },
         },
+        data: { ...state.data, ...cooperation_payload }
       } as TRegister;
     case EActionType.IDENTITY_PROFILE:
+      const identity_payload = action.payload as IIdentityProfile
+      return {
+        ...state,
+        state: {
+          ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps)
+        },
+
+        data: { ...state.data, ...identity_payload }
+      }
     case EActionType.EDUCATION_PROFILE:
+      const education_payload = action.payload as IFormEducationProfile[]
+      return {
+        ...state,
+        state: {
+          ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps)
+        },
+
+        data: { ...state.data, education: education_payload }
+      }
     case EActionType.REQUESTED_STOCK:
+      return { ...state };
     case EActionType.JOB_RECORDS:
+      return { ...state };
     case EActionType.JOB_INFORMATION:
+      return { ...state };
     case EActionType.REFERER_PERSON:
+      return { ...state };
     case EActionType.PERSONAL_PROFILE:
+      return { ...state };
     case EActionType.VISUAL_PROFILE:
+      return { ...state };
     case EActionType.REQUESTED_POSITION:
+      return { ...state };
     case EActionType.COURSES:
+      return { ...state };
     case EActionType.SKILLS:
+      return { ...state };
     case EActionType.INTRODUCE_RELATIONS:
     default:
       return { ...state };
@@ -130,12 +172,37 @@ const form_schema = z.object({
 
 export type form_type = z.infer<typeof form_schema>;
 
+function updateStepStateObj(uniqueId: number, steps: TStep[]): {
+  steps: TStep[];
+  current_step: TStep;
+} {
+  const nextUniqueId = uniqueId + 1;
+  return {
+    steps: steps.map((step) => {
+      if (step.uniqueId === uniqueId) {
+        return { ...step, status: "complete" }
+      }
+      if (step.uniqueId === nextUniqueId) {
+        return { ...step, status: "current" }
+
+      }
+      return step
+    }),
+    current_step: {
+      uniqueId: nextUniqueId,
+      id: steps.find(step => step.uniqueId === nextUniqueId)!.id,
+      name: steps.find(step => step.uniqueId === nextUniqueId)!.name,
+      status: "current"
+    }
+  }
+}
+
 export default function Register() {
   const [state, dispatch] = useReducer(reducerFunc, {
     state: {
       steps: employmentSteps,
       current_step: {
-        uniqueId: "1",
+        uniqueId: 1,
         id: "01",
         name: "نوع همکاری",
         status: "current",
@@ -143,65 +210,64 @@ export default function Register() {
     },
     data: {
       type: "partnership",
-    },
+    } as IRegisterData,
   } as TRegister);
 
   const form = useForm<form_type>({
     resolver: zodResolver(form_schema),
   });
-  console.log("state :‌", state);
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
-      case "1":
+      case 1:
         return (
           <CooperationType
-            onSubmit={(data: TFormCooperationType) => {
+            onSubmit={(data: ICooperationType) => {
               console.log("form data :", data);
               dispatch({ type: EActionType.COOPERATION_TYPE, payload: data });
             }}
           />
         );
-      case "2":
-        return <IdentityProfile onSubmit={(data: form_type) => {
+      case 2:
+        return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data :", data);
         }} />;
-      case "3":
-        return <EducationProfile onSubmit={(data: form_type) => {
+      case 3:
+        return <EducationProfile onSubmit={(data: IFormEducationProfile[]) => {
           dispatch({ type: EActionType.EDUCATION_PROFILE, payload: data });
           console.log("form data :", data);
         }} />;
-      case "4":
+      case 4:
         return;
-      case "5":
+      case 5:
         return;
-      case "6":
+      case 6:
         return;
-      case "7":
+      case 7:
         return;
-      case "8":
+      case 8:
         return;
-      case "9":
+      case 9:
         return;
-      case "10":
+      case 10:
         return;
-      case "11":
+      case 11:
         return;
-      case "12":
+      case 12:
         return;
-      case "13":
+      case 13:
         return;
-      case "14":
+      case 14:
         return;
-      case "15":
+      case 15:
         return;
-      case "16":
+      case 16:
         return;
-      case "17":
+      case 17:
         return;
-      case "18":
+      case 18:
         return;
-      case "19":
+      case 19:
         return;
       default:
         throw new Error("wrong unique Id");

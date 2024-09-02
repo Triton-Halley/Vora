@@ -2,9 +2,10 @@ import React from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { IRegisterData } from "../register";
 
 export interface ICooperationTypeProps {
-  onSubmit: (data: TFormCooperationType) => void;
+  onSubmit: (data: ICooperationType) => void;
 }
 
 
@@ -15,7 +16,9 @@ export const form_schema = z.object({
 })
 
 export type TFormCooperationType = z.infer<typeof form_schema>;
-
+export interface ICooperationType extends IRegisterData {
+  type: "partnership" | "employment"
+}
 export default function CooperationType({
   onSubmit,
 }: ICooperationTypeProps) {
@@ -25,7 +28,7 @@ export default function CooperationType({
   })
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)}>
+    <form onSubmit={form.handleSubmit((data) => onSubmit(data))}>
       <label
         htmlFor="cooperation-type"
         className="block text-sm font-medium leading-6 text-gray-900"
@@ -36,7 +39,7 @@ export default function CooperationType({
         <select
           {...form.register("type")}
           id="cooperation-type"
-          className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
+          className="block outline-none w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
         >
           <option value={"partnership"}>خرید سهام</option>

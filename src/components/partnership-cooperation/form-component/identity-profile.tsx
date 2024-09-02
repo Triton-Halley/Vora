@@ -1,37 +1,56 @@
 import React from 'react'
-import { useForm, UseFormReturn } from 'react-hook-form'
-import { form_type } from '../register'
+import { useForm, UseFormReturn, Controller } from 'react-hook-form'
+import { form_type, IRegisterData } from '../register'
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { UserCircleIcon } from '@heroicons/react/24/solid';
+import { DatePicker } from "zaman";
+import { isValidIranianNationalCode } from '@/components/util/helper-functions';
 
 export const form_schema = z.object({
     firstName: z.string().min(1, "فیلد نام ضروری است"),
     lastName: z.string().min(1, "فیلد نام خانوادگی ضروری است"),
     fatherName: z.string().min(1, "فیلد نام پدر ضروری است"),
-    nationalId: z.string().min(10),
-    birthdayDate: z.date(),
-    birthLocation: z.string(),
+    nationalId: z.string().min(10, "کدملی وارد شده صحیح نیست").refine((data) => isValidIranianNationalCode(data), {
+        message: "کدملی وارد شده صحیح نیست"
+    }),
+    birthdayDate: z.string({
+        required_error: "فیلد تاریخ تولد ضروری هست"
+    }).min(1),
+    birthLocation: z.string().min(1, "فیلد محل تولد ضروری هست"),
     gender: z.enum(["men", "women"]),
     religion: z.enum(["Islam", "Zoroastrian", "Klimi", "Assyrian", "christian", "Jew", "others"]),
     nationality: z.enum(["iranian", "foreign"]),
-    avatar: z.instanceof(File)
+    avatar: z
+        .instanceof(FileList)
+        .refine((file) => file?.length == 1, 'عکس پرسنلی ضروری است')
 })
 
 export type TFormIdentityProfile = z.infer<typeof form_schema>;
-
+export interface IIdentityProfile extends IRegisterData {
+    firstName: string;
+    lastName: string;
+    fatherName: string;
+    nationalId: string;
+    birthdayDate: string;
+    birthLocation: string;
+    gender: "men" | "women";
+    religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
+    nationality: "iranian" | "foreign";
+    avatar: FileList;
+}
 export interface IIdentityProfileProps {
-    onSubmit: (data: TFormIdentityProfile) => void
+    onSubmit: (data: IIdentityProfile) => void
 }
 
 export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
 
-    const { handleSubmit, register, formState: { errors } } = useForm<TFormIdentityProfile>({
+    const { handleSubmit, register, formState: { errors }, control } = useForm<TFormIdentityProfile>({
         resolver: zodResolver(form_schema)
     })
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} >
+        <form onSubmit={handleSubmit((data) => onSubmit(data as IIdentityProfile))} >
 
             <div className='grid grid-cols-3 gap-5'>
                 <div className="">
@@ -44,7 +63,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 {...register("firstName")}
                                 id="firstName"
                                 autoComplete="name"
-                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                className="block flex-1 outline-none border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام"
                             />
                         </div>
@@ -65,7 +84,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 {...register("lastName")}
                                 id="lastName"
                                 autoComplete="family-name"
-                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                className="block flex-1 border-0 bg-transparent py-1.5 p-1 outline-none text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام خانوادگی"
                             />
                         </div>
@@ -85,7 +104,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <input
                                 {...register("fatherName")}
                                 id="fatherName"
-                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام پدر"
                             />
                         </div>
@@ -106,7 +125,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                                 {...register("nationalId")}
                                 id="nationalId"
                                 type='number'
-                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="کدملی"
                             />
                         </div>
@@ -122,12 +141,12 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                         تاریخ تولد
                     </label>
                     <div className="mt-2">
-                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                            <input
-                                {...register("birthdayDate")}
-                                id="birthdayDate"
-                                autoComplete="bday-day"
-                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md datepicker-form-component">
+                            <Controller
+                                name='birthdayDate'
+                                control={control}
+                                render={({ field }) => <DatePicker className='!z-50' {...field} onChange={(date) => field.onChange(date.value.toString())} />}
+
                             />
                         </div>
                         {errors.birthdayDate && (
@@ -146,7 +165,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <input
                                 {...register("birthLocation")}
                                 id="birthLocation"
-                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="محل تولد"
                             />
                         </div>
@@ -168,7 +187,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                         <select
                             {...register("gender")}
                             id="gender"
-                            className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
+                            className="block outline-none w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
                             <option value={"men"}>مرد</option>
@@ -192,7 +211,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                         <select
                             {...register("religion")}
                             id="religion"
-                            className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
+                            className="block outline-none w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
                             <option value={"Islam"}>اسلام</option>
@@ -213,7 +232,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                 <div>
                     <label
                         htmlFor="nationality"
-                        className="block text-sm font-medium leading-6 text-gray-900"
+                        className="block outline-none text-sm font-medium leading-6 text-gray-900"
                     >
                         ملیت
                     </label>
@@ -243,11 +262,18 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                 <div className="mt-2 flex items-center gap-x-3">
                     <UserCircleIcon className="h-12 w-12 text-gray-300" aria-hidden="true" />
                     <input
+                        {...register("avatar")}
                         id='photo'
                         type="file"
-                        className="rounded-md bg-white text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+                        accept='image/*'
+                        className="rounded-md bg-white text-sm font-semibold outline-none text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
                     />
                 </div>
+                {errors.avatar && (
+                    <span className="text-red-500">
+                        {errors.avatar.message}
+                    </span>
+                )}
             </div>
             <div className="w-full flex justify-center mt-5 gap-2">
 
