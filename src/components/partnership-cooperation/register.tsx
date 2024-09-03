@@ -7,6 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import CooperationType, { ICooperationType, TFormCooperationType } from "./form-component/cooperation-type";
 import IdentityProfile, { IIdentityProfile, TFormIdentityProfile } from "./form-component/identity-profile";
 import EducationProfile, { IFormEducationProfile, TFormEducationProfile } from "./form-component/education-profile";
+import RequestedStock, { TRequestedStock } from "./form-component/requested-stock";
+import JobRecord, { TFormJobRecord } from "./form-component/job_record";
+import JobInformation, { TJobInformationForm } from "./form-component/job_information";
+import RefererPerson, { TFormRefererPerson } from "./form-component/referer-person";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -27,6 +31,10 @@ export interface IRegisterData {
   nationality: "iranian" | "foreign";
   avatar: FileList;
   education: IFormEducationProfile[]
+  requested_stock: TRequestedStock;
+  job_record: TFormJobRecord[] | undefined
+  job_information: TJobInformationForm | undefined
+  referer_persons: TFormRefererPerson[] | undefined
 }
 
 enum EActionType {
@@ -77,7 +85,7 @@ const employmentSteps: TStep[] = [
   { uniqueId: 12, id: "05", name: "مشخصات تحصیلی", status: "upcoming" },
   { uniqueId: 13, id: "06", name: "شعل درخواستی", status: "upcoming" },
   { uniqueId: 14, id: "07", name: "دوره های آموزشی", status: "upcoming" },
-  { uniqueId: 15, id: "08", name: "مهارت ها", status: "upcoming" },
+  { uniqueId: 15, id: "08", name: "مهارتها", status: "upcoming" },
   { uniqueId: 16, id: "09", name: "سوابق کاری", status: "upcoming" },
   { uniqueId: 17, id: "10", name: "اطلاعات کاری", status: "upcoming" },
   { uniqueId: 18, id: "11", name: "معرف", status: "upcoming" },
@@ -143,13 +151,35 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
         data: { ...state.data, education: education_payload }
       }
     case EActionType.REQUESTED_STOCK:
-      return { ...state };
+      const stock_payload = action.payload as TRequestedStock
+      return {
+        ...state,
+        state: {
+          ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps)
+        },
+        data: { ...state.data, requested_stock: stock_payload }
+      };
     case EActionType.JOB_RECORDS:
-      return { ...state };
+      const job_record_payload = action.payload as TFormJobRecord[] | undefined
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, job_record: job_record_payload }
+      };
     case EActionType.JOB_INFORMATION:
-      return { ...state };
+      const job_info_payload = action.payload as TJobInformationForm
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, job_information: job_info_payload }
+      };
     case EActionType.REFERER_PERSON:
-      return { ...state };
+      const referer_person_payload = action.payload as TFormRefererPerson[] | undefined
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, referer_persons: referer_person_payload }
+      };
     case EActionType.PERSONAL_PROFILE:
       return { ...state };
     case EActionType.VISUAL_PROFILE:
@@ -218,6 +248,7 @@ export default function Register() {
   });
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
+      // switch (7) {
       case 1:
         return (
           <CooperationType
@@ -238,13 +269,25 @@ export default function Register() {
           console.log("form data :", data);
         }} />;
       case 4:
-        return;
+        return <RequestedStock onSubmit={(data) => {
+          dispatch({ type: EActionType.REQUESTED_STOCK, payload: data })
+          console.log("form data REQUESTED_STOCK :", data);
+        }} />;
       case 5:
-        return;
+        return <JobRecord onSubmit={(data) => {
+          dispatch({ type: EActionType.JOB_RECORDS, payload: data })
+          console.log("form data JOB_RECORDS :", data);
+        }} />;
       case 6:
-        return;
+        return <JobInformation onSubmit={(data) => {
+          dispatch({ type: EActionType.JOB_INFORMATION, payload: data })
+          console.log("form data JOB_INFORMATION :", data);
+        }} />;
       case 7:
-        return;
+        return <RefererPerson onSubmit={(data) => {
+          dispatch({ type: EActionType.REFERER_PERSON, payload: data })
+          console.log("form data REFERER_PERSON :", data);
+        }} />;
       case 8:
         return;
       case 9:

@@ -28,7 +28,7 @@ export default function CooperationType({
   })
 
   return (
-    <form onSubmit={form.handleSubmit((data) => onSubmit(data))}>
+    <form onSubmit={form.handleSubmit((data) => onSubmit(data as ICooperationType))}>
       <label
         htmlFor="cooperation-type"
         className="block text-sm font-medium leading-6 text-gray-900"

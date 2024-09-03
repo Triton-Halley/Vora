@@ -22,7 +22,7 @@ export const form_schema = z.object({
 
 export type TFormEducationProfile = z.infer<typeof form_schema>;
 
-export interface IFormEducationProfile  {
+export interface IFormEducationProfile {
     degree: "زیر دیپلم" | "دیپلم" | "دانشجو" | "کاردانی" | "کارشناسی" | "کارشناسی ارشد" | "دکتر";
     field: string;
     university: string;
@@ -41,7 +41,7 @@ export default function EducationProfile({ onSubmit }: IEducationProfileProps) {
 
     const onupdateRegisterState = useCallback(() => {
         onSubmit(certificateDetail as unknown as IFormEducationProfile[])
-    }, [])
+    }, [certificateDetail, onSubmit])
 
     const onUpdateCertificateDetail = useCallback((data: TFormEducationProfile) => {
         setCertificateDetail((prev) => {
@@ -239,6 +239,7 @@ export default function EducationProfile({ onSubmit }: IEducationProfileProps) {
                                     {...register("grade")}
                                     id="grade"
                                     type='number'
+                                    max={20}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="معدل"
                                 />
@@ -300,13 +301,18 @@ export default function EducationProfile({ onSubmit }: IEducationProfileProps) {
             <div className="w-full flex justify-center mt-5 gap-2">
 
                 <button
+                    type='button'
                     className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                     قبلی
                 </button>
                 <button
+                    type='button'
                     onClick={onupdateRegisterState}
-                    className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    className={`rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm  
+                    focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600
+                    ${certificateDetail.length === 0 ? "bg-gray-200 " : "bg-indigo-600 hover:bg-indigo-500"}`}
+                    disabled={certificateDetail.length === 0}
                 >
                     بعدی
                 </button>
