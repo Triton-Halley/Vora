@@ -24,7 +24,7 @@ export interface IRegisterData {
   lastName: string;
   fatherName: string;
   nationalId: string;
-  birthdayDate: string;
+  birthdayDate: number;
   birthLocation: string;
   gender: "men" | "women";
   religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
@@ -288,16 +288,20 @@ export default function Register() {
           dispatch({ type: EActionType.REFERER_PERSON, payload: data })
           console.log("form data REFERER_PERSON :", data);
         }} />;
-      case 8:
-        return;
       case 9:
-        return;
+        return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
+          dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
+          console.log("form data IDENTITY_PROFILE :", data);
+        }} />;
       case 10:
         return;
       case 11:
         return;
       case 12:
-        return;
+        return <EducationProfile onSubmit={(data: IFormEducationProfile[]) => {
+          dispatch({ type: EActionType.EDUCATION_PROFILE, payload: data });
+          console.log("form data :", data);
+        }} />;
       case 13:
         return;
       case 14:
@@ -305,11 +309,20 @@ export default function Register() {
       case 15:
         return;
       case 16:
-        return;
+        return <JobRecord onSubmit={(data) => {
+          dispatch({ type: EActionType.JOB_RECORDS, payload: data })
+          console.log("form data JOB_RECORDS :", data);
+        }} />;
       case 17:
-        return;
+        return <JobInformation onSubmit={(data) => {
+          dispatch({ type: EActionType.JOB_INFORMATION, payload: data })
+          console.log("form data JOB_INFORMATION :", data);
+        }} />;
       case 18:
-        return;
+        return <RefererPerson onSubmit={(data) => {
+          dispatch({ type: EActionType.REFERER_PERSON, payload: data })
+          console.log("form data REFERER_PERSON :", data);
+        }} />;
       case 19:
         return;
       default:

@@ -16,10 +16,9 @@ const form_schema = z.object({
     willing_to_work_at_two_places: z.boolean().optional(),
     retired_or_bought_out: z.boolean().optional(),
     military_person: z.boolean().optional(),
-    has_insurance_history: z.object({
-        type_insurance: z.string(),
-        total_year_of_insurance: z.coerce.number()
-    }).optional()
+    type_insurance: z.string().optional(),
+    total_year_of_insurance: z.coerce.number().optional(),
+    has_insurance_history: z.boolean().optional(),
 })
 
 export type TJobInformationForm = z.infer<typeof form_schema>;
@@ -201,15 +200,15 @@ export default function JobInformation({ onSubmit }: IJobInformationProps) {
                             <div className="mt-2">
                                 <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
                                     <input
-                                        {...register("has_insurance_history.type_insurance")}
+                                        {...register("type_insurance")}
                                         id="fatherName"
                                         className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نوع بیمه"
                                     />
                                 </div>
-                                {errors.has_insurance_history?.type_insurance && (
+                                {errors.type_insurance && (
                                     <span className="text-red-500">
-                                        {errors.has_insurance_history?.type_insurance.message}
+                                        {errors.type_insurance.message}
                                     </span>
                                 )}
                             </div>
@@ -221,15 +220,15 @@ export default function JobInformation({ onSubmit }: IJobInformationProps) {
                             <div className="mt-2">
                                 <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
                                     <input
-                                        {...register("has_insurance_history.total_year_of_insurance")}
+                                        {...register("total_year_of_insurance")}
                                         id="total_year_of_insurance"
                                         className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="جمع سال های سابقه بیمه"
                                     />
                                 </div>
-                                {errors.has_insurance_history?.total_year_of_insurance && (
+                                {errors.total_year_of_insurance && (
                                     <span className="text-red-500">
-                                        {errors.has_insurance_history.total_year_of_insurance.message}
+                                        {errors.total_year_of_insurance.message}
                                     </span>
                                 )}
                             </div>
@@ -240,7 +239,7 @@ export default function JobInformation({ onSubmit }: IJobInformationProps) {
                 <div className="w-full flex justify-center mt-5 gap-2">
 
                     <button
-                        type="submit"
+                        // type="submit"
                         className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                     >
                         قبلی

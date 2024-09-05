@@ -14,7 +14,7 @@ export const form_schema = z.object({
     nationalId: z.string().min(10, "کدملی وارد شده صحیح نیست").refine((data) => isValidIranianNationalCode(data), {
         message: "کدملی وارد شده صحیح نیست"
     }),
-    birthdayDate: z.string({
+    birthdayDate: z.number({
         required_error: "فیلد تاریخ تولد ضروری هست"
     }).min(1),
     birthLocation: z.string().min(1, "فیلد محل تولد ضروری هست"),
@@ -32,7 +32,7 @@ export interface IIdentityProfile extends IRegisterData {
     lastName: string;
     fatherName: string;
     nationalId: string;
-    birthdayDate: string;
+    birthdayDate: number;
     birthLocation: string;
     gender: "men" | "women";
     religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
@@ -145,7 +145,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <Controller
                                 name='birthdayDate'
                                 control={control}
-                                render={({ field }) => <DatePicker className='!z-50' {...field} onChange={(date) => field.onChange(date.value.toString())} />}
+                                render={({ field }) => <DatePicker className='!z-50' {...field} onChange={(date) => field.onChange(date.value.getTime())} />}
 
                             />
                         </div>
