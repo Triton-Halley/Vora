@@ -31,7 +31,7 @@ export default function JobRecord({ onSubmit }: IJobRecordProps) {
     console.log("hasWorkExperience : ", hasWorkExperience)
     const onUpdateRegisterData = useCallback(() => {
         onSubmit(hasWorkExperience ? undefined : jobRecordList)
-    }, [onSubmit, jobRecordList])
+    }, [onSubmit, hasWorkExperience, jobRecordList])
 
     const onDeleteJobRecord = useCallback((index: number) => {
         setJobRecordList((prev) => {

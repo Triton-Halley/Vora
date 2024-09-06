@@ -11,6 +11,8 @@ import RequestedStock, { TRequestedStock } from "./form-component/requested-stoc
 import JobRecord, { TFormJobRecord } from "./form-component/job_record";
 import JobInformation, { TJobInformationForm } from "./form-component/job_information";
 import RefererPerson, { TFormRefererPerson } from "./form-component/referer-person";
+import PersonalInformation, { TFormPersonalInformation } from "./form-component/personal-information";
+import AppearanceProfile, { TFormAppearanceProfile } from "./form-component/appearance-profile";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -35,6 +37,8 @@ export interface IRegisterData {
   job_record: TFormJobRecord[] | undefined
   job_information: TJobInformationForm | undefined
   referer_persons: TFormRefererPerson[] | undefined
+  personal_information: TFormPersonalInformation,
+  appearance_profile: TFormAppearanceProfile
 }
 
 enum EActionType {
@@ -48,7 +52,7 @@ enum EActionType {
   JOB_INFORMATION,
   REFERER_PERSON,
   PERSONAL_PROFILE,
-  VISUAL_PROFILE,
+  APPEARANCE_PROFILE,
   REQUESTED_POSITION,
   COURSES,
   SKILLS,
@@ -181,9 +185,19 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
         data: { ...state.data, referer_persons: referer_person_payload }
       };
     case EActionType.PERSONAL_PROFILE:
-      return { ...state };
-    case EActionType.VISUAL_PROFILE:
-      return { ...state };
+      const personal_information_payload = action.payload as TFormPersonalInformation
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, personal_information: personal_information_payload }
+      };
+    case EActionType.APPEARANCE_PROFILE:
+      const appearance_profile_payload = action.payload as TFormAppearanceProfile
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, appearance_profile: appearance_profile_payload }
+      };
     case EActionType.REQUESTED_POSITION:
       return { ...state };
     case EActionType.COURSES:
@@ -248,7 +262,7 @@ export default function Register() {
   });
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
-      // switch (7) {
+      // switch (13) {
       case 1:
         return (
           <CooperationType
@@ -294,13 +308,19 @@ export default function Register() {
           console.log("form data IDENTITY_PROFILE :", data);
         }} />;
       case 10:
-        return;
+        return <PersonalInformation onSubmit={(data) => {
+          dispatch({ type: EActionType.PERSONAL_PROFILE, payload: data });
+          console.log("form data IDENTITY_PROFILE :", data);
+        }} />;
       case 11:
-        return;
+        return <AppearanceProfile onSubmit={(data) => {
+          dispatch({ type: EActionType.APPEARANCE_PROFILE, payload: data });
+          console.log("form data APPEARANCE_PROFILE :", data)
+        }} />;
       case 12:
-        return <EducationProfile onSubmit={(data: IFormEducationProfile[]) => {
+        return <EducationProfile onSubmit={(data) => {
           dispatch({ type: EActionType.EDUCATION_PROFILE, payload: data });
-          console.log("form data :", data);
+          console.log("form data EDUCATION_PROFILE :", data);
         }} />;
       case 13:
         return;
@@ -328,7 +348,7 @@ export default function Register() {
       default:
         throw new Error("wrong unique Id");
     }
-  }, [form, state.state.current_step.uniqueId]);
+  }, [state.state.current_step.uniqueId]);
 
   return (
     <div className="w-full flex justify-center my-10">
