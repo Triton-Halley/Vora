@@ -13,6 +13,7 @@ import JobInformation, { TJobInformationForm } from "./form-component/job_inform
 import RefererPerson, { TFormRefererPerson } from "./form-component/referer-person";
 import PersonalInformation, { TFormPersonalInformation } from "./form-component/personal-information";
 import AppearanceProfile, { TFormAppearanceProfile } from "./form-component/appearance-profile";
+import RequestedJob from "./form-component/requested_job";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -261,8 +262,8 @@ export default function Register() {
     resolver: zodResolver(form_schema),
   });
   const get_form = useCallback(() => {
-    switch (state.state.current_step.uniqueId) {
-      // switch (13) {
+    // switch (state.state.current_step.uniqueId) {
+    switch (13) {
       case 1:
         return (
           <CooperationType
@@ -310,7 +311,7 @@ export default function Register() {
       case 10:
         return <PersonalInformation onSubmit={(data) => {
           dispatch({ type: EActionType.PERSONAL_PROFILE, payload: data });
-          console.log("form data IDENTITY_PROFILE :", data);
+          console.log("form data PERSONAL_PROFILE :", data);
         }} />;
       case 11:
         return <AppearanceProfile onSubmit={(data) => {
@@ -323,7 +324,10 @@ export default function Register() {
           console.log("form data EDUCATION_PROFILE :", data);
         }} />;
       case 13:
-        return;
+        return <RequestedJob onSubmit={(data) => {
+          dispatch({ type: EActionType.REQUESTED_POSITION, payload: data });
+          console.log("form data REQUESTED_POSITION :", data)
+        }} />;
       case 14:
         return;
       case 15:

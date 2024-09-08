@@ -30,6 +30,7 @@ export default function JobRecord({ onSubmit }: IJobRecordProps) {
     const hasWorkExperience = watch("noWorkExperience")
     console.log("hasWorkExperience : ", hasWorkExperience)
     const onUpdateRegisterData = useCallback(() => {
+        
         onSubmit(hasWorkExperience ? undefined : jobRecordList)
     }, [onSubmit, hasWorkExperience, jobRecordList])
 

@@ -8,7 +8,49 @@ export interface IPersonalInformationProps {
 }
 // maritalStatus
 const form_schema = z.object({
-    maritalStatus: z.enum(["مجرد", "متاهل", "متارکه", "فوت همسر"]),
+    marital: z.object({
+        status: z.enum(["مجرد", "متاهل", "متارکه", "فوت همسر"]),
+        partner_name: z.string().optional(),
+        partner_education: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]).optional(),
+        partner_job: z.string().optional(),
+        partner_workspace: z.string().optional(),
+        num_of_children: z.coerce.number().optional()
+
+    }).superRefine((val, ctx) => {
+        if (val.status === "متاهل" && (val.partner_name === undefined || val.partner_name.length === 0)) {
+            ctx.addIssue({
+                code: "custom",
+                message: "فیلد نام و نام خانوادگی همسر ضرروری است",
+                path: ["partner_name"],
+                params: {
+                    test: "salam"
+                }
+            })
+        }
+        if (val.status === "متاهل" && (val.num_of_children === undefined)) {
+            ctx.addIssue({
+                code: "custom",
+                message: "فیلد تعداد فرزند ضرروری است",
+                path: ["num_of_children"]
+            })
+        }
+        if (val.status === "متاهل" && (val.partner_education === undefined || val.partner_education.length === 0)) {
+            ctx.addIssue({
+                code: "custom",
+                message: "فیلد تحصیلات همسر ضرروری است",
+                path: ["partner_education"]
+            })
+        }
+        if (val.status === "متاهل" && (val.partner_job === undefined || val.partner_job.length === 0)) {
+            ctx.addIssue({
+                code: "custom",
+                message: "فیلد شعل همسر ضرروری است",
+                path: ["partner_job"]
+            })
+        } else {
+            return z.OK
+        }
+    }),
     militaryServiceStatus: z.enum(["کارت پایان خدمت", "در حال خدمت", "معافیت تحصیلی", "معافیت دائم", "انجام نشده"]),
     fatherEducation: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]),
     fatherJob: z.string().min(1, "فیلد شغل مادر ضرروری است"),
@@ -19,30 +61,31 @@ const form_schema = z.object({
     addressOfResidence: z.string().min(1, "فیلد آدرس محل سکونت ضرروری است"),
     homeTel: z.coerce.number(),
     durationAtCurrentResidence: z.string().min(1, "فیلد مدت زمان سکونت ضرروری است"),
-
 })
 export type TFormPersonalInformation = z.infer<typeof form_schema>
 export default function PersonalInformation({ onSubmit }: IPersonalInformationProps) {
 
-    const { handleSubmit, formState: { errors }, register } = useForm<TFormPersonalInformation>({
+    const { handleSubmit, formState: { errors, ...formstate }, register, watch, ...p } = useForm<TFormPersonalInformation>({
         resolver: zodResolver(form_schema)
     })
-
+    console.log("formstate : ", formstate, "\n", "errors : ", errors)
+    console.log("other : ", p)
+    const maritalStatus = watch("marital.status")
     return (
         <div>
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div className='grid grid-cols-3 gap-5'>
                     <div>
                         <label
-                            htmlFor="maritalStatus"
+                            htmlFor="marital.status"
                             className="block text-sm font-medium leading-6 text-gray-900"
                         >
                             وضعیت تاهل
                         </label>
                         <div className="mt-2">
                             <select
-                                {...register("maritalStatus")}
-                                id="maritalStatus"
+                                {...register("marital.status")}
+                                id="marital.status"
                                 className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                             >
@@ -51,13 +94,125 @@ export default function PersonalInformation({ onSubmit }: IPersonalInformationPr
                                 <option value={"متارکه"}>متارکه</option>
                                 <option value={"فوت همسر"}>فوت همسر</option>
                             </select>
-                            {errors.maritalStatus && (
+                            {errors.marital?.status && (
                                 <span className="text-red-500">
-                                    {errors.maritalStatus.message}
+                                    {errors.marital.status.message}
                                 </span>
                             )}
                         </div>
                     </div>
+                    {maritalStatus === "متاهل" && (<>
+                        <div className="">
+                            <label htmlFor="marital.partner_name" className="block text-sm font-medium leading-6 text-gray-900">
+                                نام و نام خانوادگی همسر
+                            </label>
+                            <div className="mt-2">
+                                <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                                    <input
+                                        {...register("marital.partner_name")}
+                                        id="marital.partner_name"
+                                        className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                        placeholder="نام و نام خانوادگی همسر"
+                                    />
+                                </div>
+                            </div>
+                            {errors.marital?.partner_name && (
+                                <span className="text-red-500">
+                                    {errors.marital.partner_name.message}
+                                </span>
+                            )}
+                        </div>
+                        <div className="">
+                            <label htmlFor="marital.partner_education" className="block text-sm font-medium leading-6 text-gray-900">
+                                تحصیلات همسر
+                            </label>
+                            <div className="mt-2">
+                                <select
+                                    {...register("marital.partner_education")}
+                                    id="marital.partner_education"
+                                    className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
+          ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
+                                >
+                                    <option value={"زیر دیپلم"}>زیر دیپلم</option>
+                                    <option value={"دیپلم"}>دیپلم</option>
+                                    <option value={"دانشجو"}>دانشجو</option>
+                                    <option value={"کاردانی"}>کاردانی</option>
+                                    <option value={"کارشناسی"}>کارشناسی</option>
+                                    <option value={"کارشناسی ارشد"}>کارشناسی ارشد</option>
+                                    <option value={"دکتر"}>دکتر</option>
+                                </select>
+                                {errors.marital?.partner_education && (
+                                    <span className="text-red-500">
+                                        {errors.marital.partner_education.message}
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+                        <div className="">
+                            <label htmlFor="marital.partner_job" className="block text-sm font-medium leading-6 text-gray-900">
+                                شغل همسر
+                            </label>
+                            <div className="mt-2">
+                                <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                                    <input
+                                        {...register("marital.partner_job")}
+                                        id="marital.partner_job"
+                                        className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                        placeholder="شغل همسر"
+                                    />
+                                </div>
+                            </div>
+                            {errors.marital?.partner_job && (
+                                <span className="text-red-500">
+                                    {errors.marital.partner_job.message}
+                                </span>
+                            )}
+                        </div>
+                        <div className="">
+                            <label htmlFor="marital.partner_workspace" className="block text-sm font-medium leading-6 text-gray-900">
+                                محل کار همسر
+                            </label>
+                            <div className="mt-2">
+                                <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                                    <input
+                                        {...register("marital.partner_workspace")}
+                                        id="marital.partner_workspace"
+                                        className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                        placeholder="محل کار همسر"
+                                    />
+                                </div>
+                            </div>
+                            {errors.marital?.partner_workspace && (
+                                <span className="text-red-500">
+                                    {errors.marital.partner_workspace.message}
+                                </span>
+                            )}
+                        </div>
+                        <div className="">
+                            <label htmlFor="marital.num_of_children" className="block text-sm font-medium leading-6 text-gray-900">
+                                تعداد فرزند
+                            </label>
+                            <div className="mt-2">
+                                <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                                    <input
+                                        {...register("marital.num_of_children")}
+                                        id="marital.num_of_children"
+                                        defaultValue={0}
+                                        type='number'
+                                        className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                        placeholder="تعداد فرزند"
+                                    />
+                                </div>
+                            </div>
+                            {errors.marital?.num_of_children && (
+                                <span className="text-red-500">
+                                    {errors.marital.num_of_children.message}
+                                </span>
+                            )}
+                        </div>
+
+
+                    </>)}
                     <div>
                         <label
                             htmlFor="militaryServiceStatus"
