@@ -13,7 +13,7 @@ import JobInformation, { TJobInformationForm } from "./form-component/job_inform
 import RefererPerson, { TFormRefererPerson } from "./form-component/referer-person";
 import PersonalInformation, { TFormPersonalInformation } from "./form-component/personal-information";
 import AppearanceProfile, { TFormAppearanceProfile } from "./form-component/appearance-profile";
-import RequestedJob from "./form-component/requested_job";
+import RequestedJob, { TFormRequestedJob } from "./form-component/requested_job";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -40,6 +40,7 @@ export interface IRegisterData {
   referer_persons: TFormRefererPerson[] | undefined
   personal_information: TFormPersonalInformation,
   appearance_profile: TFormAppearanceProfile
+  request_position: TFormRequestedJob[]
 }
 
 enum EActionType {
@@ -200,7 +201,12 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
         data: { ...state.data, appearance_profile: appearance_profile_payload }
       };
     case EActionType.REQUESTED_POSITION:
-      return { ...state };
+      const request_position_payload = action.payload as TFormRequestedJob[]
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, request_position: request_position_payload }
+      };
     case EActionType.COURSES:
       return { ...state };
     case EActionType.SKILLS:
@@ -262,8 +268,8 @@ export default function Register() {
     resolver: zodResolver(form_schema),
   });
   const get_form = useCallback(() => {
-    // switch (state.state.current_step.uniqueId) {
-    switch (13) {
+    switch (state.state.current_step.uniqueId) {
+      // switch (13) {
       case 1:
         return (
           <CooperationType

@@ -109,7 +109,7 @@ export default function RequestedJob({ onSubmit }: IRequestedJobProps) {
             return temp;
         })
         reset()
-    }, [jobList, planEndCertificate])
+    }, [planEndCertificate, reset])
 
     const onDeleteJobFromList = useCallback((index: number) => {
         setJobList((prev) => {
@@ -117,7 +117,7 @@ export default function RequestedJob({ onSubmit }: IRequestedJobProps) {
             temp.splice(index, 1);
             return temp;
         })
-    }, [jobList])
+    }, [])
 
     const requested_job_field = watch("job_field")
     const hasPlanEnd = watch("plan_end.hasPlanEnd")
@@ -156,7 +156,7 @@ export default function RequestedJob({ onSubmit }: IRequestedJobProps) {
                                             <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{job.job_requested}</td>
                                             <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{job.job_type}</td>
                                             <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{job.requested_salary}</td>
-                                            <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-0 text-center">
+                                            <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-sm font-medium sm:pr-0 text-center">
                                                 <span onClick={() => onDeleteJobFromList(index)} className="text-indigo-600 hover:text-indigo-900">
                                                     حذف
                                                 </span>
@@ -321,80 +321,81 @@ export default function RequestedJob({ onSubmit }: IRequestedJobProps) {
                             className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
                         />
                     </div>
-                    {hasPlanEnd && (<>
-                        <div className="">
-                            <label htmlFor="plan_end.plan_end_code" className="block text-sm font-medium leading-6 text-gray-900">
 
-                                کد پایان طرح
-                            </label>
-                            <div className="mt-2">
-                                <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                                    <input
-                                        {...register("plan_end.plan_end_code")}
-                                        id="plan_end.plan_end_code"
-                                        type='number'
-                                        className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                                        placeholder="کد پایان طرح"
-                                    />
-                                </div>
-                            </div>
-                            {errors.plan_end?.plan_end_code && (
-                                <span className="text-red-500">
-                                    {errors.plan_end.plan_end_code.message}
-                                </span>
-                            )}
-                        </div>
-                        <div className="">
-                            <label htmlFor="plan_end.plan_end_date" className="block text-sm font-medium leading-6 text-gray-900">
-                                تاریخ پایان طرح
-                            </label>
-                            <div className="mt-2">
-                                <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md datepicker-form-component">
-                                    <Controller
-                                        name='plan_end.plan_end_date'
-                                        control={control}
-                                        render={({ field }) => <DatePicker className='!z-50' {...field} onChange={(date) => field.onChange(date.value.getTime())} />}
-
-                                    />
-                                </div>
-                                {errors.plan_end?.plan_end_date && (
-                                    <span className="text-red-500">
-                                        {errors.plan_end.plan_end_date.message}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-                        <div className="">
-                            <label htmlFor="plan_end.plan_end_certificate" className="block text-sm font-medium leading-6 text-gray-900">
-                                مدرک تحصیلی/ پایان طرح
-                            </label>
-                            <div className="mt-2">
-                                <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                                    <input
-                                        id="plan_end.plan_end_certificate"
-                                        type='file'
-                                        className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                                        placeholder="مدرک تحصیلی/ پایان طرح"
-                                        onChange={(e) => {
-                                            if (e.target.files) {
-                                                setPlanEndCertificate(e.target.files)
-                                            }
-                                        }}
-                                    />
-                                </div>
-                                {planEndCertificateError && (
-                                    <span className="text-red-500">
-                                        {planEndCertificateError}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-                    </>)}
                     <div className="self-end">
                         <button className='text-indigo-700 hover:text-indigo-900 font-semibold transition-colors duration-300 !cursor-pointer'>افزودن</button>
                     </div>
                 </div>
             </form>
+            {hasPlanEnd && (<>
+                <div className="">
+                    <label htmlFor="plan_end.plan_end_code" className="block text-sm font-medium leading-6 text-gray-900">
+
+                        کد پایان طرح
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("plan_end.plan_end_code")}
+                                id="plan_end.plan_end_code"
+                                type='number'
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="کد پایان طرح"
+                            />
+                        </div>
+                    </div>
+                    {errors.plan_end?.plan_end_code && (
+                        <span className="text-red-500">
+                            {errors.plan_end.plan_end_code.message}
+                        </span>
+                    )}
+                </div>
+                <div className="">
+                    <label htmlFor="plan_end.plan_end_date" className="block text-sm font-medium leading-6 text-gray-900">
+                        تاریخ پایان طرح
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md datepicker-form-component">
+                            <Controller
+                                name='plan_end.plan_end_date'
+                                control={control}
+                                render={({ field }) => <DatePicker className='!z-50' {...field} onChange={(date) => field.onChange(date.value.getTime())} />}
+
+                            />
+                        </div>
+                        {errors.plan_end?.plan_end_date && (
+                            <span className="text-red-500">
+                                {errors.plan_end.plan_end_date.message}
+                            </span>
+                        )}
+                    </div>
+                </div>
+                <div className="">
+                    <label htmlFor="plan_end.plan_end_certificate" className="block text-sm font-medium leading-6 text-gray-900">
+                        مدرک تحصیلی/ پایان طرح
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                id="plan_end.plan_end_certificate"
+                                type='file'
+                                className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="مدرک تحصیلی/ پایان طرح"
+                                onChange={(e) => {
+                                    if (e.target.files) {
+                                        setPlanEndCertificate(e.target.files)
+                                    }
+                                }}
+                            />
+                        </div>
+                        {planEndCertificateError && (
+                            <span className="text-red-500">
+                                {planEndCertificateError}
+                            </span>
+                        )}
+                    </div>
+                </div>
+            </>)}
             <div className="w-full flex justify-center mt-5 gap-2">
 
                 <button
