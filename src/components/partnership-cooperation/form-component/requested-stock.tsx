@@ -2,9 +2,12 @@ import React from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { IRegisterData } from '../register';
 
 export interface IRequestedStockProps {
-  onSubmit: (data: TRequestedStock) => void
+  onSubmit: (data: TRequestedStock) => void;
+  onStepBack: () => void;
+  defaultValue: IRegisterData;
 }
 
 export const form_schema = z.object({
@@ -16,7 +19,7 @@ export type TRequestedStock = z.infer<typeof form_schema>;
 
 
 
-export default function RequestedStock({ onSubmit }: IRequestedStockProps) {
+export default function RequestedStock({ onSubmit, onStepBack, defaultValue }: IRequestedStockProps) {
 
   const { handleSubmit, register, formState: { errors }, reset } = useForm<TRequestedStock>({
     resolver: zodResolver(form_schema)
@@ -77,6 +80,7 @@ export default function RequestedStock({ onSubmit }: IRequestedStockProps) {
 
           <button
             type="button"
+            onClick={onStepBack}
             className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
           >
             قبلی

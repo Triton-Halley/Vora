@@ -4,9 +4,12 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { DatePicker } from 'zaman'
 import { z } from 'zod'
+import { IRegisterData } from '../register'
 
 export interface IRequestedJobProps {
-    onSubmit: (data: TFormRequestedJob[]) => void
+    onSubmit: (data: TFormRequestedJob[]) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 
 const job_requested = {
@@ -44,7 +47,7 @@ const form_schema = z.object({
         hasPlanEnd: z.boolean(),
         plan_end_code: z.coerce.number().optional(),
         plan_end_date: z.coerce.number().optional(),
-        // plan_end_certificate: z.instanceof(FileList).optional()
+        plan_end_certificate: z.instanceof(FileList).optional()
     }).optional().superRefine((val, ctx) => {
         if (val) {
             if (val.hasPlanEnd && (val.plan_end_code === undefined || val.plan_end_code <= 0)) {
@@ -61,13 +64,6 @@ const form_schema = z.object({
                     path: ["plan_end_date"]
                 })
             }
-            // if (val.hasPlanEnd && (val.plan_end_certificate === undefined || val.plan_end_certificate.length === 0)) {
-            //     ctx.addIssue({
-            //         code: "custom",
-            //         message: "مدرک تحصیلی/ پایان طرح را وارد بکنید",
-            //         path: ["plan_end_certificate"]
-            //     })
-            // }
         }
     }),
     requested_shift: z.string().optional()
@@ -75,7 +71,7 @@ const form_schema = z.object({
 
 export type TFormRequestedJob = z.infer<typeof form_schema>;
 
-export default function RequestedJob({ onSubmit }: IRequestedJobProps) {
+export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRequestedJobProps) {
     const [jobList, setJobList] = useState<TFormRequestedJob[]>([])
     const { handleSubmit, register, reset, formState: { errors }, watch, control } = useForm<TFormRequestedJob>({
         resolver: zodResolver(form_schema)
@@ -267,26 +263,7 @@ export default function RequestedJob({ onSubmit }: IRequestedJobProps) {
                             )}
                         </div>
                     </div>
-                    <div className="">
-                        <label htmlFor="requested_shift" className="block text-sm font-medium leading-6 text-gray-900">
-                            نوع شیفت درخواستی
-                        </label>
-                        <div className="mt-2">
-                            <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                                <input
-                                    {...register("requested_shift")}
-                                    id="requested_shift"
-                                    className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                                    placeholder="نوع شیفت درخواستی"
-                                />
-                            </div>
-                        </div>
-                        {errors.requested_shift && (
-                            <span className="text-red-500">
-                                {errors.requested_shift.message}
-                            </span>
-                        )}
-                    </div>
+
                     <div className="">
                         <label htmlFor="requested_salary" className="block text-sm font-medium leading-6 text-gray-900">
 
@@ -400,6 +377,7 @@ export default function RequestedJob({ onSubmit }: IRequestedJobProps) {
 
                 <button
                     type='button'
+                    onClick={onStepBack}
                     className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                     قبلی

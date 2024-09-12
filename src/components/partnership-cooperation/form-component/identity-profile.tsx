@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useForm, UseFormReturn, Controller } from 'react-hook-form'
 import { form_type, IRegisterData } from '../register'
 import { z } from 'zod';
@@ -40,13 +40,29 @@ export interface IIdentityProfile extends IRegisterData {
     avatar: FileList;
 }
 export interface IIdentityProfileProps {
-    onSubmit: (data: IIdentityProfile) => void
+    onSubmit: (data: IIdentityProfile) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 
-export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
+export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: IIdentityProfileProps) {
+
+    const defaultValue_form: TFormIdentityProfile = useMemo(() => ({
+        avatar: defaultValue.avatar,
+        birthdayDate: defaultValue.birthdayDate,
+        birthLocation: defaultValue.birthLocation,
+        fatherName: defaultValue.fatherName,
+        firstName: defaultValue.firstName,
+        gender: defaultValue.gender,
+        lastName: defaultValue.lastName,
+        nationalId: defaultValue.nationalId,
+        nationality: defaultValue.nationality,
+        religion: defaultValue.religion
+    }), [defaultValue])
 
     const { handleSubmit, register, formState: { errors }, control } = useForm<TFormIdentityProfile>({
-        resolver: zodResolver(form_schema)
+        resolver: zodResolver(form_schema),
+        defaultValues: defaultValue_form
     })
 
     return (
@@ -145,7 +161,7 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
                             <Controller
                                 name='birthdayDate'
                                 control={control}
-                                render={({ field }) => <DatePicker className='!z-50' {...field} onChange={(date) => field.onChange(date.value.getTime())} />}
+                                render={({ field }) => <DatePicker className='!z-50' defaultValue={field.value} onChange={(date) => field.onChange(date.value.getTime())} />}
 
                             />
                         </div>
@@ -278,7 +294,8 @@ export default function IdentityProfile({ onSubmit }: IIdentityProfileProps) {
             <div className="w-full flex justify-center mt-5 gap-2">
 
                 <button
-                    type="submit"
+                    type="button"
+                    onClick={onStepBack}
                     className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                     قبلی

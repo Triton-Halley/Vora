@@ -2,9 +2,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import React from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { IRegisterData } from '../register';
 
 export interface IPersonalInformationProps {
-    onSubmit: (data: TFormPersonalInformation) => void
+    onSubmit: (data: TFormPersonalInformation) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 // maritalStatus
 const form_schema = z.object({
@@ -63,13 +66,11 @@ const form_schema = z.object({
     durationAtCurrentResidence: z.string().min(1, "فیلد مدت زمان سکونت ضرروری است"),
 })
 export type TFormPersonalInformation = z.infer<typeof form_schema>
-export default function PersonalInformation({ onSubmit }: IPersonalInformationProps) {
+export default function PersonalInformation({ onSubmit, onStepBack, defaultValue }: IPersonalInformationProps) {
 
     const { handleSubmit, formState: { errors, ...formstate }, register, watch, ...p } = useForm<TFormPersonalInformation>({
         resolver: zodResolver(form_schema)
     })
-    console.log("formstate : ", formstate, "\n", "errors : ", errors)
-    console.log("other : ", p)
     const maritalStatus = watch("marital.status")
     return (
         <div>
@@ -457,6 +458,7 @@ export default function PersonalInformation({ onSubmit }: IPersonalInformationPr
 
                     <button
                         type='button'
+                        onClick={onStepBack}
                         className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                     >
                         قبلی

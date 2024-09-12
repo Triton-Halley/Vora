@@ -6,6 +6,7 @@ import { IRegisterData } from "../register";
 
 export interface ICooperationTypeProps {
   onSubmit: (data: ICooperationType) => void;
+  defaultValue: IRegisterData;
 }
 
 
@@ -21,6 +22,7 @@ export interface ICooperationType extends IRegisterData {
 }
 export default function CooperationType({
   onSubmit,
+  defaultValue
 }: ICooperationTypeProps) {
 
   const form = useForm<TFormCooperationType>({

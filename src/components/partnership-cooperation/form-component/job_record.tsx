@@ -3,10 +3,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import React, { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { IRegisterData } from '../register'
 
 
 export interface IJobRecordProps {
-    onSubmit: (data: TFormJobRecord[] | undefined) => void
+    onSubmit: (data: TFormJobRecord[] | undefined) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 
 const form_schema = z.object({
@@ -21,7 +24,7 @@ const form_schema = z.object({
 
 export type TFormJobRecord = z.infer<typeof form_schema>
 
-export default function JobRecord({ onSubmit }: IJobRecordProps) {
+export default function JobRecord({ onSubmit, onStepBack ,defaultValue }: IJobRecordProps) {
     const [jobRecordList, setJobRecordList] = useState<TFormJobRecord[]>([])
     const [noWorkExperience, setNoWorkExperience] = useState<boolean>(false)
     const { handleSubmit, register, formState: { errors }, reset, watch } = useForm<TFormJobRecord>({
@@ -30,7 +33,7 @@ export default function JobRecord({ onSubmit }: IJobRecordProps) {
     const hasWorkExperience = watch("noWorkExperience")
     console.log("hasWorkExperience : ", hasWorkExperience)
     const onUpdateRegisterData = useCallback(() => {
-        
+
         onSubmit(hasWorkExperience ? undefined : jobRecordList)
     }, [onSubmit, hasWorkExperience, jobRecordList])
 
@@ -245,6 +248,8 @@ export default function JobRecord({ onSubmit }: IJobRecordProps) {
             <div className="w-full flex justify-center mt-5 gap-2">
 
                 <button
+                    type='button'
+                    onClick={onStepBack}
                     className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                     قبلی

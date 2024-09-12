@@ -14,6 +14,9 @@ import RefererPerson, { TFormRefererPerson } from "./form-component/referer-pers
 import PersonalInformation, { TFormPersonalInformation } from "./form-component/personal-information";
 import AppearanceProfile, { TFormAppearanceProfile } from "./form-component/appearance-profile";
 import RequestedJob, { TFormRequestedJob } from "./form-component/requested_job";
+import CoursesForm, { TFormCoursesForm } from "./form-component/courses-form";
+import SkillsForm, { TFormSkillsForm } from "./form-component/skills-form";
+import RelationsInformation, { TFormRelationsInformation } from "./form-component/relations_informations";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -40,7 +43,10 @@ export interface IRegisterData {
   referer_persons: TFormRefererPerson[] | undefined
   personal_information: TFormPersonalInformation,
   appearance_profile: TFormAppearanceProfile
-  request_position: TFormRequestedJob[]
+  request_position: TFormRequestedJob[],
+  courses: TFormCoursesForm[],
+  skills: TFormSkillsForm,
+  relations: TFormRelationsInformation
 }
 
 enum EActionType {
@@ -59,6 +65,7 @@ enum EActionType {
   COURSES,
   SKILLS,
   INTRODUCE_RELATIONS,
+  BACK
 }
 
 type TReducerAction = {
@@ -208,10 +215,32 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
         data: { ...state.data, request_position: request_position_payload }
       };
     case EActionType.COURSES:
-      return { ...state };
+      const course_payload = action.payload as TFormCoursesForm[]
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, courses: course_payload }
+      };
     case EActionType.SKILLS:
-      return { ...state };
+      const skills_payload = action.payload as TFormSkillsForm
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, skills: skills_payload }
+      };
     case EActionType.INTRODUCE_RELATIONS:
+      const relations_information_payload = action.payload as TFormRelationsInformation
+      return {
+        ...state,
+        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data, relations: relations_information_payload }
+      };
+    case EActionType.BACK:
+      return {
+        ...state,
+        state: { ...stepBackStateObj(state.state.current_step.uniqueId, state.state.steps) },
+        data: { ...state.data }
+      }
     default:
       return { ...state };
   }
@@ -248,6 +277,31 @@ function updateStepStateObj(uniqueId: number, steps: TStep[]): {
   }
 }
 
+function stepBackStateObj(uniqueId: number, steps: TStep[]): {
+  steps: TStep[];
+  current_step: TStep;
+} {
+  const prevUniqueId = uniqueId - 1;
+  return {
+    steps: steps.map((step) => {
+      if (step.uniqueId === uniqueId) {
+        return { ...step, status: "upcoming" }
+      }
+      if (step.uniqueId === prevUniqueId) {
+        return { ...step, status: "current" }
+
+      }
+      return step
+    }),
+    current_step: {
+      uniqueId: prevUniqueId,
+      id: steps.find(step => step.uniqueId === prevUniqueId)!.id,
+      name: steps.find(step => step.uniqueId === prevUniqueId)!.name,
+      status: "current"
+    }
+  }
+}
+
 export default function Register() {
   const [state, dispatch] = useReducer(reducerFunc, {
     state: {
@@ -267,9 +321,14 @@ export default function Register() {
   const form = useForm<form_type>({
     resolver: zodResolver(form_schema),
   });
+
+  const step_back = useCallback(() => {
+    dispatch({ type: EActionType.BACK, payload: undefined })
+  }, [])
+
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
-      // switch (13) {
+      // switch (19) {
       case 1:
         return (
           <CooperationType
@@ -277,88 +336,149 @@ export default function Register() {
               console.log("form data :", data);
               dispatch({ type: EActionType.COOPERATION_TYPE, payload: data });
             }}
+             defaultValue={state.data}
           />
         );
       case 2:
         return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 3:
         return <EducationProfile onSubmit={(data: IFormEducationProfile[]) => {
           dispatch({ type: EActionType.EDUCATION_PROFILE, payload: data });
           console.log("form data :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 4:
         return <RequestedStock onSubmit={(data) => {
           dispatch({ type: EActionType.REQUESTED_STOCK, payload: data })
           console.log("form data REQUESTED_STOCK :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 5:
         return <JobRecord onSubmit={(data) => {
           dispatch({ type: EActionType.JOB_RECORDS, payload: data })
           console.log("form data JOB_RECORDS :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 6:
         return <JobInformation onSubmit={(data) => {
           dispatch({ type: EActionType.JOB_INFORMATION, payload: data })
           console.log("form data JOB_INFORMATION :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 7:
         return <RefererPerson onSubmit={(data) => {
           dispatch({ type: EActionType.REFERER_PERSON, payload: data })
           console.log("form data REFERER_PERSON :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 9:
         return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data IDENTITY_PROFILE :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 10:
         return <PersonalInformation onSubmit={(data) => {
           dispatch({ type: EActionType.PERSONAL_PROFILE, payload: data });
           console.log("form data PERSONAL_PROFILE :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 11:
         return <AppearanceProfile onSubmit={(data) => {
           dispatch({ type: EActionType.APPEARANCE_PROFILE, payload: data });
           console.log("form data APPEARANCE_PROFILE :", data)
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 12:
         return <EducationProfile onSubmit={(data) => {
           dispatch({ type: EActionType.EDUCATION_PROFILE, payload: data });
           console.log("form data EDUCATION_PROFILE :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 13:
         return <RequestedJob onSubmit={(data) => {
           dispatch({ type: EActionType.REQUESTED_POSITION, payload: data });
           console.log("form data REQUESTED_POSITION :", data)
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 14:
-        return;
+        return <CoursesForm onSubmit={(data) => {
+          dispatch({ type: EActionType.COURSES, payload: data });
+          console.log("form data COURSES :", data)
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />
       case 15:
-        return;
+        return <SkillsForm onSubmit={(data) => {
+          dispatch({ type: EActionType.SKILLS, payload: data });
+          console.log("form data SKILLS :", data)
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />
       case 16:
         return <JobRecord onSubmit={(data) => {
           dispatch({ type: EActionType.JOB_RECORDS, payload: data })
           console.log("form data JOB_RECORDS :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 17:
         return <JobInformation onSubmit={(data) => {
           dispatch({ type: EActionType.JOB_INFORMATION, payload: data })
           console.log("form data JOB_INFORMATION :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 18:
         return <RefererPerson onSubmit={(data) => {
           dispatch({ type: EActionType.REFERER_PERSON, payload: data })
           console.log("form data REFERER_PERSON :", data);
-        }} />;
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       case 19:
-        return;
+        return <RelationsInformation onSubmit={(data) => {
+          dispatch({ type: EActionType.INTRODUCE_RELATIONS, payload: data })
+          console.log("form data INTRODUCE_RELATIONS :", data);
+        }}
+          onStepBack={step_back}
+          defaultValue={state.data}
+        />;
       default:
         throw new Error("wrong unique Id");
     }
-  }, [state.state.current_step.uniqueId]);
+  }, [state.state.current_step.uniqueId, step_back]);
 
   return (
     <div className="w-full flex justify-center my-10">

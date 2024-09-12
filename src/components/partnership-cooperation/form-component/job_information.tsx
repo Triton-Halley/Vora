@@ -3,9 +3,12 @@ import React from 'react'
 import { Controller, useForm } from 'react-hook-form';
 import { DatePicker } from 'zaman';
 import { z } from 'zod'
+import { IRegisterData } from '../register';
 
 export interface IJobInformationProps {
-    onSubmit: (data: TJobInformationForm) => void
+    onSubmit: (data: TJobInformationForm) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 
 const form_schema = z.object({
@@ -22,7 +25,7 @@ const form_schema = z.object({
 })
 
 export type TJobInformationForm = z.infer<typeof form_schema>;
-export default function JobInformation({ onSubmit }: IJobInformationProps) {
+export default function JobInformation({ onSubmit, onStepBack , defaultValue }: IJobInformationProps) {
 
     const { handleSubmit, register, formState: { errors }, control, watch } = useForm<TJobInformationForm>({
         resolver: zodResolver(form_schema)
@@ -239,7 +242,8 @@ export default function JobInformation({ onSubmit }: IJobInformationProps) {
                 <div className="w-full flex justify-center mt-5 gap-2">
 
                     <button
-                        // type="submit"
+                        type="button"
+                        onClick={onStepBack}
                         className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                     >
                         قبلی

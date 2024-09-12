@@ -2,9 +2,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import React from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { IRegisterData } from '../register';
 
 export interface IAppearanceProfileProps {
-    onSubmit: (data: TFormAppearanceProfile) => void
+    onSubmit: (data: TFormAppearanceProfile) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 
 const form_schema = z.object({
@@ -18,7 +21,7 @@ const form_schema = z.object({
 })
 
 export type TFormAppearanceProfile = z.infer<typeof form_schema>
-export default function AppearanceProfile({ onSubmit }: IAppearanceProfileProps) {
+export default function AppearanceProfile({ onSubmit, onStepBack , defaultValue }: IAppearanceProfileProps) {
 
     const { handleSubmit, register, formState: { errors }, watch } = useForm<TFormAppearanceProfile>({
         resolver: zodResolver(form_schema)
@@ -179,6 +182,7 @@ export default function AppearanceProfile({ onSubmit }: IAppearanceProfileProps)
 
                     <button
                         type='button'
+                        onClick={onStepBack}
                         className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                     >
                         قبلی

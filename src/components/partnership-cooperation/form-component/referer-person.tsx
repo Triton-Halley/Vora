@@ -3,9 +3,12 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import React, { use, useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { IRegisterData } from '../register'
 
 export interface IRefererPersonProps {
-    onSubmit: (data: TFormRefererPerson[]) => void
+    onSubmit: (data: TFormRefererPerson[]) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 
 const form_schema = z.object({
@@ -22,7 +25,7 @@ const form_schema = z.object({
 
 export type TFormRefererPerson = z.infer<typeof form_schema>
 
-export default function RefererPerson({ onSubmit }: IRefererPersonProps) {
+export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IRefererPersonProps) {
     const [refererPersonList, setRefererPersonList] = useState<TFormRefererPerson[]>([])
     const { handleSubmit, register, formState: { errors }, reset } = useForm<TFormRefererPerson>({
         resolver: zodResolver(form_schema)
@@ -282,6 +285,7 @@ export default function RefererPerson({ onSubmit }: IRefererPersonProps) {
             <div className="w-full flex justify-center mt-5 gap-2">
 
                 <button
+                    onClick={onStepBack}
                     className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                     قبلی

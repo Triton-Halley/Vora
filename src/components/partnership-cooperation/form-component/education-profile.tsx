@@ -1,11 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { IRegisterData } from '../register';
 import { TrashIcon } from "@heroicons/react/24/outline"
 export interface IEducationProfileProps {
-    onSubmit: (data: IFormEducationProfile[]) => void
+    onSubmit: (data: IFormEducationProfile[]) => void;
+    onStepBack: () => void;
+    defaultValue: IRegisterData;
 }
 
 export const form_schema = z.object({
@@ -33,12 +35,13 @@ export interface IFormEducationProfile {
     certificate: FileList | undefined;
 }
 
-export default function EducationProfile({ onSubmit }: IEducationProfileProps) {
+export default function EducationProfile({ onSubmit, onStepBack , defaultValue }: IEducationProfileProps) {
     const [certificateDetail, setCertificateDetail] = useState<TFormEducationProfile[]>([])
     const { handleSubmit, register, formState: { errors }, reset } = useForm<TFormEducationProfile>({
         resolver: zodResolver(form_schema)
     })
-
+    const [certificateDoc, setCertificateDoc] = useState<FileList | undefined>(undefined)
+    const [certificateDocError, setCertificateDocError] = useState<string | undefined>(undefined)
     const onupdateRegisterState = useCallback(() => {
         onSubmit(certificateDetail as unknown as IFormEducationProfile[])
     }, [certificateDetail, onSubmit])
@@ -46,11 +49,11 @@ export default function EducationProfile({ onSubmit }: IEducationProfileProps) {
     const onUpdateCertificateDetail = useCallback((data: TFormEducationProfile) => {
         setCertificateDetail((prev) => {
             const temp = [...prev];
-            temp.push(data)
+            temp.push({ ...data, certificate: certificateDoc })
             return temp;
         })
         reset()
-    }, [])
+    }, [certificateDoc, reset])
 
     const onDeleteCertificateDetail = useCallback((index: number) => {
         setCertificateDetail((prev) => {
@@ -271,37 +274,45 @@ export default function EducationProfile({ onSubmit }: IEducationProfileProps) {
                             )}
                         </div>
                     </div>
-                    <div className="">
-                        <label htmlFor="certificate" className="block text-sm font-medium leading-6 text-gray-900">
-                            مدرک تحصیلی
-                        </label>
-                        <div className="mt-2">
-                            <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
-                                <input
-                                    {...register("certificate")}
-                                    id="certificate"
-                                    type='file'
-                                    className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
-                                    placeholder="مدرک تحصیلی"
-                                />
-                            </div>
-                            {errors.certificate && (
-                                <span className="text-red-500">
-                                    {errors.certificate.message}
-                                </span>
-                            )}
-                        </div>
-                    </div>
+
 
                     <div className="self-end">
                         <button className='text-indigo-700 hover:text-indigo-900 font-semibold transition-colors duration-300 !cursor-pointer'>افزودن</button>
                     </div>
                 </div>
             </form >
+            <div className="">
+                <label htmlFor="certificate" className="block text-sm font-medium leading-6 text-gray-900">
+                    مدرک تحصیلی
+                </label>
+                <div className="mt-2">
+                    <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                        <input
+                            {...register("certificate")}
+                            id="certificate"
+                            type='file'
+                            accept='image/*, .pdf'
+                            className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                            placeholder="مدرک تحصیلی"
+                            onChange={(e) => {
+                                if (e.target.files) {
+                                    setCertificateDoc(e.target.files)
+                                }
+                            }}
+                        />
+                    </div>
+                    {certificateDocError && (
+                        <span className="text-red-500">
+                            {certificateDocError}
+                        </span>
+                    )}
+                </div>
+            </div>
             <div className="w-full flex justify-center mt-5 gap-2">
 
                 <button
                     type='button'
+                    onClick={onStepBack}
                     className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                 >
                     قبلی
