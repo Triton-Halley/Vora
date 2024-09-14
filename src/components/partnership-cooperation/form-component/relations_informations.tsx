@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
@@ -28,6 +28,7 @@ const form_schema = z.object({
 export type TFormRelationsInformation = z.infer<typeof form_schema>
 export default function RelationsInformation({ onSubmit, onStepBack, defaultValue }: IRelationsInformationProps) {
 
+    const defaultValue_form: TFormRelationsInformation = useMemo(() => ({ ...defaultValue.relations }), [defaultValue])
     const { handleSubmit, register, reset, formState: { errors } } = useForm<TFormRelationsInformation>({
         resolver: zodResolver(form_schema)
     })

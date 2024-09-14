@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,8 +25,10 @@ export default function CooperationType({
   defaultValue
 }: ICooperationTypeProps) {
 
+  const defaultValue_form: TFormCooperationType = useMemo(() => ({ type: defaultValue.type }), [defaultValue])
   const form = useForm<TFormCooperationType>({
-    resolver: zodResolver(form_schema)
+    resolver: zodResolver(form_schema),
+    defaultValues: defaultValue_form
   })
 
   return (

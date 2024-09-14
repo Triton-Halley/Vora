@@ -19,8 +19,8 @@ const form_schema = z.object({
     description: z.string().optional()
 })
 export type TFormCoursesForm = z.infer<typeof form_schema>
-export default function CoursesForm({ onSubmit, onStepBack , defaultValue }: ICoursesFormProps) {
-    const [courses, setCourse] = useState<TFormCoursesForm[]>([])
+export default function CoursesForm({ onSubmit, onStepBack, defaultValue }: ICoursesFormProps) {
+    const [courses, setCourse] = useState<TFormCoursesForm[]>(defaultValue.courses || [])
 
     const { handleSubmit, register, reset, formState: { errors } } = useForm<TFormCoursesForm>({
         resolver: zodResolver(form_schema)

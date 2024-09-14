@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -17,15 +17,12 @@ export const form_schema = z.object({
 
 export type TRequestedStock = z.infer<typeof form_schema>;
 
-
-
 export default function RequestedStock({ onSubmit, onStepBack, defaultValue }: IRequestedStockProps) {
-
+  const defaultValue_form: TRequestedStock = useMemo(() => ({ ...defaultValue.requested_stock }), [defaultValue])
   const { handleSubmit, register, formState: { errors }, reset } = useForm<TRequestedStock>({
-    resolver: zodResolver(form_schema)
+    resolver: zodResolver(form_schema),
+    defaultValues: defaultValue_form
   })
-
-
 
   return (
     <div>

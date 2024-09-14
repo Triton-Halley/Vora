@@ -20,13 +20,12 @@ const form_schema = z.object({
     job: z.string(),
     workplace_name: z.string(),
     tel: z.coerce.number()
-
 })
 
 export type TFormRefererPerson = z.infer<typeof form_schema>
 
 export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IRefererPersonProps) {
-    const [refererPersonList, setRefererPersonList] = useState<TFormRefererPerson[]>([])
+    const [refererPersonList, setRefererPersonList] = useState<TFormRefererPerson[]>(defaultValue.referer_persons || [])
     const { handleSubmit, register, formState: { errors }, reset } = useForm<TFormRefererPerson>({
         resolver: zodResolver(form_schema)
     })
@@ -34,7 +33,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
     const onUpdateRegisterData = useCallback(() => {
         onSubmit(refererPersonList)
         reset();
-    }, [refererPersonList, onsubmit])
+    }, [onSubmit, refererPersonList, reset])
     const onUpdateRefererPersonList = useCallback((data: TFormRefererPerson) => {
         setRefererPersonList((prev) => {
             const temp = [...prev]
@@ -42,7 +41,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
             return temp;
         })
         reset();
-    }, [refererPersonList])
+    }, [reset])
 
     const onDeleteRefererPerson = useCallback((index: number) => {
         setRefererPersonList((prev) => {
@@ -50,7 +49,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
             temp.splice(index)
             return temp;
         })
-    }, [refererPersonList])
+    }, [])
 
 
 

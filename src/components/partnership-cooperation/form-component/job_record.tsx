@@ -1,6 +1,6 @@
 import { TrashIcon } from '@heroicons/react/24/outline'
 import { zodResolver } from '@hookform/resolvers/zod'
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register'
@@ -24,8 +24,8 @@ const form_schema = z.object({
 
 export type TFormJobRecord = z.infer<typeof form_schema>
 
-export default function JobRecord({ onSubmit, onStepBack ,defaultValue }: IJobRecordProps) {
-    const [jobRecordList, setJobRecordList] = useState<TFormJobRecord[]>([])
+export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRecordProps) {
+    const [jobRecordList, setJobRecordList] = useState<TFormJobRecord[]>(defaultValue.job_record || [])
     const [noWorkExperience, setNoWorkExperience] = useState<boolean>(false)
     const { handleSubmit, register, formState: { errors }, reset, watch } = useForm<TFormJobRecord>({
         resolver: zodResolver(form_schema)

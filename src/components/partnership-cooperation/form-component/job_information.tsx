@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import React from 'react'
+import React, { useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form';
 import { DatePicker } from 'zaman';
 import { z } from 'zod'
@@ -25,13 +25,15 @@ const form_schema = z.object({
 })
 
 export type TJobInformationForm = z.infer<typeof form_schema>;
-export default function JobInformation({ onSubmit, onStepBack , defaultValue }: IJobInformationProps) {
+export default function JobInformation({ onSubmit, onStepBack, defaultValue }: IJobInformationProps) {
+
+    const defaultValue_form: TJobInformationForm = useMemo(() => ({ ...defaultValue.job_information }), [defaultValue])
 
     const { handleSubmit, register, formState: { errors }, control, watch } = useForm<TJobInformationForm>({
-        resolver: zodResolver(form_schema)
+        resolver: zodResolver(form_schema),
+        defaultValues: defaultValue_form
     })
     const has_insurance_history = watch("has_insurance_history")
-    console.log("has_insurance_history : ", watch("has_insurance_history"))
     return (
         <div>
             <form onSubmit={handleSubmit(onSubmit)}>

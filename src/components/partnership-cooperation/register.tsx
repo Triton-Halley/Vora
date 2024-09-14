@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import CooperationType, { ICooperationType, TFormCooperationType } from "./form-component/cooperation-type";
 import IdentityProfile, { IIdentityProfile, TFormIdentityProfile } from "./form-component/identity-profile";
-import EducationProfile, { IFormEducationProfile, TFormEducationProfile } from "./form-component/education-profile";
+import EducationProfile, { TFormEducationProfile } from "./form-component/education-profile";
 import RequestedStock, { TRequestedStock } from "./form-component/requested-stock";
 import JobRecord, { TFormJobRecord } from "./form-component/job_record";
 import JobInformation, { TJobInformationForm } from "./form-component/job_information";
@@ -36,7 +36,7 @@ export interface IRegisterData {
   religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
   nationality: "iranian" | "foreign";
   avatar: FileList;
-  education: IFormEducationProfile[]
+  education: TFormEducationProfile[]
   requested_stock: TRequestedStock;
   job_record: TFormJobRecord[] | undefined
   job_information: TJobInformationForm | undefined
@@ -50,8 +50,6 @@ export interface IRegisterData {
 }
 
 enum EActionType {
-  // PARTNERSHIP,
-  // EMPLOYMENT,
   COOPERATION_TYPE,
   IDENTITY_PROFILE,
   EDUCATION_PROFILE,
@@ -154,7 +152,7 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
         data: { ...state.data, ...identity_payload }
       }
     case EActionType.EDUCATION_PROFILE:
-      const education_payload = action.payload as IFormEducationProfile[]
+      const education_payload = action.payload as TFormEducationProfile[]
       return {
         ...state,
         state: {
@@ -188,6 +186,10 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
       };
     case EActionType.REFERER_PERSON:
       const referer_person_payload = action.payload as TFormRefererPerson[] | undefined
+      if (state.data.type === "partnership") {
+        // TODO
+        // Send Data to Server 
+      }
       return {
         ...state,
         state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
@@ -230,6 +232,9 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
       };
     case EActionType.INTRODUCE_RELATIONS:
       const relations_information_payload = action.payload as TFormRelationsInformation
+
+      // TODO
+      // send Data to server 
       return {
         ...state,
         state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
@@ -336,7 +341,7 @@ export default function Register() {
               console.log("form data :", data);
               dispatch({ type: EActionType.COOPERATION_TYPE, payload: data });
             }}
-             defaultValue={state.data}
+            defaultValue={state.data}
           />
         );
       case 2:
@@ -348,7 +353,7 @@ export default function Register() {
           defaultValue={state.data}
         />;
       case 3:
-        return <EducationProfile onSubmit={(data: IFormEducationProfile[]) => {
+        return <EducationProfile onSubmit={(data) => {
           dispatch({ type: EActionType.EDUCATION_PROFILE, payload: data });
           console.log("form data :", data);
         }}
@@ -478,7 +483,7 @@ export default function Register() {
       default:
         throw new Error("wrong unique Id");
     }
-  }, [state.state.current_step.uniqueId, step_back]);
+  }, [state.data, state.state.current_step.uniqueId, step_back]);
 
   return (
     <div className="w-full flex justify-center my-10">

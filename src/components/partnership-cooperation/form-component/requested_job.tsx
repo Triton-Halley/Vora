@@ -72,7 +72,7 @@ const form_schema = z.object({
 export type TFormRequestedJob = z.infer<typeof form_schema>;
 
 export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRequestedJobProps) {
-    const [jobList, setJobList] = useState<TFormRequestedJob[]>([])
+    const [jobList, setJobList] = useState<TFormRequestedJob[]>(defaultValue.request_position || [])
     const { handleSubmit, register, reset, formState: { errors }, watch, control } = useForm<TFormRequestedJob>({
         resolver: zodResolver(form_schema)
     })

@@ -1,49 +1,38 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { IRegisterData } from '../register';
 import { TrashIcon } from "@heroicons/react/24/outline"
 export interface IEducationProfileProps {
-    onSubmit: (data: IFormEducationProfile[]) => void;
+    onSubmit: (data: TFormEducationProfile[]) => void;
     onStepBack: () => void;
     defaultValue: IRegisterData;
 }
 
 export const form_schema = z.object({
     degree: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]),
-    field: z.string(),
-    university: z.string(),
-    startedYear: z.string(),
-    endYear: z.string(),
-    grade: z.string(),
-    description: z.string(),
+    field: z.string().min(1, "فیلد رشته تحصیلی ضرروری است"),
+    university: z.string().min(1, "فیلد دانشگاه/موسسه ضرروری است"),
+    startedYear: z.coerce.string().min(1, "فیلد سال شروع ضرروری است"),
+    endYear: z.coerce.string().min(1, "فیلد سال پایان ضرروری است"),
+    grade: z.coerce.string().min(1, "فیلد معدل ضرروری است"),
+    description: z.string().optional(),
     certificate: z.instanceof(FileList).optional()
 
 })
 
 export type TFormEducationProfile = z.infer<typeof form_schema>;
 
-export interface IFormEducationProfile {
-    degree: "زیر دیپلم" | "دیپلم" | "دانشجو" | "کاردانی" | "کارشناسی" | "کارشناسی ارشد" | "دکتر";
-    field: string;
-    university: string;
-    startedYear: number;
-    endYear: number;
-    grade: number;
-    description: string;
-    certificate: FileList | undefined;
-}
-
-export default function EducationProfile({ onSubmit, onStepBack , defaultValue }: IEducationProfileProps) {
-    const [certificateDetail, setCertificateDetail] = useState<TFormEducationProfile[]>([])
+export default function EducationProfile({ onSubmit, onStepBack, defaultValue }: IEducationProfileProps) {
+    const [certificateDetail, setCertificateDetail] = useState<TFormEducationProfile[]>(defaultValue.education || [])
     const { handleSubmit, register, formState: { errors }, reset } = useForm<TFormEducationProfile>({
         resolver: zodResolver(form_schema)
     })
     const [certificateDoc, setCertificateDoc] = useState<FileList | undefined>(undefined)
     const [certificateDocError, setCertificateDocError] = useState<string | undefined>(undefined)
     const onupdateRegisterState = useCallback(() => {
-        onSubmit(certificateDetail as unknown as IFormEducationProfile[])
+        onSubmit(certificateDetail)
     }, [certificateDetail, onSubmit])
 
     const onUpdateCertificateDetail = useCallback((data: TFormEducationProfile) => {
@@ -105,7 +94,7 @@ export default function EducationProfile({ onSubmit, onStepBack , defaultValue }
                                             <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{certificate.startedYear}</td>
                                             <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{certificate.endYear}</td>
                                             <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{certificate.grade}</td>
-                                            <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-0 text-center">
+                                            <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-sm font-medium sm:pr-0 text-center">
                                                 <span onClick={() => onDeleteCertificateDetail(index)} className="text-indigo-600 hover:text-indigo-900">
                                                     حذف
                                                 </span>
