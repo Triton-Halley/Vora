@@ -1,7 +1,12 @@
+import { Layout } from '@/components/history/layout'
 import React from 'react'
 
 export default function HistoryPage() {
     return (
-        <div>page</div>
+        <div>
+            <Layout>
+                test this
+            </Layout>
+        </div>
     )
 }
