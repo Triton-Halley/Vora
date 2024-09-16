@@ -6,13 +6,13 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 const form_schema = z.object({
-  code: z.string(),
+  code: z.string().min(1, "فیلد کد پیگیری ضرروری است"),
 
 })
 
 export type TFormTrackingRequest = z.infer<typeof form_schema>
 export default function TrackingRequest() {
-  const { handleSubmit, register } = useForm<TFormTrackingRequest>({
+  const { handleSubmit, register, formState: { errors } } = useForm<TFormTrackingRequest>({
     resolver: zodResolver(form_schema)
   })
 
@@ -39,6 +39,11 @@ export default function TrackingRequest() {
                   className="block outline-none flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                 />
               </div>
+              {errors.code && (
+                <span className="text-red-500">
+                  {errors.code.message}
+                </span>
+              )}
             </div>
           </div>
         </div>

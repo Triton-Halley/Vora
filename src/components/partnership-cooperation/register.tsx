@@ -88,6 +88,7 @@ const partnershipSteps: TStep[] = [
   { uniqueId: 6, id: "06", name: "اطلاعات کاری", status: "upcoming" },
   { uniqueId: 7, id: "07", name: "معرف", status: "upcoming" },
 ];
+
 const employmentSteps: TStep[] = [
   { uniqueId: 8, id: "01", name: "نوع همکاری", status: "current" },
   { uniqueId: 9, id: "02", name: "مشخصات هویتی", status: "upcoming" },
