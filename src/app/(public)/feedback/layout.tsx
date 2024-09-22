@@ -3,13 +3,13 @@ import React, { ReactNode } from "react";
 import heroImage from "../../../assets/building.jpg";
 import Navigation from "@/components/navigation/Navigation";
 
-export interface IPartnershipAndCooperationLayoutProps {
+export interface IFeedbackLayoutProps {
   children: ReactNode;
 }
 
-export default function PartnershipAndCooperationLayout({
+export default function FeedbackLayout({
   children,
-}: IPartnershipAndCooperationLayoutProps) {
+}: IFeedbackLayoutProps) {
   return (
     <>
       <div className="bg-white text-gray-900 z-[60]">
@@ -23,7 +23,9 @@ export default function PartnershipAndCooperationLayout({
                     این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایا"
         title="متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ"
       />
-      {children}
+      <div className="p-5">
+        {children}
+      </div>
     </>
   );
 }

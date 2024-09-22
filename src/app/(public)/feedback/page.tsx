@@ -1,7 +1,10 @@
+import FeedbackMain from '@/components/feedback/main'
 import React from 'react'
 
 export default function FeedbackPage() {
     return (
-        <div>page</div>
+        <div>
+            <FeedbackMain />
+        </div>
     )
 }

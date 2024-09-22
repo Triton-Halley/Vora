@@ -1,7 +1,10 @@
+import ContactUs from '@/components/contact-us/contact-us'
 import React from 'react'
 
 export default function ContactusPage() {
     return (
-        <div>page</div>
+        <div>
+            <ContactUs />
+        </div>
     )
 }
