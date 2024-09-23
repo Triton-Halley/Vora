@@ -4,7 +4,7 @@ import co.gharin.triton_cms_backend_service.dto.requests.CreateCategoryRequest;
 import co.gharin.triton_cms_backend_service.entities.Category;
 import co.gharin.triton_cms_backend_service.entities.User;
 import co.gharin.triton_cms_backend_service.exceptions.DuplicateCategoryException;
-import co.gharin.triton_cms_backend_service.repositories.categories.ICategoryRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.categories.ICategoryRepository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

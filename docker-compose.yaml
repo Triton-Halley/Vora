@@ -1,6 +1,8 @@
-version: '3.9'
+name: almahdi-application
 services:
+#database
   db:
+    container_name: almahdi-web-database
     image: postgres:latest
     restart: always
     volumes:
@@ -8,24 +10,29 @@ services:
     environment:
         POSTGRES_PASSWORD: root
         POSTGRES_USER: root
-        POSTGRES_DB: tritoncms
+        POSTGRES_DB: almahdi-database
     ports:
-      - 5432:5432
+      - 8003:5432
+#Redis server 
   redisserver:
+    container_name: almahdi-redis-service
     build: 
       context: ./redis
     ports:
-      - 6379:6379
+      - 8004:6379
     restart: always
+# static resourse server 
   webserver:
+    container_name: almahdi-static-resourse-web-server
     build: 
       context: ./apache
     ports:
-      - 8001:80
+      - 8002:80
     restart: always
     volumes:
       - ./apache/uploads/:/usr/local/apache2/htdocs/
     #web-app
     #backend-service
+    #cms-web-app
 volumes:
   db-data:

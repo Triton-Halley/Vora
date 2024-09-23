@@ -1,7 +1,7 @@
 package co.gharin.triton_cms_backend_service.services.redis.redis_authentication;
 
 import co.gharin.triton_cms_backend_service.entities.redis.Authentication;
-import co.gharin.triton_cms_backend_service.repositories.redis_repo.IAuthenticationRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.redis_repo.IAuthenticationRepository;
 import org.springframework.stereotype.Service;
 
 @Service

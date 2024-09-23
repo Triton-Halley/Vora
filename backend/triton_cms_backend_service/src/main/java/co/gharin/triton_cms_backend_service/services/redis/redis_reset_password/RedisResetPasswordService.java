@@ -1,10 +1,8 @@
 package co.gharin.triton_cms_backend_service.services.redis.redis_reset_password;
 
 import co.gharin.triton_cms_backend_service.entities.redis.ResetPassword;
-import co.gharin.triton_cms_backend_service.repositories.redis_repo.IResetPasswordRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.redis_repo.IResetPasswordRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class RedisResetPasswordService implements IRedisResetPasswordService{

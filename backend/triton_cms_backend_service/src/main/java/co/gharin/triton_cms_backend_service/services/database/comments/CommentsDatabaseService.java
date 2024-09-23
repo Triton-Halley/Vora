@@ -3,7 +3,7 @@ package co.gharin.triton_cms_backend_service.services.database.comments;
 import co.gharin.triton_cms_backend_service.dto.requests.CreateCommentRequest;
 import co.gharin.triton_cms_backend_service.dto.requests.UpdateCommentRequest;
 import co.gharin.triton_cms_backend_service.entities.Comment;
-import co.gharin.triton_cms_backend_service.repositories.ICommentRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.ICommentRepository;
 import co.gharin.triton_cms_backend_service.services.database.articles.IArticleDBService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

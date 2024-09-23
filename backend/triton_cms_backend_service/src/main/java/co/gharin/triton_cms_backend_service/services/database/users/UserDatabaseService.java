@@ -6,7 +6,7 @@ import co.gharin.triton_cms_backend_service.dto.requests.UpdateUserRequest;
 import co.gharin.triton_cms_backend_service.entities.User;
 import co.gharin.triton_cms_backend_service.exceptions.DuplicateUserException;
 import co.gharin.triton_cms_backend_service.exceptions.UserNotFoundException;
-import co.gharin.triton_cms_backend_service.repositories.IUserRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.IUserRepository;
 import co.gharin.triton_cms_backend_service.services.password.PasswordHashingService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
 
 @Service

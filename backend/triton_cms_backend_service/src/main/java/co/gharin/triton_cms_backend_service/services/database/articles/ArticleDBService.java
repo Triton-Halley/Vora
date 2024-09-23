@@ -3,7 +3,7 @@ package co.gharin.triton_cms_backend_service.services.database.articles;
 import co.gharin.triton_cms_backend_service.dto.requests.article.CreateArticleRequest;
 import co.gharin.triton_cms_backend_service.dto.requests.article.UpdateArticleRequest;
 import co.gharin.triton_cms_backend_service.entities.Article;
-import co.gharin.triton_cms_backend_service.repositories.IArticleRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.IArticleRepository;
 import co.gharin.triton_cms_backend_service.services.database.category.CategoryDatabaseService;
 import co.gharin.triton_cms_backend_service.services.database.attachments.AttachmentDBService;
 import co.gharin.triton_cms_backend_service.services.utility.UtilityFunctions;
@@ -106,6 +106,7 @@ public class ArticleDBService implements IArticleDBService {
     }
 
     @Override
+    @Transactional(rollbackFor = Throwable.class)
     public Article updateArticle(int article_id, UpdateArticleRequest articleRequest, HttpServletRequest request) {
         var old_article = articleRepository.findByIdNotDeleted(article_id).orElseThrow();
         old_article.setAuthor(utilityFunctions.getUserFromToken(request));
@@ -142,6 +143,7 @@ public class ArticleDBService implements IArticleDBService {
     }
 
     @Override
+    @Transactional(rollbackFor = Throwable.class)
     public void moveArticleToTrash(int article_id) {
         var old_Article = articleRepository.findByIdNotDeleted(article_id).orElseThrow();
         old_Article.setDeleted(1);
@@ -149,6 +151,7 @@ public class ArticleDBService implements IArticleDBService {
     }
 
     @Override
+    @Transactional(rollbackFor = Throwable.class)
     public void restoreArticleFromTrash(int article_id) {
         var old_Article = articleRepository.findById(article_id).orElseThrow();
         old_Article.setDeleted(0);
@@ -156,6 +159,7 @@ public class ArticleDBService implements IArticleDBService {
     }
 
     @Override
+    @Transactional(rollbackFor = Throwable.class)
     public void deleteArticle(int article_id) {
         articleRepository.deleteById(article_id);
     }

@@ -2,7 +2,7 @@ package co.gharin.triton_cms_backend_service.services.database.attachments;
 
 import co.gharin.triton_cms_backend_service.dto.requests.CreateAttachment;
 import co.gharin.triton_cms_backend_service.entities.Attachment;
-import co.gharin.triton_cms_backend_service.repositories.IAttachmentRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.IAttachmentRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 

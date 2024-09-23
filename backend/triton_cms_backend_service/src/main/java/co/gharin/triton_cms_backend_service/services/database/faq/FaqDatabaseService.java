@@ -3,7 +3,7 @@ package co.gharin.triton_cms_backend_service.services.database.faq;
 import co.gharin.triton_cms_backend_service.dto.requests.CreateFaqRequest;
 import co.gharin.triton_cms_backend_service.dto.requests.UpdateFaqRequest;
 import co.gharin.triton_cms_backend_service.entities.Faq;
-import co.gharin.triton_cms_backend_service.repositories.IFaqRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.IFaqRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;

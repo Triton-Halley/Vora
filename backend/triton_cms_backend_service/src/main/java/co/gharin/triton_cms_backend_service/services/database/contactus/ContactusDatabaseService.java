@@ -2,7 +2,7 @@ package co.gharin.triton_cms_backend_service.services.database.contactus;
 
 import co.gharin.triton_cms_backend_service.dto.requests.PostContactUsMessageRequest;
 import co.gharin.triton_cms_backend_service.entities.Contactus;
-import co.gharin.triton_cms_backend_service.repositories.IContactusRepository;
+import co.gharin.triton_cms_backend_service.services.repositories.IContactusRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
