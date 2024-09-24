@@ -8,7 +8,6 @@ import React, { useEffect } from 'react'
 export default function EditCategory(param: { params: { id: string } }) {
     const { id } = param.params
     if (!id || isNaN(+id)) {
-        // console.log("is Nan : ", isNaN(+param.id), "param id : ", param.id, "exact : ", param)
         return notFound();
     }
     const { data: category, isFetching, refetch } = useGetCategoryById(+id)

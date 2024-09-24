@@ -13,6 +13,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import { FaRegComments } from "react-icons/fa6";
 import { FaQuestion } from "react-icons/fa6";
 import { MdOutlineContactPhone } from "react-icons/md";
+import { IoDocumentTextOutline } from "react-icons/io5";
 
 const Navigation = () => {
     const [showGeneralDropDown, setShowGeneralDropDown] = useState(false)
@@ -49,6 +50,7 @@ const Navigation = () => {
                             <div className='pl-12 '>
                                 <Link href={dashboardPagesURL.faq} className='flex items-center gap-3 hover:bg-[rgba(255,255,255,0.09)] px-1 py-2 rounded-lg'><span><FaQuestion size={24} /></span><span className='text-base'>{scopedT("navigation.faq")}</span></Link>
                                 <Link href={dashboardPagesURL.contactUs} className='flex items-center gap-3 hover:bg-[rgba(255,255,255,0.09)] px-1 py-2 rounded-lg'><span><MdOutlineContactPhone size={24} /></span><span className='text-base'>{scopedT("navigation.contactus")}</span></Link>
+                                <Link href={dashboardPagesURL.partnership} className='flex items-center gap-3 hover:bg-[rgba(255,255,255,0.09)] px-1 py-2 rounded-lg'><span><IoDocumentTextOutline size={24} /></span><span className='text-base'>{scopedT("navigation.partnership")}</span></Link>
                             </div>
                         )}
                     </li>

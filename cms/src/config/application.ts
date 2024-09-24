@@ -19,6 +19,7 @@ export const dashboardPagesURL = {
     settings: "/dashboard/settings",
     faq: "/dashboard/general-settings/faq",
     contactUs: "/dashboard/general-settings/contact-us",
+    partnership: "/dashboard/general-settings/partnership-cooperation-requests",
     comments: "/dashboard/comments"
 }
 

@@ -1,5 +1,6 @@
 package co.gharin.triton_cms_backend_service.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.hypersistence.utils.hibernate.type.json.JsonType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -36,6 +37,7 @@ public class PartnershipCooperationRequest {
     private long create_date;
 
     @Column(name="deleted")
+    @JsonIgnore
     private int delete;
 
 }

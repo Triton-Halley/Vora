@@ -14,7 +14,8 @@ export default {
             general: "General",
             comments: "Comments",
             faq: "FAQ",
-            contactus: "Contact us"
+            contactus: "Contact us",
+            partnership: "Partnership and Cooperation Request"
         },
         home: {
             charts: {

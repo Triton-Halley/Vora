@@ -60,6 +60,4 @@ public class PartnershipCooperationRequestStaffController {
         partnerShipCooperationDBService.moveApplicationToTrash(id);
         return ResponseEntity.ok(new ResponseWithMessage("delete.Application.successfully"));
     }
-
-
 }

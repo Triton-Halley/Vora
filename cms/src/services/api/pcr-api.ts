@@ -1,0 +1,69 @@
+// partnership and cooperation request API Services
+import { TPageableResponse, TResponseWithMessage } from "@/@types/type";
+import { API_DOMAIN, API_FOLDER, apiNamespace } from "@/config/application";
+import { apiCall } from "@/lib/myFetch";
+
+
+export type TGetAllPCRRequest = {
+    page?: number,
+    length?: number
+}
+export type TPCR = {
+    id: string;
+    application: object;
+    create_date: number;
+    update_date: number;
+}
+
+export async function get_all_pcrs(props?: TGetAllPCRRequest) {
+    const search_params = new URLSearchParams();
+    if (props?.page) search_params.append("page", props.page.toString())
+    if (props?.length) search_params.append("length", props.length.toString())
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/get_all?${search_params.toString()}`
+    return await apiCall<TPageableResponse<TPCR>>(url, {
+        method: "GET"
+    })
+}
+
+export async function get_one_pcr({ pcr_id }: { pcr_id: string }) {
+    const search_params = new URLSearchParams();
+    if (pcr_id) search_params.append("id", pcr_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/get_one?${search_params.toString()}`
+    return await apiCall<TPCR>(url, {
+        method: "GET",
+    })
+}
+
+export async function update_pcr({ pcr_id, application }: { pcr_id: string, application: object }) {
+    const search_params = new URLSearchParams();
+    if (pcr_id) search_params.append("id", pcr_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/update?${search_params.toString()}`
+    return await apiCall<TPCR>(url, {
+        method: "PUT",
+        data: application
+    })
+}
+export async function move_pcr_to_trash({ pcr_id }: { pcr_id: string }) {
+    const search_params = new URLSearchParams();
+    if (pcr_id) search_params.append("id", pcr_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/move_to_trash?${search_params.toString()}`
+    return await apiCall<TResponseWithMessage>(url, {
+        method: "PUT",
+    })
+}
+export async function restore_pcr_from_trash({ pcr_id }: { pcr_id: string }) {
+    const search_params = new URLSearchParams();
+    if (pcr_id) search_params.append("id", pcr_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/restore_from_trash?${search_params.toString()}`
+    return await apiCall<TResponseWithMessage>(url, {
+        method: "PUT",
+    })
+}
+export async function delete_pcr({ pcr_id }: { pcr_id: string }) {
+    const search_params = new URLSearchParams();
+    if (pcr_id) search_params.append("id", pcr_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/delete?${search_params.toString()}`
+    return await apiCall<TResponseWithMessage>(url, {
+        method: "DELETE",
+    })
+}
