@@ -2,26 +2,42 @@
 import { TPageableResponse, TResponseWithMessage } from "@/@types/type";
 import { API_DOMAIN, API_FOLDER, apiNamespace } from "@/config/application";
 import { apiCall } from "@/lib/myFetch";
+import { AxiosRequestConfig } from "axios";
 
+export interface IRequestProps {
+    options?: AxiosRequestConfig
+}
 
-export type TGetAllPCRRequest = {
+export interface IGetAllPCRRequest extends IRequestProps {
     page?: number,
     length?: number
 }
 export type TPCR = {
     id: string;
-    application: object;
+    application: {
+        type: "partnership" | "partnership",
+        firstName: string;
+        lastName: string;
+        fatherName: string;
+        nationalId: string;
+        birthdayDate: number;
+        birthLocation: string;
+        gender: "men" | "women";
+        religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
+        nationality: "iranian" | "foreign";
+    };
     create_date: number;
     update_date: number;
 }
 
-export async function get_all_pcrs(props?: TGetAllPCRRequest) {
+export async function get_all_pcrs(props?: IGetAllPCRRequest) {
     const search_params = new URLSearchParams();
     if (props?.page) search_params.append("page", props.page.toString())
     if (props?.length) search_params.append("length", props.length.toString())
-    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/get_all?${search_params.toString()}`
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/get_all${search_params.toString().length > 0 ? `?${search_params.toString()}` : ""}`
     return await apiCall<TPageableResponse<TPCR>>(url, {
-        method: "GET"
+        method: "GET",
+        ...props?.options
     })
 }
 

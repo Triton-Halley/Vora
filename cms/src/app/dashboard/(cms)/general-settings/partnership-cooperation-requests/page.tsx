@@ -1,4 +1,6 @@
+import DashboardPartnershipCooperation from '@/components/cms/partnership-cooperation/dashboard-partnership-cooperation';
 import { get_all_pcrs } from '@/services/api/pcr-api'
+import { cookies } from 'next/headers';
 import React from 'react'
 
 export interface IPartnershipCooperationPageProps {
@@ -9,11 +11,26 @@ export interface IPartnershipCooperationPageProps {
 }
 
 export default async function PartnershipCooperationPage(props: IPartnershipCooperationPageProps) {
-  const pcrs = await get_all_pcrs({ length: props.params.length, page: props.params.page });
 
-  return (
-    <div>
+  try {
+    const token = cookies().get("token")
+    const pcrs = await get_all_pcrs({
+      length: props.params.length,
+      page: props.params.page,
+      options: {
+        headers: {
+          Cookie: `token=${token?.value}`
+        }
+      }
+    });
+    return (
+      <div >
+        <DashboardPartnershipCooperation data={pcrs} />
+      </div>
+    )
+  } catch (error) {
+    throw new Error("errr", { cause: error })
+  }
 
-    </div>
-  )
+
 }

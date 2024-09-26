@@ -1,7 +1,12 @@
+"use client"
+import { useScopedI18n } from '@/lib/i18n/client'
 import React from 'react'
 
 export default function PartnershipCooperationHeader() {
+    const scopeT = useScopedI18n("dashboard")
     return (
-        <div>partnership-cooperation-headC</div>
+        <>
+            <h1 className='font-semibold'>{scopeT("partnership.header.partnership")}</h1>
+        </>
     )
 }
