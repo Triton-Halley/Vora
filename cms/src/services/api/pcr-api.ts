@@ -3,6 +3,7 @@ import { TPageableResponse, TResponseWithMessage } from "@/@types/type";
 import { API_DOMAIN, API_FOLDER, apiNamespace } from "@/config/application";
 import { apiCall } from "@/lib/myFetch";
 import { AxiosRequestConfig } from "axios";
+import { TGetAttachmentResponse } from "./attachment-api";
 
 export interface IRequestProps {
     options?: AxiosRequestConfig
@@ -11,6 +12,9 @@ export interface IRequestProps {
 export interface IGetAllPCRRequest extends IRequestProps {
     page?: number,
     length?: number
+}
+export interface IGetPCRRequest extends IRequestProps {
+    pcr_id: string
 }
 export type TPCR = {
     id: string;
@@ -25,6 +29,17 @@ export type TPCR = {
         gender: "men" | "women";
         religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
         nationality: "iranian" | "foreign";
+        education: {
+            degree: string;
+            field: string;
+            university: string;
+            startedYear: number;
+            endYear: number;
+            grade: number;
+            description: string;
+            certificate?: TGetAttachmentResponse
+        }[]
+
     };
     create_date: number;
     update_date: number;
@@ -41,12 +56,14 @@ export async function get_all_pcrs(props?: IGetAllPCRRequest) {
     })
 }
 
-export async function get_one_pcr({ pcr_id }: { pcr_id: string }) {
+export async function get_one_pcr(props: IGetPCRRequest) {
     const search_params = new URLSearchParams();
-    if (pcr_id) search_params.append("id", pcr_id);
+    if (props.pcr_id) search_params.append("id", props.pcr_id);
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/get_one?${search_params.toString()}`
+
     return await apiCall<TPCR>(url, {
         method: "GET",
+        ...props.options
     })
 }
 
