@@ -33,7 +33,7 @@ public class AttachmentController {
     public ResponseEntity<?> uploadAttachment(@RequestParam("file") MultipartFile file) throws IOException, NotSupportedException {
 
         var type = file.getContentType();
-        if (type != null && (type.startsWith("image/") || type.startsWith("video/") || type.startsWith("audio/"))) {
+        if (type != null && (type.startsWith("image/") || type.startsWith("video/") ||  type.startsWith("application/pdf") )) {
             var fileExtension = Objects.requireNonNull(file.getOriginalFilename()).substring(file.getOriginalFilename().indexOf("."));
             var fileUniqName = UUID.randomUUID() + fileExtension;
             var newAttach = new CreateAttachment();
