@@ -94,17 +94,17 @@ const form_schema = z.object({
       partner_workspace: z.string().optional(),
       num_of_children: z.coerce.number().optional()
 
-    }),
-    militaryServiceStatus: z.enum(["کارت پایان خدمت", "در حال خدمت", "معافیت تحصیلی", "معافیت دائم", "انجام نشده"]),
-    fatherEducation: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]),
-    fatherJob: z.string(),
-    motherEducation: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]),
-    motherJob: z.string(),
-    residenceStatus: z.enum(["منزل شخصی", "منزل والدین", "منزل استیجاری", "سایر"]),
-    cityOfResidence: z.enum(["تهران", "البرز", "سایر شهرستان های استان تهران", "خارج از تهران"]),
-    addressOfResidence: z.string(),
-    homeTel: z.coerce.number(),
-    durationAtCurrentResidence: z.string(),
+    }).optional(),
+    militaryServiceStatus: z.enum(["کارت پایان خدمت", "در حال خدمت", "معافیت تحصیلی", "معافیت دائم", "انجام نشده"]).optional(),
+    fatherEducation: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]).optional(),
+    fatherJob: z.string().optional(),
+    motherEducation: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]).optional(),
+    motherJob: z.string().optional(),
+    residenceStatus: z.enum(["منزل شخصی", "منزل والدین", "منزل استیجاری", "سایر"]).optional(),
+    cityOfResidence: z.enum(["تهران", "البرز", "سایر شهرستان های استان تهران", "خارج از تهران"]).optional(),
+    addressOfResidence: z.string().optional(),
+    homeTel: z.coerce.number().optional(),
+    durationAtCurrentResidence: z.string().optional(),
   }).optional(),
   referer_persons: z.array(z.object({
     first_name: z.string(),
@@ -203,7 +203,12 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
       type_insurance: data.job_information.type_insurance,
       total_year_of_insurance: data.job_information.total_year_of_insurance,
       has_insurance_history: data.job_information.has_insurance_history
-    }
+    },
+    // personal_information: {
+    //   marital: {
+    //     // status: data.personal_information.marital.status
+    //   }
+    // }
   }), [props.data])
   const form = useForm<TFormPartnershipDetail>({
     resolver: zodResolver(form_schema),
@@ -212,7 +217,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
   console.log(scopeT("partnership.form.headers.Identity"))
   return (
     <div>
-      <GeneratePdf />
+      <GeneratePdf data={props.data} />
       <Form {...form} >
         <form>
           <div className='my-5'>
@@ -364,7 +369,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.marital_status")}</FormLabel>
                   <FormControl>
-                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>متاهل</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>

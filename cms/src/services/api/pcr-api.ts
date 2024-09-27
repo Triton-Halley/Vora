@@ -120,6 +120,27 @@ export type TPCR = {
             relation_two_job: string,
             relation_two_workspace_name: string,
             relation_two_phone: string,
+        },
+        personal_information: {
+            marital: {
+                status: string,
+                partner_name: string,
+                partner_education: string,
+                partner_job: string,
+                partner_workspace: string,
+                num_of_children: number
+
+            },
+            militaryServiceStatus: string,
+            fatherEducation: string,
+            fatherJob: string,
+            motherEducation: string,
+            motherJob: string,
+            residenceStatus: string,
+            cityOfResidence: string,
+            addressOfResidence: string,
+            homeTel: string,
+            durationAtCurrentResidence: string,
         }
 
     };

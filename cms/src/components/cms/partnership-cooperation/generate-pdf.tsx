@@ -2,16 +2,22 @@ import React from 'react'
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Button } from '@/components/ui/button';
+import { TPCR } from '@/services/api/pcr-api';
 
-export default function GeneratePdf() {
+export interface IGeneratePdfProps {
+    data: TPCR
+}
+
+export default function GeneratePdf(props: IGeneratePdfProps) {
     const printDocument = () => {
         const input = document.getElementById('application-detail');
         if (input) {
-            html2canvas(input)
+            html2canvas(input, { scale: 1 })
                 .then((canvas) => {
                     const imgData = canvas.toDataURL('image/png');
-                    const pdf = new jsPDF();
-                    const imgWidth = 190; // Width of the image
+
+                    const pdf = new jsPDF("portrait", "px", "a4");
+                    const imgWidth = 2480; // Width of the image
                     const pageHeight = pdf.internal.pageSize.height; // Height of the page
                     const imgHeight = (canvas.height * imgWidth) / canvas.width; // Calculate the image height
                     let heightLeft = imgHeight;
@@ -28,7 +34,7 @@ export default function GeneratePdf() {
                         heightLeft -= pageHeight;
                     }
 
-                    pdf.save('download.pdf');
+                    pdf.save(`${props.data.application.firstName}_${props.data.application.lastName}_${props.data.application.type}.pdf`);
                 });
         }
 
