@@ -38,6 +38,27 @@ export type TPCR = {
             grade: number;
             description: string;
             certificate?: TGetAttachmentResponse
+        }[],
+        job_information: {
+            type_insurance: string,
+            military_person: boolean,
+            currently_employed: boolean,
+            has_insurance_history: boolean,
+            retired_or_bought_out: boolean,
+            current_hospital_staff: boolean,
+            start_availability_date: number,
+            total_year_of_insurance: number,
+            previous_hospital_experience: boolean,
+            willing_to_work_at_two_places: boolean
+        },
+        job_record: {
+            company_name: string,
+            position: string,
+            started_year: number,
+            ended_year: string,
+            termination_reason: string,
+            description: string,
+            noWorkExperience: boolean
         }[]
 
     };

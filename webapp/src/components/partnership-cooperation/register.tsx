@@ -25,7 +25,7 @@ export type TStep = {
 };
 
 export interface IRegisterData {
-  type: "partnership" | "employment";
+  type: "partnership" | "partnership";
   firstName: string;
   lastName: string;
   fatherName: string;
