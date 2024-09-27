@@ -14,10 +14,10 @@ import {
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Input } from '@/components/ui/input';
-import { University } from 'lucide-react';
 import Link from 'next/link';
 import { IoCloudDownloadOutline } from "react-icons/io5";
 import { Checkbox } from '@/components/ui/checkbox';
+import GeneratePdf from './generate-pdf';
 
 export interface IPartnershipDetailProps {
   data: TPCR
@@ -209,9 +209,10 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
     resolver: zodResolver(form_schema),
     defaultValues
   });
-
+  console.log(scopeT("partnership.form.headers.Identity"))
   return (
     <div>
+      <GeneratePdf />
       <Form {...form} >
         <form>
           <div className='my-5'>
@@ -219,14 +220,13 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
               <FormItem className='w-full'>
                 <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
                 <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                  <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}>
             </FormField>
           </div>
-          {/* //#region */}
           <div>
             <h4 className='text-bold text-xl'>{scopeT("partnership.form.headers.Identity")}</h4>
           </div>
@@ -236,7 +236,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.firstName")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.firstName")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -248,7 +248,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.lastName")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.lastName")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -260,7 +260,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.fatherName")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.fatherName")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -272,7 +272,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.nationalId")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.nationalId")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -284,7 +284,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.birthdayDate")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.birthdayDate")} {...field} value={field.value ? new Date(field.value).toLocaleDateString() : ""} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value ? new Date(field.value).toLocaleDateString() : ""}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -296,7 +296,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.birthLocation")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.birthLocation")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -308,7 +308,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.gender")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.gender")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -320,7 +320,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.religion")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.religion")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -332,7 +332,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.nationality")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.nationality")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -352,7 +352,6 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
             )}>
             </FormField>
           </div> */}
-            {/* ////#endregion  */}
 
           </div>
           <div>
@@ -365,7 +364,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.marital_status")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.marital_status")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -377,7 +376,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.partner_name")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.partner_name")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -389,7 +388,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.partner_education")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.partner_education")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -401,7 +400,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.partner_job")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.partner_job")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -413,7 +412,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.partner_workspace")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.partner_workspace")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -425,7 +424,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.num_of_children")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.num_of_children")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -437,7 +436,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.militaryServiceStatus")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.militaryServiceStatus")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -449,7 +448,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.fatherEducation")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.fatherEducation")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -461,7 +460,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.fatherJob")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.fatherJob")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -473,7 +472,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.motherEducation")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.motherEducation")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -485,7 +484,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.motherJob")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.motherJob")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -497,7 +496,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.residenceStatus")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.residenceStatus")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -509,7 +508,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.cityOfResidence")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.cityOfResidence")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -521,7 +520,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.addressOfResidence")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.addressOfResidence")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -533,7 +532,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.homeTel")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.homeTel")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -545,7 +544,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.durationAtCurrentResidence")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.durationAtCurrentResidence")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -553,9 +552,6 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
               </FormField>
             </div>
           </div>
-
-
-
 
           <div>
             <h4 className='text-bold text-xl' >{scopeT("partnership.form.headers.education")}</h4>
@@ -626,14 +622,13 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
           <div>
             <h4 className='text-bold text-xl' >{scopeT("partnership.form.headers.appearance_profile")}</h4>
           </div>
-
           <div className='grid grid-cols-4 gap-5 p-5'>
             <div>
               <FormField control={form.control} name='appearance_profile.blood_type' disabled render={({ field }) => (
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.blood_type")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.blood_type")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -645,7 +640,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.height")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.height")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -657,7 +652,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.weight")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.weight")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -669,7 +664,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.physical_status")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.physical_status")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -681,7 +676,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.special_disease")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.special_disease")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -693,7 +688,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.surgical_history")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.surgical_history")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -705,7 +700,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.medications")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.medications")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -742,7 +737,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                       </thead>
                       {/* <tbody className="divide-y divide-gray-200 bg-white">
                         {data.education.map((edu, i) => (
-                          <tr key={`education-table-list-${i}`} className=''>
+                          <tr key={`courses-table-list-${i}`} className=''>
                             <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 text-center">
                               {edu.degree}
                             </td>
@@ -779,7 +774,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.start_availability_date")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.start_availability_date")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -863,7 +858,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.type_insurance")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.type_insurance")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -875,7 +870,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                 <FormItem className='w-full'>
                   <FormLabel>{scopeT("partnership.form.labels.total_year_of_insurance")}</FormLabel>
                   <FormControl>
-                    <Input placeholder={scopeT("partnership.form.labels.total_year_of_insurance")} {...field} className='rounded-full py-5 px-2 bg-white' />
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -934,7 +929,7 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
                       </thead>
                       <tbody className="divide-y divide-gray-200 bg-white">
                         {data?.job_record.map((job, i) => (
-                          <tr key={`education-table-list-${i}`} className=''>
+                          <tr key={`job_record-table-list-${i}`} className=''>
                             <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 text-center">
                               {job.company_name}
                             </td>
@@ -957,244 +952,529 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
 
 
 
+          <div>
+            <h4 className='text-bold text-xl' >{scopeT("partnership.form.headers.request_position")}</h4>
+          </div>
+          <div className='p-5'>
+            <div className="mt-8 flow-root">
+              <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                <div className="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                  <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+                    <table className="min-w-full divide-y divide-gray-300">
+                      <thead className="bg-gray-50">
+                        <tr>
+                          <th scope="col" className="py-3.5 pl-4 pr-3 text-center text-sm font-semibold text-gray-900 sm:pl-6">
+                            {scopeT("partnership.form.labels.job_field")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.job_requested")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.job_type")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.requested_salary")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.requested_shift")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.description")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.plan_end_code")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.plan_end_date")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.plan_end_certificate")}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-200 bg-white">
+                        {data?.request_position?.map((pos, i) => (
+                          <tr key={`request_position-table-list-${i}`} className=''>
+                            <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 text-center">
+                              {pos.job_field}
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{pos.job_requested}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{pos.job_type}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{pos.requested_salary}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{pos.requested_shift}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{pos.description}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{pos.plan_end.plan_end_code}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{pos.plan_end.plan_end_date}</td>
+                            <td className="relative whitespace-nowrap py-4 pl-3 pr-4 text-sm font-medium sm:pr-6 flex justify-center">
+                              {pos.plan_end.plan_end_certificate ? <Link href={pos.plan_end.plan_end_certificate.url} target='_blank' className="text-indigo-600 hover:text-indigo-900 text-center">
+                                <IoCloudDownloadOutline className='w-6 h-6 text-center' />
+                              </Link> : <>-</>}
+
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                      {/* handle pagination */}
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 className='text-bold text-xl' >{scopeT("partnership.form.headers.requested_stock")}</h4>
+          </div>
+          <div className='grid grid-cols-2 gap-5 p-5'>
+            <div>
+              <FormField control={form.control} name='requested_stock.stock_type' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.stock_type")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='requested_stock.stock_value' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.stock_value")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+          </div>
+
+          <div>
+            <h4 className='text-bold text-xl' >{scopeT("partnership.form.headers.skills")}</h4>
+          </div>
+          <div className='grid grid-cols-4 gap-5 p-5'>
+            <div>
+              <FormField control={form.control} name='skills.computer_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.computer_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.word_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.word_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.excel_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.excel_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.powerpoint_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.powerpoint_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.rahkaran_sofware_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.rahkaran_sofware_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.kasra_software_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.kasra_software_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.didgah_software_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.didgah_software_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.his_software_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.his_software_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.other_computer_skills' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.other_computer_skills")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.english_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.english_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.english_skill_description' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.description")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.english_certificate' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.english_certificate")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.arabic_skill' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.arabic_skill")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.arabic_skill_description' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.description")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.other_language_description' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.other_language_description")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.dialects_accents_description' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.dialects_accents_description")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='skills.other_skills' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.other_skills")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+          </div>
 
 
 
 
 
 
+          <div>
+            <h4 className='text-bold text-xl' >{scopeT("partnership.form.headers.referer_persons")}</h4>
+          </div>
+          <div className='p-5'>
+            <div className="mt-8 flow-root">
+              <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                <div className="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
+                  <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+                    <table className="min-w-full divide-y divide-gray-300">
+                      <thead className="bg-gray-50">
+                        <tr>
+                          <th scope="col" className="py-3.5 pl-4 pr-3 text-center text-sm font-semibold text-gray-900 sm:pl-6">
+                            {scopeT("partnership.form.labels.firstName")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.lastName")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.relation")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.duration_of_acquaintance")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.type_of_acquaintance")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.job")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.workplace_name")}
+                          </th>
+                          <th scope="col" className="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                            {scopeT("partnership.form.labels.tel")}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-200 bg-white">
+                        {data?.referer_persons?.map((ref, i) => (
+                          <tr key={`referer_persons-table-list-${i}`} className=''>
+                            <td className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 text-center">
+                              {ref.first_name}
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{ref.last_name}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{ref.relation}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{ref.duration_of_acquaintance}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{ref.type_of_acquaintance}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{ref.job}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{ref.workplace_name}</td>
+                            <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500 text-center">{ref.tel}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                      {/* handle pagination */}
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-
-
-
-
           <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
+            <h4 className='text-bold text-xl' >{scopeT("partnership.form.headers.relations")}</h4>
           </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
-          </div>
-          <div>
-            <FormField control={form.control} name='type' disabled render={({ field }) => (
-              <FormItem className='w-full'>
-                <FormLabel>{scopeT("partnership.form.labels.type")}</FormLabel>
-                <FormControl>
-                  <Input placeholder={scopeT("partnership.form.labels.type")} {...field} className='rounded-full py-5 px-2 bg-white' />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}>
-            </FormField>
+          <div className='grid grid-cols-4 gap-5 p-5'>
+            <div>
+              <FormField control={form.control} name='relations.relation_one_first_name' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_one_first_name")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_one_last_name' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_one_last_name")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_one_type_of_relation' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_one_type_of_relation")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_one_job' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_one_job")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_one_workspace_name' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_one_workspace_name")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_one_phone' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_one_phone")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_two_first_name' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_two_first_name")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_two_last_name' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_two_last_name")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_two_type_of_relation' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_two_type_of_relation")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_two_job' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_two_job")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_two_workspace_name' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_two_workspace_name")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
+            <div>
+              <FormField control={form.control} name='relations.relation_two_phone' disabled render={({ field }) => (
+                <FormItem className='w-full'>
+                  <FormLabel>{scopeT("partnership.form.labels.relation_two_phone")}</FormLabel>
+                  <FormControl>
+                    <div className='rounded-full py-2 px-2 border flex items-center'>{field.value}</div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}>
+              </FormField>
+            </div>
           </div>
         </form>
       </Form>

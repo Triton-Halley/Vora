@@ -1,3 +1,4 @@
+import { number } from 'zod';
 // partnership and cooperation request API Services
 import { TPageableResponse, TResponseWithMessage } from "@/@types/type";
 import { API_DOMAIN, API_FOLDER, apiNamespace } from "@/config/application";
@@ -59,7 +60,67 @@ export type TPCR = {
             termination_reason: string,
             description: string,
             noWorkExperience: boolean
-        }[]
+        }[],
+        request_position: {
+            job_field: string;
+            job_requested: string;
+            description: string;
+            job_type: string;
+            requested_salary: string;
+            plan_end: {
+                plan_end_code: number,
+                plan_end_date: number,
+                plan_end_certificate?: TGetAttachmentResponse;
+            },
+            requested_shift: string;
+        }[],
+        requested_stock: {
+            stock_type: string;
+            stock_value: string;
+        },
+        skills: {
+            computer_skill: string;
+            word_skill: string;
+            excel_skill: string;
+            powerpoint_skill: string;
+            rahkaran_sofware_skill: string;
+            kasra_software_skill: string;
+            didgah_software_skill: string;
+            his_software_skill: string;
+            other_computer_skills: string;
+            english_skill: string;
+            english_skill_description: string;
+            english_certificate: TGetAttachmentResponse,
+            arabic_skill: string;
+            arabic_skill_description: string;
+            other_language_description: string;
+            dialects_accents_description: string;
+            other_skills: string;
+        },
+        referer_persons: {
+            first_name: string;
+            last_name: string;
+            relation: string;
+            duration_of_acquaintance: string;
+            type_of_acquaintance: string;
+            job: string;
+            workplace_name: string;
+            tel: number;
+        }[],
+        relations?: {
+            relation_one_first_name: string,
+            relation_one_last_name: string,
+            relation_one_type_of_relation: string,
+            relation_one_job: string,
+            relation_one_workspace_name: string,
+            relation_one_phone: string,
+            relation_two_first_name: string,
+            relation_two_last_name: string,
+            relation_two_type_of_relation: string,
+            relation_two_job: string,
+            relation_two_workspace_name: string,
+            relation_two_phone: string,
+        }
 
     };
     create_date: number;

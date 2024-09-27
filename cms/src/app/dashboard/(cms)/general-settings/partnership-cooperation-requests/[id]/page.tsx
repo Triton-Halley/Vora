@@ -23,7 +23,7 @@ export default async function PartnershipCooperationByIdPage(props: IPartnership
             }
         })
         return (
-            <div className='p-5'>
+            <div className='p-5' id='application-detail'>
                 <h1 className='font-bold text-2xl'>Application Detail</h1>
                 <PartnershipDetail data={pcr} />
             </div>
