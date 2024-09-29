@@ -42,11 +42,11 @@ export default function PartnershipCooperationTable(props: IPartnershipCooperati
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>{scopeT("partnership.table.header.id")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.type")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.name")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.dateCreated")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.lastUpdate")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("partnership.table.header.id")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.type")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.name")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.dateCreated")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.lastUpdate")}</TableHead>
                         <TableHead align='center'><IoEye className='text-black text-2xl' /></TableHead>
                         <TableHead align='center'><AiFillDelete className='text-red-500 text-2xl' /></TableHead>
                     </TableRow>
@@ -55,11 +55,11 @@ export default function PartnershipCooperationTable(props: IPartnershipCooperati
                     {partnership_data.map((partnership, index) => {
                         return <Fragment key={`partnership-row-${index}`}>
                             <TableRow>
-                                <TableCell>{partnership.id}</TableCell>
-                                <TableCell>{partnership.application.type}</TableCell>
-                                <TableCell>{`${partnership.application.firstName} ${partnership.application.lastName}`}</TableCell>
-                                <TableCell>{new Date(partnership.create_date).toISOString()}</TableCell>
-                                <TableCell>{new Date(partnership.update_date).toISOString()}</TableCell>
+                                <TableCell className='text-center'>{partnership.id}</TableCell>
+                                <TableCell className='text-center'>{partnership.application.type}</TableCell>
+                                <TableCell className='text-center'>{`${partnership.application.firstName} ${partnership.application.lastName}`}</TableCell>
+                                <TableCell className='text-center'>{new Date(partnership.create_date).toISOString()}</TableCell>
+                                <TableCell className='text-center'>{new Date(partnership.update_date).toISOString()}</TableCell>
                                 <TableCell className='text-center'><Link href={`/dashboard/general-settings/partnership-cooperation-requests/${partnership.id}`} className='text-lg'><FiEye /></Link></TableCell>
                                 <TableCell className='text-xl'>
                                     <Popover open={deletePopoverOpen.row_id === partnership.id && deletePopoverOpen.isOpen}>

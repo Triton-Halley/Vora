@@ -20,7 +20,7 @@ export interface IGetPCRRequest extends IRequestProps {
 export type TPCR = {
     id: string;
     application: {
-        type: "partnership" | "partnership",
+        type: "شراکت" | "همکاری",
         firstName: string;
         lastName: string;
         fatherName: string;
@@ -28,6 +28,7 @@ export type TPCR = {
         birthdayDate: number;
         birthLocation: string;
         gender: "men" | "women";
+        avatar: TGetAttachmentResponse,
         religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
         nationality: "iranian" | "foreign";
         education: {
@@ -90,7 +91,7 @@ export type TPCR = {
             other_computer_skills: string;
             english_skill: string;
             english_skill_description: string;
-            english_certificate: TGetAttachmentResponse,
+            english_certificate: string,
             arabic_skill: string;
             arabic_skill_description: string;
             other_language_description: string;
@@ -141,7 +142,23 @@ export type TPCR = {
             addressOfResidence: string,
             homeTel: string,
             durationAtCurrentResidence: string,
-        }
+        },
+        appearance_profile: {
+            blood_type: "A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-",
+            height: number,
+            weight: number,
+            physical_status: string,
+            special_disease: string,
+            surgical_history: string,
+            medications: string,
+        },
+        courses: {
+            course_title: string,
+            organization_name: string,
+            year_of_course: string,
+            duration_of_course: string,
+            description: string,
+        }[]
 
     };
     create_date: number;

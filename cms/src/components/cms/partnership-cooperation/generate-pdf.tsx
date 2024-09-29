@@ -9,41 +9,44 @@ export interface IGeneratePdfProps {
 }
 
 export default function GeneratePdf(props: IGeneratePdfProps) {
+    const doc_type = props.data.application.type;
     const printDocument = () => {
         const input = document.getElementById('application-detail');
         if (input) {
-            html2canvas(input, { scale: 1 })
-                .then((canvas) => {
-                    const imgData = canvas.toDataURL('image/png');
+            html2canvas(input, {
+                scale: 1, // Lower scale to reduce image size
+                useCORS: true, // Use this to avoid cross-origin issues if loading images
+            }).then((canvas) => {
+                const imgData = canvas.toDataURL('image/jpeg', 0.75); // Use JPEG for smaller file size, set quality to 75%
 
-                    const pdf = new jsPDF("portrait", "px", "a4");
-                    const imgWidth = 2480; // Width of the image
-                    const pageHeight = pdf.internal.pageSize.height; // Height of the page
-                    const imgHeight = (canvas.height * imgWidth) / canvas.width; // Calculate the image height
-                    let heightLeft = imgHeight;
+                const pdf = new jsPDF('p', 'pt', 'a4'); // A4 size
+                const imgWidth = doc_type === "همکاری" ? 600.28 : 590.28; // A4 width in points
+                const pageHeight = doc_type === "همکاری" ? 895.89 : 841.89; // A4 height in points
+                const imgHeight = ((canvas.height * imgWidth) / canvas.width) - 120; // Maintain aspect ratio of image
+                let heightLeft = imgHeight;
 
-                    let position = 0;
+                let position = 0;
 
-                    pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+                // Add image to the first page
+                pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST'); // 'FAST' compression mode
+                heightLeft -= pageHeight;
+
+                // Add pages if necessary
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
                     heightLeft -= pageHeight;
+                }
 
-                    while (heightLeft >= 0) {
-                        position = heightLeft - imgHeight;
-                        pdf.addPage();
-                        pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
-                        heightLeft -= pageHeight;
-                    }
-
-                    pdf.save(`${props.data.application.firstName}_${props.data.application.lastName}_${props.data.application.type}.pdf`);
-                });
+                // Save the PDF
+                pdf.save(`${props.data.application.firstName}_${props.data.application.lastName}_${props.data.application.type}.pdf`);
+            });
         }
-
     };
-
-
     return (
         <div>
-            <Button onClick={printDocument}>Export PDF</Button>
+            <Button variant={"default"} className='bg-slate-900 text-white' onClick={printDocument}>Export PDF</Button>
         </div>
     )
 }

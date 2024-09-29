@@ -246,7 +246,8 @@ export default {
         },
         partnership: {
             header: {
-                partnership: "درخواست همکاری و مشارکت"
+                partnership: "درخواست همکاری و مشارکت",
+                "application_detail": "اطلاعات درخواست همکاری یا شراکت"
             },
             filterButton: {
                 search: {
