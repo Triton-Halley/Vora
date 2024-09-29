@@ -17,6 +17,7 @@ import RequestedJob, { TFormRequestedJob } from "./form-component/requested_job"
 import CoursesForm, { TFormCoursesForm } from "./form-component/courses-form";
 import SkillsForm, { TFormSkillsForm } from "./form-component/skills-form";
 import RelationsInformation, { TFormRelationsInformation } from "./form-component/relations_informations";
+import { useCreatePCR } from "@/hooks/api-hooks/usepcr";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -69,6 +70,7 @@ enum EActionType {
 type TReducerAction = {
   type: EActionType;
   payload: IRegisterData | unknown;
+  submit?: ({ application: { } }) => void;
 };
 
 export type TRegister = {
@@ -187,15 +189,25 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
       };
     case EActionType.REFERER_PERSON:
       const referer_person_payload = action.payload as TFormRefererPerson[] | undefined
-      if (state.data.type === "partnership") {
-        // TODO
-        // Send Data to Server 
+      if (state.data.type === "partnership" && action.submit) {
+        const val = {
+          ...state,
+          data: { ...state.data, referer_persons: referer_person_payload }
+        }
+        action.submit({ application: val.data })
+
+        return {
+          ...state,
+          state: { current_step: state.state.current_step, steps: state.state.steps },
+          data: { ...state.data, referer_persons: referer_person_payload }
+        };
+      } else {
+        return {
+          ...state,
+          state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+          data: { ...state.data, referer_persons: referer_person_payload }
+        };
       }
-      return {
-        ...state,
-        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
-        data: { ...state.data, referer_persons: referer_person_payload }
-      };
     case EActionType.PERSONAL_PROFILE:
       const personal_information_payload = action.payload as TFormPersonalInformation
       return {
@@ -233,7 +245,9 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
       };
     case EActionType.INTRODUCE_RELATIONS:
       const relations_information_payload = action.payload as TFormRelationsInformation
-
+      if (action.submit) {
+        action.submit({ application: state.data })
+      }
       // TODO
       // send Data to server 
       return {
@@ -309,6 +323,7 @@ function stepBackStateObj(uniqueId: number, steps: TStep[]): {
 }
 
 export default function Register() {
+  const { mutateAsync: create_pcr } = useCreatePCR();
   const [state, dispatch] = useReducer(reducerFunc, {
     state: {
       steps: employmentSteps,
@@ -331,7 +346,6 @@ export default function Register() {
   const step_back = useCallback(() => {
     dispatch({ type: EActionType.BACK, payload: undefined })
   }, [])
-
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
       // switch (19) {
@@ -387,7 +401,7 @@ export default function Register() {
         />;
       case 7:
         return <RefererPerson onSubmit={(data) => {
-          dispatch({ type: EActionType.REFERER_PERSON, payload: data })
+          dispatch({ type: EActionType.REFERER_PERSON, payload: data, submit: create_pcr })
           console.log("form data REFERER_PERSON :", data);
         }}
           onStepBack={step_back}
@@ -467,7 +481,7 @@ export default function Register() {
         />;
       case 18:
         return <RefererPerson onSubmit={(data) => {
-          dispatch({ type: EActionType.REFERER_PERSON, payload: data })
+          dispatch({ type: EActionType.REFERER_PERSON, payload: data, })
           console.log("form data REFERER_PERSON :", data);
         }}
           onStepBack={step_back}
@@ -475,7 +489,7 @@ export default function Register() {
         />;
       case 19:
         return <RelationsInformation onSubmit={(data) => {
-          dispatch({ type: EActionType.INTRODUCE_RELATIONS, payload: data })
+          dispatch({ type: EActionType.INTRODUCE_RELATIONS, payload: data, submit: create_pcr })
           console.log("form data INTRODUCE_RELATIONS :", data);
         }}
           onStepBack={step_back}
@@ -484,7 +498,7 @@ export default function Register() {
       default:
         throw new Error("wrong unique Id");
     }
-  }, [state.data, state.state.current_step.uniqueId, step_back]);
+  }, [create_pcr, state.data, state.state.current_step.uniqueId, step_back]);
 
   return (
     <div className="w-full flex justify-center my-10">

@@ -11,7 +11,7 @@ export default defineNextConfig({
         remotePatterns: [
             {
                 hostname: "localhost",
-                port: "8001",
+                port: "8002",
                 protocol: "http"
             }
         ]
