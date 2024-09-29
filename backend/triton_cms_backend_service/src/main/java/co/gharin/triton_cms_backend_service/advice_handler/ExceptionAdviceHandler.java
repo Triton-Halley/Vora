@@ -48,7 +48,7 @@ public class ExceptionAdviceHandler {
 
         Map<String,Object> errorBody = new HashMap<>();
         errorBody.put("status",404);
-        errorBody.put("message",ex.getMessage());
+        errorBody.put("message","Not Found");
 
         return new ResponseEntity<>(errorBody, HttpStatus.NOT_FOUND);
     }
