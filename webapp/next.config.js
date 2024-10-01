@@ -12,6 +12,11 @@ const nextConfig = {
             {
                 hostname: "flowbite.com",
                 protocol: "https"
+            },
+            {
+                hostname: "localhost",
+                port: "8002",
+                protocol: "http"
             }
         ]
     },

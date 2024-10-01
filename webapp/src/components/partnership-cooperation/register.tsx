@@ -18,6 +18,7 @@ import CoursesForm, { TFormCoursesForm } from "./form-component/courses-form";
 import SkillsForm, { TFormSkillsForm } from "./form-component/skills-form";
 import RelationsInformation, { TFormRelationsInformation } from "./form-component/relations_informations";
 import { useCreatePCR } from "@/hooks/api-hooks/usepcr";
+import { TGetAttachmentResponse } from "@/services/api/attachment-api";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -33,10 +34,11 @@ export interface IRegisterData {
   nationalId: string;
   birthdayDate: number;
   birthLocation: string;
+  phone: string;
   gender: "men" | "women";
   religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
   nationality: "iranian" | "foreign";
-  avatar: FileList;
+  avatar: TGetAttachmentResponse;
   education: TFormEducationProfile[]
   requested_stock: TRequestedStock;
   job_record: TFormJobRecord[] | undefined
@@ -348,7 +350,7 @@ export default function Register() {
   }, [])
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
-      // switch (19) {
+    // switch (13) {
       case 1:
         return (
           <CooperationType
@@ -360,7 +362,7 @@ export default function Register() {
           />
         );
       case 2:
-        return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
+        return <IdentityProfile onSubmit={(data) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data :", data);
         }}
@@ -408,7 +410,7 @@ export default function Register() {
           defaultValue={state.data}
         />;
       case 9:
-        return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
+        return <IdentityProfile onSubmit={(data) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data IDENTITY_PROFILE :", data);
         }}

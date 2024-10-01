@@ -22,15 +22,7 @@ const form_schema = z.object({
 
 export type TFormAppearanceProfile = z.infer<typeof form_schema>
 export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }: IAppearanceProfileProps) {
-    const defaultValue_form: TFormAppearanceProfile = useMemo(() => ({
-        blood_type: defaultValue.appearance_profile.blood_type,
-        height: defaultValue.appearance_profile.height,
-        weight: defaultValue.appearance_profile.weight,
-        medications: defaultValue.appearance_profile.medications,
-        physical_status: defaultValue.appearance_profile.physical_status,
-        special_disease: defaultValue.appearance_profile.special_disease,
-        surgical_history: defaultValue.appearance_profile.surgical_history
-    }), [defaultValue])
+    const defaultValue_form: TFormAppearanceProfile = useMemo(() => ({ ...defaultValue.appearance_profile }), [defaultValue])
 
     const { handleSubmit, register, formState: { errors }, watch } = useForm<TFormAppearanceProfile>({
         resolver: zodResolver(form_schema),

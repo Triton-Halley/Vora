@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { useForm, UseFormReturn, Controller } from 'react-hook-form'
 import { form_type, IRegisterData } from '../register'
 import { z } from 'zod';
@@ -6,6 +6,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { UserCircleIcon } from '@heroicons/react/24/solid';
 import { DatePicker } from "zaman";
 import { isValidIranianNationalCode } from '@/components/util/helper-functions';
+import { TGetAttachmentResponse } from '@/services/api/attachment-api';
+import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment';
+import { toast } from 'sonner';
+import Image from 'next/image';
 
 export const form_schema = z.object({
     firstName: z.string().min(1, "فیلد نام ضروری است"),
@@ -21,9 +25,12 @@ export const form_schema = z.object({
     gender: z.enum(["men", "women"]),
     religion: z.enum(["Islam", "Zoroastrian", "Klimi", "Assyrian", "christian", "Jew", "others"]),
     nationality: z.enum(["iranian", "foreign"]),
-    avatar: z
-        .instanceof(FileList)
-        .refine((file) => file?.length == 1, 'عکس پرسنلی ضروری است')
+    // avatar: z
+    //     .instanceof(FileList)
+    //     .refine((file) => file?.length == 1, 'عکس پرسنلی ضروری است'),
+    phone: z.string().min(11,
+        "فیلد شماره تلفن همراه ضرروری است"
+    )
 })
 
 export type TFormIdentityProfile = z.infer<typeof form_schema>;
@@ -37,18 +44,22 @@ export interface IIdentityProfile extends IRegisterData {
     gender: "men" | "women";
     religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
     nationality: "iranian" | "foreign";
-    avatar: FileList;
+    avatar: TGetAttachmentResponse;
+    phone: string
 }
 export interface IIdentityProfileProps {
-    onSubmit: (data: IIdentityProfile) => void;
+    onSubmit: (data: unknown) => void;
     onStepBack: () => void;
     defaultValue: IRegisterData;
 }
 
 export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: IIdentityProfileProps) {
+    const [avatarAttachment, setAvatarAttachment] = useState<TGetAttachmentResponse | undefined>(undefined);
+    const [avatarAttachmentError, setAvatarAttachmentError] = useState("")
+    const { mutateAsync: upload_avatar } = useUploadAttachmentMutation()
+    const { mutateAsync: delete_avatar } = useDeleteAttachmentMutation()
 
     const defaultValue_form: TFormIdentityProfile = useMemo(() => ({
-        avatar: defaultValue.avatar,
         birthdayDate: defaultValue.birthdayDate,
         birthLocation: defaultValue.birthLocation,
         fatherName: defaultValue.fatherName,
@@ -57,7 +68,8 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
         lastName: defaultValue.lastName,
         nationalId: defaultValue.nationalId,
         nationality: defaultValue.nationality,
-        religion: defaultValue.religion
+        religion: defaultValue.religion,
+        phone: defaultValue.phone
     }), [defaultValue])
 
     const { handleSubmit, register, formState: { errors }, control } = useForm<TFormIdentityProfile>({
@@ -65,9 +77,57 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
         defaultValues: defaultValue_form
     })
 
-    return (
-        <form onSubmit={handleSubmit((data) => onSubmit(data as IIdentityProfile))} >
+    const onSubmitIdentityForm = useCallback((data: TFormIdentityProfile) => {
+        if (!avatarAttachment) {
+            setAvatarAttachmentError("عکس پرسنلی ضروری است")
+        } else {
+            onSubmit({ ...data, avatar: avatarAttachment })
+            setAvatarAttachmentError("")
+        }
+    }, [avatarAttachment, onSubmit])
 
+    const onUploadAvatar = useCallback(async (avatar: File) => {
+        if (avatarAttachment) {
+            console.log("calling remove")
+            delete_avatar({ attachment_id: avatarAttachment.id }, {
+                onError() {
+                    toast.error("خطا در حذف عکس")
+                },
+                onSuccess() {
+                    setAvatarAttachment(undefined)
+                    upload_avatar({
+                        attachment: {
+                            file: avatar
+                        }
+                    }, {
+                        onError() {
+                            toast.error("خطا در آپلود عکس")
+                        },
+                        onSuccess(data) {
+                            setAvatarAttachment(data);
+                        },
+                    })
+                },
+            })
+        }
+        else {
+            upload_avatar({
+                attachment: {
+                    file: avatar
+                }
+            }, {
+                onError() {
+                    toast.error("خطا در آپلود عکس")
+                },
+                onSuccess(data) {
+                    setAvatarAttachment(data);
+                },
+            })
+        }
+    }, [avatarAttachment, delete_avatar, upload_avatar])
+
+    return (
+        <form onSubmit={handleSubmit(onSubmitIdentityForm)} >
             <div className='grid grid-cols-3 gap-5'>
                 <div className="">
                     <label htmlFor="firstName" className="block text-sm font-medium leading-6 text-gray-900">
@@ -192,6 +252,26 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                         )}
                     </div>
                 </div>
+                <div className="">
+                    <label htmlFor="phone" className="block text-sm font-medium leading-6 text-gray-900">
+                        شماره تلفن همراه
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("phone")}
+                                id="phone"
+                                className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="شماره تلفن همراه"
+                            />
+                        </div>
+                        {errors.phone && (
+                            <span className="text-red-500">
+                                {errors.phone.message}
+                            </span>
+                        )}
+                    </div>
+                </div>
                 <div>
                     <label
                         htmlFor="gender"
@@ -276,18 +356,23 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                     عکس پرسنلی
                 </label>
                 <div className="mt-2 flex items-center gap-x-3">
-                    <UserCircleIcon className="h-12 w-12 text-gray-300" aria-hidden="true" />
+                    {avatarAttachment ? <><Image src={avatarAttachment.url} alt='avatar' width={150} height={150} /></> : <UserCircleIcon className="h-12 w-12 text-gray-300" aria-hidden="true" />}
                     <input
-                        {...register("avatar")}
                         id='photo'
                         type="file"
                         accept='image/*'
+                        multiple={false}
+                        onChange={(e) => {
+                            if (e.currentTarget.files?.length && e.currentTarget.files?.length > 0) {
+                                onUploadAvatar(e.currentTarget.files[0])
+                            }
+                        }}
                         className="rounded-md bg-white text-sm font-semibold outline-none text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
                     />
                 </div>
-                {errors.avatar && (
+                {avatarAttachmentError.length > 0 && (
                     <span className="text-red-500">
-                        {errors.avatar.message}
+                        {avatarAttachmentError}
                     </span>
                 )}
             </div>

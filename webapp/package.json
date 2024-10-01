@@ -21,6 +21,7 @@
     "react": "^18",
     "react-dom": "^18",
     "react-hook-form": "^7.52.2",
+    "sonner": "^1.5.0",
     "swiper": "^11.1.9",
     "vazirmatn": "^33.0.3",
     "zaman": "^2.1.1",

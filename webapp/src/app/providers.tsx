@@ -3,7 +3,7 @@ import React, { ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { staleTime } from '@/config/application';
-
+import { Toaster } from 'sonner'
 interface IProvidersProps {
 
     children: ReactNode
@@ -25,6 +25,7 @@ export default function Providers(props: IProvidersProps) {
         <>
             <QueryClientProvider client={queryClient}>
                 {props.children}
+                <Toaster richColors position="top-right" />
                 <ReactQueryDevtools
                     initialIsOpen={false}
                     buttonPosition="bottom-left"

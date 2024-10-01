@@ -1,9 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { object, z } from 'zod';
 import { IRegisterData } from '../register';
 import { TrashIcon } from "@heroicons/react/24/outline"
+import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment';
+import { TGetAttachmentResponse } from '@/services/api/attachment-api';
+import { toast } from 'sonner';
 export interface IEducationProfileProps {
     onSubmit: (data: TFormEducationProfile[]) => void;
     onStepBack: () => void;
@@ -18,7 +21,7 @@ export const form_schema = z.object({
     endYear: z.coerce.string().min(1, "فیلد سال پایان ضرروری است"),
     grade: z.coerce.string().min(1, "فیلد معدل ضرروری است"),
     description: z.string().optional(),
-    certificate: z.instanceof(FileList).optional()
+    certificate: z.instanceof(Object).optional()
 
 })
 
@@ -26,11 +29,15 @@ export type TFormEducationProfile = z.infer<typeof form_schema>;
 
 export default function EducationProfile({ onSubmit, onStepBack, defaultValue }: IEducationProfileProps) {
     const [certificateDetail, setCertificateDetail] = useState<TFormEducationProfile[]>(defaultValue.education || [])
+    const { mutateAsync: upload_attachment } = useUploadAttachmentMutation()
+    const { mutateAsync: delete_attachment } = useDeleteAttachmentMutation()
+
     const { handleSubmit, register, formState: { errors }, reset } = useForm<TFormEducationProfile>({
         resolver: zodResolver(form_schema)
     })
-    const [certificateDoc, setCertificateDoc] = useState<FileList | undefined>(undefined)
+    const [certificateDoc, setCertificateDoc] = useState<TGetAttachmentResponse | undefined>(undefined)
     const [certificateDocError, setCertificateDocError] = useState<string | undefined>(undefined)
+
     const onupdateRegisterState = useCallback(() => {
         onSubmit(certificateDetail)
     }, [certificateDetail, onSubmit])
@@ -42,6 +49,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
             return temp;
         })
         reset()
+        setCertificateDoc(undefined)
     }, [certificateDoc, reset])
 
     const onDeleteCertificateDetail = useCallback((index: number) => {
@@ -51,6 +59,36 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
             return temp;
         })
     }, [])
+
+    const onUploadCertificate = useCallback((certificate: File) => {
+        if (certificateDoc) {
+            delete_attachment({ attachment_id: certificateDoc.id }, {
+                onError() {
+                    toast.error("خطا در حذف مدرک تحصیلی")
+
+                },
+                onSuccess() {
+                    upload_attachment({ attachment: { file: certificate } }, {
+                        onError() {
+                            toast.error("خطا در آپلود مدرک تحصیلی")
+                        },
+                        onSuccess(data) {
+                            setCertificateDoc(data);
+                        },
+                    })
+                },
+            })
+        } else {
+            upload_attachment({ attachment: { file: certificate } }, {
+                onError() {
+                    toast.error("خطا در آپلود مدرک تحصیلی")
+                },
+                onSuccess(data) {
+                    setCertificateDoc(data);
+                },
+            })
+        }
+    }, [certificateDoc, delete_attachment, upload_attachment])
 
     return (
         <div>
@@ -283,9 +321,10 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                             accept='image/*, .pdf'
                             className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                             placeholder="مدرک تحصیلی"
+                            multiple={false}
                             onChange={(e) => {
-                                if (e.target.files) {
-                                    setCertificateDoc(e.target.files)
+                                if (e.target.files?.length && e.target.files?.length > 0) {
+                                    onUploadCertificate(e.target.files[0])
                                 }
                             }}
                         />
