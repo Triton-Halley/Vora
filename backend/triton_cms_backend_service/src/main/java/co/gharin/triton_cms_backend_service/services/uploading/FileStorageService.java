@@ -38,7 +38,7 @@ public class FileStorageService implements IFileStorageService {
     }
 
     @Override
-    public void deleteFile(String filename) throws IOException {
+    public void deleteFileFromTrash(String filename) throws IOException {
         Path trashPath = Path.of(storageServerPath + storageServerTrash, filename);
         if (Files.exists(trashPath)) {
             Files.delete(trashPath);
@@ -69,6 +69,16 @@ public class FileStorageService implements IFileStorageService {
         Path target = Path.of(storageServerPath, filename);
         if (Files.exists(trashPath)) {
             Files.move(trashPath, target, StandardCopyOption.REPLACE_EXISTING);
+        } else {
+            throw new FileNotFoundException("file not found with this name " + filename);
+        }
+    }
+
+    @Override
+    public void deleteFileFromUploads(String filename) throws IOException {
+        Path trashPath = Path.of(storageServerPath , filename);
+        if (Files.exists(trashPath)) {
+            Files.delete(trashPath);
         } else {
             throw new FileNotFoundException("file not found with this name " + filename);
         }

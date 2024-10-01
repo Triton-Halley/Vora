@@ -25,4 +25,6 @@ public interface IAttachmentsDBService {
     Attachment restoreAttachmentFromTrash(int attachment_id);
 
     Attachment deleteAttachmentFromTrash(int attachment_id);
+
+    Attachment deleteAttachment(int attachment_id);
 }

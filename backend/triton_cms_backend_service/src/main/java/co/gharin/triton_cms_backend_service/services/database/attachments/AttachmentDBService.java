@@ -98,4 +98,11 @@ public class AttachmentDBService implements IAttachmentsDBService {
         return deleted_attachment;
     }
 
+    @Override
+    public Attachment deleteAttachment(int attachment_id) {
+        var attachment = attachmentRepository.findById(attachment_id).orElseThrow();
+        attachmentRepository.delete(attachment);
+        return attachment;
+    }
+
 }

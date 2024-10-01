@@ -1,7 +1,6 @@
 package co.gharin.triton_cms_backend_service.controllers.staff;
 
 import co.gharin.triton_cms_backend_service.dto.requests.CreateAttachment;
-import co.gharin.triton_cms_backend_service.dto.responses.DefaultResponse;
 import co.gharin.triton_cms_backend_service.services.database.attachments.IAttachmentsDBService;
 import co.gharin.triton_cms_backend_service.services.uploading.IFileStorageService;
 import co.gharin.triton_cms_backend_service.services.utility.IUtilityFunctionsService;
@@ -88,7 +87,7 @@ public class AttachmentController {
     @DeleteMapping("/delete")
     public ResponseEntity<?> deleteAttachment(@RequestParam(required = true) int attachment_id) throws IOException {
         var attachment = attachmentsDBService.getAttachmentById(attachment_id);
-        fileStorageService.deleteFile(attachment.getFile_name());
+        fileStorageService.deleteFileFromTrash(attachment.getFile_name());
         attachmentsDBService.deleteAttachmentFromTrash(attachment_id);
         return ResponseEntity.ok(null);
     }
