@@ -28,15 +28,15 @@ const a = [
 ]
 export default function AffordablePrices() {
     return (
-        <div className={"w-full h-[800px] flex justify-center items-center"}>
+        <div className={"w-full h-max my-10 flex justify-center items-center"}>
             <div className={"w-10/12"}>
-                <div className={"w-full flex justify-between h-[150px]"}>
-                    <div className={"w-1/2"}>
-                        <div className={"w-2/3"}>
+                <div className={"w-full lg:flex justify-between lg:h-[150px] max-lg:block max-lg:space-y-3 max-lg:mb-10 max-lg:text-center"}>
+                    <div className={"max-lg:w-full lg:w-1/2"}>
+                        <div className={"max-lg:W-full lg:w-2/3"}>
                             <strong className={"text-4xl"}>گزارش پیشرفت پروژه</strong>
                         </div>
                     </div>
-                    <div className={"w-1/2"}>
+                    <div className={"max-lg:w-full lg:w-1/2"}>
                         <p className={"text-gray-500 text-xl"}>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ
                             و با
                             استفاده از طراحان گرافیک است
@@ -45,10 +45,10 @@ export default function AffordablePrices() {
                             مورد نیاز</p>
                     </div>
                 </div>
-                <div className={"w-full flex items-center"}>
-                    <div className={"w-1/2"}>
+                <div className={"w-full flex items-center max-lg:block max-lg:space-y-10"}>
+                    <div className={"max-lg:w-full w-1/2 max-lg:justify-center max-lg:flex max-lg:items-center"}>
                         <div
-                            className={"w-8/12 h-[400px] rounded-2xl bg-white shadow-2xl overflow-hidden"}>
+                            className={"w-8/12 h-[400px] rounded-2xl bg-white shadow-2xl overflow-hidden max-lg:w-full"}>
                             <Swiper
                                 spaceBetween={20}
                                 className='w-full h-full'
@@ -68,7 +68,7 @@ export default function AffordablePrices() {
                             </Swiper>
                         </div>
                     </div>
-                    <div className={"w-1/2 flex flex-col items-start gap-5"}>
+                    <div className={"w-1/2 flex flex-col items-start gap-5 max-lg:w-full"}>
                         {a.map(item => {
                             return <AffordableList key={item.title} title={item.title} description={item.description} id={item.id} />
                         })}

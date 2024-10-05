@@ -6,73 +6,52 @@ import semilogopng from "../../../assets/semilogopng.png";
 import Link from "next/link";
 // import {Button} from "@mui/material";
 import bimesalamat from "../../../assets/trustedby/bime-salamat.svg";
-import Navigation from "@/components/navigation/Navigation";
+import Navigation from "@/components/navigation/navigation";
+import style from "./Hero.module.css"
+
 export default function Hero() {
   return (
-    <div className={"relative"}>
-      <Image
-        src={heroImage}
-        alt={"hero image"}
-        style={{ height: "100vh", objectFit: "cover", width: "100vw" }}
-      />
-      <div
-        className={"absolute top-0 left-0 w-full h-full bg-[rgba(0,0,0,0.4)]"}
-      ></div>
+    <div className={[style.container, "h-screen max-h-max min-h-screen max-sm:h-max"].join(" ")}>
       <div
         className={
-          "absolute top-0 left-0 w-full  bg-[rgba(0,0,0,0.4)] text-white pt-5"
+          "w-full bg-[rgba(0,0,0,0.4)] pt-5 z-50"
         }
       >
         <Navigation />
       </div>
       <div
         className={
-          "absolute right-[10%] top-[20%] w-1/3 p-5 text-white flex flex-col gap-5 Button"
+          "p-5 text-white flex justify-center items-center w-full h-full"
         }
+        style={{
+          height: "100%"
+        }}
       >
-        <h1 className={"text-3xl"}>
-          لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ
-        </h1>
-        <p className={"text-md"}>
-          {" "}
-          لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با
-          استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در
-          ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و
-          کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی
-          در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می
-          طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی
-          الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این
-          صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و
-          شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای
-          اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده
-          قرار گیرد.
-        </p>
-        <Link
-          href={"/partnership-cooperation"}
-          className={"rounded-full w-fit font-bold bg-[#5c54a0] p-2"}
-        >
-          درخواست همکاری
-        </Link>
+        <div className="text-center flex flex-col gap-3 items-center sm:8/12 md:w-6/12">
+          <h1 className={"text-3xl font-semibold"}>
+            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ
+          </h1>
+          <p className={"text-lg mb-2"}>
+            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با
+            استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در
+            ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و
+            کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی
+            در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می
+            طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی
+            الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این
+            صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و
+            شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای
+            اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده
+            قرار گیرد.
+          </p>
+          <Link
+            href={"/partnership-cooperation"}
+            className={"rounded-full w-fit bg-[#5c54a0] p-2 hover:ring-1 ring-0 ring-cyan-300 transition-colors duration-300"}
+          >
+            درخواست همکاری
+          </Link>
+        </div>
       </div>
-      {/* <div className={"absolute right-[10%] bottom-0 px-5"}>
-                <h2 className={"text-white"}>شرکت ها و سازمان هایی که به ما اعتماد کردند : </h2>
-                <div className={"flex items-center gap-5"}>
-                    <Image src={bimesalamat} alt={""} style={{
-                        width: "200px",
-                        height: "200px"
-                    }} />
-                    <Image src={bimesalamat} alt={""} style={{
-                        width: "200px",
-                        height: "200px"
-                    }} /><Image src={bimesalamat} alt={""} style={{
-                        width: "200px",
-                        height: "200px"
-                    }} /><Image src={bimesalamat} alt={""} style={{
-                        width: "200px",
-                        height: "200px"
-                    }} />
-                </div>
-            </div> */}
     </div>
   );
 }

@@ -1,10 +1,13 @@
 "use client";
-import React, {useCallback, useState} from 'react';
+import React, { useCallback, useId, useState } from 'react';
 import Department from "@/components/home/our-department/Department";
 import departmentImage from "@/assets/departmentCover.jpg"
+import useIsMobile from "@/hooks/useIsMobile";
 
 export default function OurDepartment() {
-    const [openDepartment, setOpenDepartment] = useState<any[]>(Array.from({length: 12}, (i, index) => {
+    const { isMobile } = useIsMobile();
+    const id = useId()
+    const [openDepartment, setOpenDepartment] = useState<any[]>(Array.from({ length: 12 }, (i, index) => {
         return {
             title: `Department ${index}`,
             img: departmentImage,
@@ -20,17 +23,18 @@ export default function OurDepartment() {
                     d.isActive = true
                     return d;
                 }
-                return {...d, isActive: false}
+                return { ...d, isActive: false }
             })
         })
     }, [])
+    console.log(isMobile)
     return (
-        <div className={"w-full h-[500px] flex flex-col items-center "}>
+        <div className={`w-full ${!isMobile ? "h-[500px]" : "h-max my-10"} flex flex-col items-center overflow-hidden`}>
             <strong className={"text-3xl"}>دپارتمان های ما</strong>
-            <div className={"w-10/12 flex items-center justify-center pt-10"}>
-                {openDepartment.map((dep) => {
-                    return <Department key={dep.title} title={dep.title} img={dep.img} isActive={dep.isActive}
-                                       open={updateDepartmentState}/>
+            <div className={`w-10/12 ${!isMobile ? "flex items-center justify-center" : "grid  max-sm:grid-cols-1 md:grid-cols-3 gap-2"}  pt-10`}>
+                {openDepartment.map((dep, i) => {
+                    return <Department key={`${id}- ${i}`} title={dep.title} img={dep.img} isActive={dep.isActive}
+                        open={updateDepartmentState} isMobile={isMobile} />
                 })}
             </div>
         </div>

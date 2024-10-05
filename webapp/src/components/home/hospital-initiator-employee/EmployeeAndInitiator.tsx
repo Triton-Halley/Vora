@@ -15,7 +15,7 @@ export default function EmployeeAndInitiator() {
                 <div className={"w-10/12 shadow-over-element rounded-lg bg-[#efeef7] h-max pb-5"}>
                     <div className={"w-full flex justify-center flex-col gap-10 items-center p-10"}>
                         <strong className={"text-4xl"}>دست اندرکاران</strong>
-                        <div className={"flex w-full justify-around"}>
+                        <div className={"flex w-full justify-around max-md:flex-col"}>
                             <ProfileCart img={person1} name={"لورم"} position={"لورم ایپسوم متن ساختگی"}
                                 bio={"لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است"} />
                             <ProfileCart img={person2} name={"لورم"} position={"لورم ایپسوم متن ساختگی"}
@@ -26,7 +26,7 @@ export default function EmployeeAndInitiator() {
                                 return <Avatar key={i} img={person2} />
                             })}
                         </div> */}
-                        <InsurancesSupport/>
+                        <InsurancesSupport />
                     </div>
                 </div>
             </div>
