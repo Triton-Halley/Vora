@@ -15,6 +15,7 @@ public interface IAttachmentsDBService {
 
     Attachment getAttachmentByIdNotDeleted(int attachment_id);
     Attachment getAttachmentById(int attachment_id);
+    Optional<Attachment> getAttachmentByIdOptional(int attachment_id);
 
     Page<Attachment> getAttachmentsPerPage(Optional<Integer> page);
 
