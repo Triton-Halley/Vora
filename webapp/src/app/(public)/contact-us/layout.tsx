@@ -1,7 +1,7 @@
 import Hero from "@/components/hero/Hero";
 import React, { ReactNode } from "react";
 import heroImage from "../../../assets/building.jpg";
-import Navigation from "@/components/navigation/Navigation";
+import Navigation from "@/components/navigation/navigation";
 
 export interface IContactusLayoutProps {
   children: ReactNode;
@@ -12,8 +12,8 @@ export default function ContactusLayout({
 }: IContactusLayoutProps) {
   return (
     <>
-      <div className="bg-white text-gray-900 z-[60]">
-        <Navigation />
+      <div className="bg-white !text-gray-900 z-[60]">
+        <Navigation color="text-black" />
       </div>
       <Hero
         image={heroImage}
