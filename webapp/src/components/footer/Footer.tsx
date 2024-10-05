@@ -2,7 +2,6 @@ import React from 'react';
 import Link from "next/link";
 import Image from "next/image";
 import semilogopng from "../../assets/semilogopng.png"
-import { Button, TextField } from "@mui/material";
 
 export default function Footer() {
     return (
