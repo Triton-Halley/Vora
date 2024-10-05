@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class FeedbackDBService implements IFeedbackDBService {
@@ -27,14 +28,15 @@ public class FeedbackDBService implements IFeedbackDBService {
 
     @Override
     public Feedback create_feedback(CreateFeedbackRequest feedbackRequest) {
-        var attachment = attachmentsDBService.getAttachmentById(feedbackRequest.getAttachment_id());
+            var attachment = attachmentsDBService.getAttachmentByIdOptional(feedbackRequest.getAttachment_id());
         Feedback new_feedback = Feedback.builder()
+                .id(UUID.randomUUID().toString())
                 .firstname(feedbackRequest.getFirstname())
                 .lastname(feedbackRequest.getLastname())
                 .phone(feedbackRequest.getPhone())
                 .message(feedbackRequest.getMessage())
                 .email(feedbackRequest.getEmail())
-                .attachment(attachment)
+                .attachment(attachment.orElse(null))
                 .created_date(new Date().getTime())
                 .updated_date(new Date().getTime())
                 .status(Feedback.StatusEnum.pending)
