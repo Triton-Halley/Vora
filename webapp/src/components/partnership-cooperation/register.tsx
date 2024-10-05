@@ -27,7 +27,7 @@ export type TStep = {
 };
 
 export interface IRegisterData {
-  type: "partnership" | "partnership";
+  type: "شراکت" | "استخدام";
   firstName: string;
   lastName: string;
   fatherName: string;
@@ -35,9 +35,9 @@ export interface IRegisterData {
   birthdayDate: number;
   birthLocation: string;
   phone: string;
-  gender: "men" | "women";
-  religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
-  nationality: "iranian" | "foreign";
+  gender: "زن" | "مرد";
+  religion: "اسلام" | "زرتشتی" | "کلیمی" | "آشوری" | "مسیحی" | "یهودی" | "سایر ادیان";
+  nationality: "ایرانی" | "اتباع خارجی";
   avatar: TGetAttachmentResponse;
   education: TFormEducationProfile[]
   requested_stock: TRequestedStock;
@@ -117,7 +117,7 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
         ...state,
         state: {
           steps:
-            cooperation_payload.type === "partnership"
+            cooperation_payload.type === "شراکت"
               ? partnershipSteps.map((step) => {
                 if (step.uniqueId === 1) {
                   return { ...step, status: "complete" }
@@ -138,7 +138,7 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
                 return step;
               }),
           current_step: {
-            uniqueId: (cooperation_payload.type === "partnership" ? 2 : 9),
+            uniqueId: (cooperation_payload.type === "شراکت" ? 2 : 9),
             id: "02",
             name: "مشخصات هویتی",
             status: "current",
@@ -191,7 +191,7 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
       };
     case EActionType.REFERER_PERSON:
       const referer_person_payload = action.payload as TFormRefererPerson[] | undefined
-      if (state.data.type === "partnership" && action.submit) {
+      if (state.data.type === "شراکت" && action.submit) {
         const val = {
           ...state,
           data: { ...state.data, referer_persons: referer_person_payload }
@@ -337,7 +337,7 @@ export default function Register() {
       },
     },
     data: {
-      type: "partnership",
+      type: "شراکت",
     } as IRegisterData,
   } as TRegister);
 
@@ -350,7 +350,7 @@ export default function Register() {
   }, [])
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
-    // switch (13) {
+      // switch (13) {
       case 1:
         return (
           <CooperationType

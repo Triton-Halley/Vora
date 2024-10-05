@@ -4,6 +4,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { DatePicker } from 'zaman';
 import { z } from 'zod'
 import { IRegisterData } from '../register';
+import { persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IJobInformationProps {
     onSubmit: (data: TJobInformationForm) => void;
@@ -207,6 +208,7 @@ export default function JobInformation({ onSubmit, onStepBack, defaultValue }: I
                                     <input
                                         {...register("type_insurance")}
                                         id="fatherName"
+                                        onInput={persianCharacterAllowed}
                                         className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نوع بیمه"
                                     />
@@ -227,6 +229,7 @@ export default function JobInformation({ onSubmit, onStepBack, defaultValue }: I
                                     <input
                                         {...register("total_year_of_insurance")}
                                         id="total_year_of_insurance"
+                                        onInput={persianCharacterAllowed}
                                         className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="جمع سال های سابقه بیمه"
                                     />

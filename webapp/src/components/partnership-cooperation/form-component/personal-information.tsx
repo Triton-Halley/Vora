@@ -3,6 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
+import { persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IPersonalInformationProps {
     onSubmit: (data: TFormPersonalInformation) => void;
@@ -111,7 +112,8 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                             <div className="mt-2">
                                 <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
                                     <input
-                                        {...register("marital.partner_name")}
+                                        {...register("marital.partner_name", { pattern: /^[\u0600-\u06FF\s]+$/ })}
+                                        onInput={persianCharacterAllowed}
                                         id="marital.partner_name"
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام و نام خانوادگی همسر"
@@ -159,6 +161,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                     <input
                                         {...register("marital.partner_job")}
                                         id="marital.partner_job"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="شغل همسر"
                                     />
@@ -179,6 +182,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                     <input
                                         {...register("marital.partner_workspace")}
                                         id="marital.partner_workspace"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="محل کار همسر"
                                     />
@@ -280,6 +284,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("fatherJob")}
                                     id="fatherJob"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="شغل پدر"
                                 />
@@ -329,6 +334,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("motherJob")}
                                     id="motherJob"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="شغل مادر"
                                 />
@@ -401,6 +407,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("addressOfResidence")}
                                     id="addressOfResidence"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="آدرس محل سکونت"
                                 />
@@ -443,6 +450,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("durationAtCurrentResidence")}
                                     id="durationAtCurrentResidence"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="مدت زمان سکونت"
                                 />

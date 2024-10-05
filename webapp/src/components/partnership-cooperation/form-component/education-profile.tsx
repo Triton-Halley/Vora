@@ -7,6 +7,7 @@ import { TrashIcon } from "@heroicons/react/24/outline"
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment';
 import { TGetAttachmentResponse } from '@/services/api/attachment-api';
 import { toast } from 'sonner';
+import { persianCharacterAllowed } from '@/components/util/helper-functions';
 export interface IEducationProfileProps {
     onSubmit: (data: TFormEducationProfile[]) => void;
     onStepBack: () => void;
@@ -186,6 +187,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                 <input
                                     {...register("field")}
                                     id="field"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="رشته تحصیلی"
                                 />
@@ -206,6 +208,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                 <input
                                     {...register("university")}
                                     id="university"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="دانشگاه/موسسه"
                                 />
@@ -270,6 +273,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                     id="grade"
                                     type='number'
                                     max={20}
+                                    min={0}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="معدل"
                                 />
@@ -290,6 +294,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                 <input
                                     {...register("description")}
                                     id="description"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات"
                                 />

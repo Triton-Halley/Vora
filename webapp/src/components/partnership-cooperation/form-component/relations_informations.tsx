@@ -3,6 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
+import { persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IRelationsInformationProps {
     onSubmit: (data: TFormRelationsInformation) => void;
@@ -49,6 +50,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_first_name")}
                                         id="relation_one_first_name"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام"
                                     />
@@ -69,6 +71,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_last_name")}
                                         id="relation_one_last_name"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام خانوادگی"
                                     />
@@ -89,6 +92,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_type_of_relation")}
                                         id="relation_one_type_of_relation"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نسبت"
                                     />
@@ -109,6 +113,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_job")}
                                         id="relation_one_job"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="شغل"
                                     />
@@ -129,6 +134,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_workspace_name")}
                                         id="relation_one_workspace_name"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام محل کار"
                                     />
@@ -175,6 +181,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_first_name")}
                                         id="relation_two_first_name"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام"
                                     />
@@ -195,6 +202,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_last_name")}
                                         id="relation_two_last_name"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام خانوادگی"
                                     />
@@ -215,6 +223,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_type_of_relation")}
                                         id="relation_two_type_of_relation"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نسبت"
                                     />
@@ -235,6 +244,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_job")}
                                         id="relation_two_job"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="شغل"
                                     />
@@ -255,6 +265,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_workspace_name")}
                                         id="relation_two_workspace_name"
+                                        onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام محل کار"
                                     />

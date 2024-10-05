@@ -4,6 +4,7 @@ import React, { useCallback, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register'
+import { persianCharacterAllowed } from '@/components/util/helper-functions'
 
 
 export interface IJobRecordProps {
@@ -128,6 +129,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <input
                                     {...register("company_name")}
                                     id="company_name"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام شرکت / موسسه"
                                 />
@@ -148,6 +150,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <input
                                     {...register("position")}
                                     id="position"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="آخرین سمت"
                                 />
@@ -168,6 +171,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <input
                                     {...register("started_year")}
                                     id="started_year"
+                                    type='number'
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="سال شروع"
                                 />
@@ -209,6 +213,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <input
                                     {...register("termination_reason")}
                                     id="termination_reason"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="علت قطع همکاری"
                                 />
@@ -229,6 +234,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <textarea
                                     {...register("description")}
                                     id="description"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات"
                                 />

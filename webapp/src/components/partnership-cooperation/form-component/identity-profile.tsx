@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { UserCircleIcon } from '@heroicons/react/24/solid';
 import { DatePicker } from "zaman";
-import { isValidIranianNationalCode } from '@/components/util/helper-functions';
+import { isValidIranianNationalCode, persianCharacterAllowed } from '@/components/util/helper-functions';
 import { TGetAttachmentResponse } from '@/services/api/attachment-api';
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment';
 import { toast } from 'sonner';
@@ -22,14 +22,14 @@ export const form_schema = z.object({
         required_error: "فیلد تاریخ تولد ضروری هست"
     }).min(1),
     birthLocation: z.string().min(1, "فیلد محل تولد ضروری هست"),
-    gender: z.enum(["men", "women"]),
-    religion: z.enum(["Islam", "Zoroastrian", "Klimi", "Assyrian", "christian", "Jew", "others"]),
-    nationality: z.enum(["iranian", "foreign"]),
+    gender: z.enum(["زن", "مرد"]),
+    religion: z.enum(["اسلام", "زرتشتی", "کلیمی", "آشوری", "مسیحی", "یهودی", "سایر ادیان"]),
+    nationality: z.enum(["ایرانی", "اتباع خارجی"]),
     // avatar: z
     //     .instanceof(FileList)
     //     .refine((file) => file?.length == 1, 'عکس پرسنلی ضروری است'),
     phone: z.string().min(11,
-        "فیلد شماره تلفن همراه ضرروری است"
+        "فیلد شماره تلفن همراه 11 رقم است"
     )
 })
 
@@ -41,9 +41,9 @@ export interface IIdentityProfile extends IRegisterData {
     nationalId: string;
     birthdayDate: number;
     birthLocation: string;
-    gender: "men" | "women";
-    religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
-    nationality: "iranian" | "foreign";
+    gender: "زن" | "مرد";
+    religion: "اسلام" | "زرتشتی" | "کلیمی" | "آشوری" | "مسیحی" | "یهودی" | "سایر ادیان";
+    nationality: "ایرانی" | "اتباع خارجی";
     avatar: TGetAttachmentResponse;
     phone: string
 }
@@ -88,7 +88,6 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
 
     const onUploadAvatar = useCallback(async (avatar: File) => {
         if (avatarAttachment) {
-            console.log("calling remove")
             delete_avatar({ attachment_id: avatarAttachment.id }, {
                 onError() {
                     toast.error("خطا در حذف عکس")
@@ -141,6 +140,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 autoComplete="name"
                                 className="block flex-1 outline-none border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.firstName && (
@@ -162,6 +162,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 autoComplete="family-name"
                                 className="block flex-1 border-0 bg-transparent py-1.5 p-1 outline-none text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام خانوادگی"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.lastName && (
@@ -182,6 +183,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 id="fatherName"
                                 className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام پدر"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.fatherName && (
@@ -243,6 +245,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 id="birthLocation"
                                 className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="محل تولد"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.birthLocation && (
@@ -261,6 +264,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                             <input
                                 {...register("phone")}
                                 id="phone"
+                                type={"number"}
                                 className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="شماره تلفن همراه"
                             />
@@ -286,8 +290,8 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                             className="block outline-none w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
-                            <option value={"men"}>مرد</option>
-                            <option value={"women"}>زن</option>
+                            <option value={"مرد"}>مرد</option>
+                            <option value={"زن"}>زن</option>
                         </select>
                     </div>
                     {errors.gender && (
@@ -310,13 +314,13 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                             className="block outline-none w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
-                            <option value={"Islam"}>اسلام</option>
-                            <option value={"Zoroastrian"}>زرتشتی</option>
-                            <option value={"Klimi"}>کلیمی</option>
-                            <option value={"Assyrian"}>آشوری</option>
-                            <option value={"christian"}>مسیحی</option>
-                            <option value={"Jew"}>یهودی</option>
-                            <option value={"others"}>سایر ادیان</option>
+                            <option value={"اسلام"}>اسلام</option>
+                            <option value={"زرتشتی"}>زرتشتی</option>
+                            <option value={"کلیمی"}>کلیمی</option>
+                            <option value={"آشوری"}>آشوری</option>
+                            <option value={"مسیحی"}>مسیحی</option>
+                            <option value={"یهودی"}>یهودی</option>
+                            <option value={"سایر ادیان"}>سایر ادیان</option>
                         </select>
                     </div>
                     {errors.religion && (
@@ -339,8 +343,8 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                             className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
-                            <option value={"iranian"}>ایرانی</option>
-                            <option value={"foreign"}>اتباع خارجی</option>
+                            <option value={"ایرانی"}>ایرانی</option>
+                            <option value={"اتباع خارجی"}>اتباع خارجی</option>
                         </select>
                     </div>
                     {errors.nationality && (

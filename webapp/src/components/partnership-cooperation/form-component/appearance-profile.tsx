@@ -3,6 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
+import { persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IAppearanceProfileProps {
     onSubmit: (data: TFormAppearanceProfile) => void;
@@ -131,6 +132,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("special_disease")}
                                     id="special_disease"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>
@@ -150,6 +152,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("surgical_history")}
                                     id="surgical_history"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>
@@ -169,6 +172,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("medications")}
                                     id="medications"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>

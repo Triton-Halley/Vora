@@ -8,6 +8,7 @@ import { IRegisterData } from '../register'
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment'
 import { TGetAttachmentResponse } from '@/services/api/attachment-api'
 import { toast } from 'sonner'
+import { persianCharacterAllowed } from '@/components/util/helper-functions'
 
 export interface IRequestedJobProps {
     onSubmit: (data: TFormRequestedJob[]) => void;
@@ -259,6 +260,7 @@ export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRe
                                 <textarea
                                     {...register("description")}
                                     id="description"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات شغل درخواستی"
                                 />
