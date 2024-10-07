@@ -84,11 +84,18 @@ public class AttachmentController {
         return ResponseEntity.ok(null);
     }
 
-    @DeleteMapping("/delete")
-    public ResponseEntity<?> deleteAttachment(@RequestParam(required = true) int attachment_id) throws IOException {
+    @DeleteMapping("/delete_from_trash")
+    public ResponseEntity<?> deleteAttachmentFromTrash(@RequestParam(required = true) int attachment_id) throws IOException {
         var attachment = attachmentsDBService.getAttachmentById(attachment_id);
         fileStorageService.deleteFileFromTrash(attachment.getFile_name());
         attachmentsDBService.deleteAttachmentFromTrash(attachment_id);
+        return ResponseEntity.ok(null);
+    }
+    @DeleteMapping("/delete")
+    public ResponseEntity<?> deleteAttachment(@RequestParam(required = true) int attachment_id) throws IOException {
+        var attachment = attachmentsDBService.getAttachmentById(attachment_id);
+        fileStorageService.deleteFileFromUploads(attachment.getFile_name());
+        attachmentsDBService.deleteAttachment(attachment_id);
         return ResponseEntity.ok(null);
     }
 }
