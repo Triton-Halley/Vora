@@ -9,10 +9,7 @@ import Image from 'next/image';
 export default function ContactUs() {
     return (
         <div>
-            <div className={"rounded-lg h-[300px] w-full z-10"}>
-                <iframe src="https://balad.ir/embed?p=2Jg8TUqtHB0aVB" title="مشاهده «بیمارستان المهدی پاکدشت» روی نقشه بلد" width={"100%"} height={"100%"} className="rounded-lg" aria-hidden="false"></iframe>
-            </div>
-            <div className='flex w-full justify-center items-center my-10 flex-col'>
+            <div className='flex w-full justify-center items-center my-5 flex-col'>
                 <h1 className='font-bold text-2xl my-10'>مسیریابی</h1>
                 <div className='w-8/12 flex justify-around items-center max-sm:flex-col max-sm:gap-3'>
                     <div className=''>
