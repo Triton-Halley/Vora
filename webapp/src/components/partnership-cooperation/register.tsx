@@ -1,5 +1,5 @@
 "use client";
-import React, { useCallback, useReducer } from "react";
+import React, { useCallback, useReducer, useState } from "react";
 import Progress from "./progress";
 import z from "zod";
 import { useForm } from "react-hook-form";
@@ -19,6 +19,9 @@ import SkillsForm, { TFormSkillsForm } from "./form-component/skills-form";
 import RelationsInformation, { TFormRelationsInformation } from "./form-component/relations_informations";
 import { useCreatePCR } from "@/hooks/api-hooks/usepcr";
 import { TGetAttachmentResponse } from "@/services/api/attachment-api";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { Sent } from "@/assets/svg";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -326,6 +329,7 @@ function stepBackStateObj(uniqueId: number, steps: TStep[]): {
 
 export default function Register() {
   const { mutateAsync: create_pcr } = useCreatePCR();
+  const [showSuccessMessage, setShowSuccessMessage] = useState<boolean>(false)
   const [state, dispatch] = useReducer(reducerFunc, {
     state: {
       steps: employmentSteps,
@@ -340,17 +344,29 @@ export default function Register() {
       type: "شراکت",
     } as IRegisterData,
   } as TRegister);
-
-  const form = useForm<form_type>({
-    resolver: zodResolver(form_schema),
-  });
-
+  const router = useRouter();
   const step_back = useCallback(() => {
     dispatch({ type: EActionType.BACK, payload: undefined })
   }, [])
+
+  const onSubmitRequest = useCallback((data: { application: object }) => {
+    create_pcr({ application: data.application }, {
+      onError(error, variables, context) {
+        toast.error("درخواست شما با خطا مواجه شد")
+      },
+      onSuccess(data, variables, context) {
+        setShowSuccessMessage(true)
+        setTimeout(() => {
+          router.replace("/partnership-cooperation")
+          setShowSuccessMessage(false)
+        }, 4000)
+      },
+    })
+  }, [])
+
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
-      // switch (13) {
+      // switch (19) {
       case 1:
         return (
           <CooperationType
@@ -403,7 +419,7 @@ export default function Register() {
         />;
       case 7:
         return <RefererPerson onSubmit={(data) => {
-          dispatch({ type: EActionType.REFERER_PERSON, payload: data, submit: create_pcr })
+          dispatch({ type: EActionType.REFERER_PERSON, payload: data, submit: onSubmitRequest })
           console.log("form data REFERER_PERSON :", data);
         }}
           onStepBack={step_back}
@@ -491,7 +507,7 @@ export default function Register() {
         />;
       case 19:
         return <RelationsInformation onSubmit={(data) => {
-          dispatch({ type: EActionType.INTRODUCE_RELATIONS, payload: data, submit: create_pcr })
+          dispatch({ type: EActionType.INTRODUCE_RELATIONS, payload: data, submit: onSubmitRequest })
           console.log("form data INTRODUCE_RELATIONS :", data);
         }}
           onStepBack={step_back}
@@ -504,10 +520,15 @@ export default function Register() {
 
   return (
     <div className="w-full flex justify-center my-10">
-      <div className="w-11/12">
-        <Progress steps={state.state.steps} />
-        <div className="p-5">{get_form()}</div>
-      </div>
+      {showSuccessMessage ? <>
+        <div className='flex flex-col items-center justify-center gap-5'>
+          <Sent className="w-32 h-32" />
+          <p className='text-2xl'>درخواست شما با موفقیت ارسال شد</p>
+        </div></> : (<div className="w-11/12">
+          <Progress steps={state.state.steps} />
+          <div className="p-5">{get_form()}</div>
+        </div>)}
+
     </div>
   );
 }
