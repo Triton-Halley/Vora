@@ -21,7 +21,7 @@ const form_schema = z.object({
     retired_or_bought_out: z.boolean().optional(),
     military_person: z.boolean().optional(),
     type_insurance: z.string().optional(),
-    total_year_of_insurance: z.coerce.number().optional(),
+    total_year_of_insurance: z.coerce.string().optional(),
     has_insurance_history: z.boolean().optional(),
 })
 
