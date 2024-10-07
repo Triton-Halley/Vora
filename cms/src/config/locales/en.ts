@@ -15,7 +15,8 @@ export default {
             comments: "Comments",
             faq: "FAQ",
             contactus: "Contact us",
-            partnership: "Partnership and Cooperation Request"
+            partnership: "Partnership and Cooperation Request",
+            ourteam: "Our Team"
         },
         home: {
             charts: {
@@ -402,6 +403,39 @@ export default {
                 }
             }
         },
+        ourteam: {
+            header: {
+                ourteam: "Our Team",
+            },
+            filterButton: {
+                search: {
+                    placeholder: "Search"
+                },
+            },
+            buttons: {
+                "create_profile": "Create Profile"
+            },
+            table: {
+                header: {
+                    id: "ID",
+                    name: "Name",
+                    role: "Role",
+                    description: "Description",
+                    avatar: "Avatar",
+                    dateCreated: "Date Created",
+                    lastUpdate: "Last Update"
+                },
+            },
+            form: {
+                labels: {
+                    name: "Name",
+                    role: "Role",
+                    description: "Description",
+                    avatar: "Avatar"
+                },
+            }
+
+        },
         messages: {
             "are_you_sure_?": "Are you sure ?",
             "article_created_successfully": "Article created successfully",
@@ -418,8 +452,12 @@ export default {
             "faq_successfully_moved_to_trash": "faq successfully moved_to_trash",
             "faq_successfully_updated": "faq successfully updated",
             "faq_successfully_created": "faq successfully created",
+            "profile_successfully_moved_to_trash": "Profile Successfully Moved To Trash",
+            "profile_successfully_created": "Profile Successfully Created",
+            "profile_successfully_updated": "Profile Successfully Updated",
             "edit_comment_status": "Edit Comment Status",
             "comment_updated_successfully": "Comment Updated Successfully"
+
         },
         signin: {
             form: {

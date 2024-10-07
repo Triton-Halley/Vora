@@ -12,7 +12,8 @@ export default {
             "comments": "نظرات",
             "faq": "سؤالات متداول",
             "contactus": "تماس با ما",
-            "partnership": "درخواست همکاری و شراکت"
+            "partnership": "درخواست همکاری و شراکت",
+            ourteam: "تیم ما"
         },
         "home": {
             "charts": {
@@ -387,6 +388,39 @@ export default {
                 }
             }
         },
+        ourteam: {
+            header: {
+                ourteam: "تیم ما",
+            },
+            filterButton: {
+                search: {
+                    placeholder: "جست جو"
+                },
+            },
+            buttons: {
+                "create_profile": "ایجاد پروفایل"
+            },
+            table: {
+                header: {
+                    id: "شناسه",
+                    name: "نام",
+                    role: "سمت",
+                    description: "توضیحات",
+                    avatar: "آواتار",
+                    dateCreated: "تاریخ ایجاد",
+                    lastUpdate: "تاریخ به‌روزرسانی"
+                },
+            },
+            form: {
+                labels: {
+                    name: "نام",
+                    role: "سمت",
+                    description: "توضیحات",
+                    avatar: "آواتار"
+                }
+            }
+
+        },
         "messages": {
             "are_you_sure_?": "آیا مطمئن هستید؟",
             "article_created_successfully": "مقاله با موفقیت ایجاد شد",
@@ -403,6 +437,9 @@ export default {
             "faq_successfully_moved_to_trash": "سوالات متداول با موفقیت به سطل زباله منتقل شد",
             "faq_successfully_updated": "سوالات متداول با موفقیت به‌روزرسانی شد",
             "faq_successfully_created": "سوالات متداول با موفقیت ایجاد شد",
+            "profile_successfully_moved_to_trash": "پروفایل با موفقیت به سطل زباله منتقل شد",
+            "profile_successfully_created": "پروفایل با موفقیت ایحاد شد ",
+            "profile_successfully_updated": "پروفایل با موفقیت به روزرسانی شد ",
             "edit_comment_status": "ویرایش وضعیت نظر",
             "comment_updated_successfully": "نظر با موفقیت به‌روزرسانی شد"
         },
