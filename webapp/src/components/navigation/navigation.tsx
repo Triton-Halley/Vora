@@ -128,9 +128,9 @@ export default function Navigation(props?: INavigationProps) {
                                     {/* Current: "border-indigo-500 text-gray-900", Default: "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700" */}
                                     {navigation_data.map((nav, i) => (
                                         <Fragment key={`${nav.name}-${i}`}>
-                                            {nav.children ? (<div >
+                                            {nav.children ? (<div>
                                                 <Submenu menu={nav} depth={0} />
-                                            </div>) : (<Link href={nav.path} className={`text-[1rem] text-lg transition-colors duration-200 hover:text-gray-300 
+                                            </div>) : (<Link href={nav.path} className={`text-[1rem] text-lg transition-colors duration-200 hover:text-indigo-500 
                                                 ${path.includes(nav.path) ? "text-indigo-500" : "text-inherit"}`}>
                                                 {nav.title}
                                             </Link>)}
@@ -152,15 +152,15 @@ export default function Navigation(props?: INavigationProps) {
                         </div>
                     </div>
 
-                    <DisclosurePanel className="sm:hidden z-60 absolute w-full">
+                    <DisclosurePanel className="sm:hidden z-60 absolute w-full border-t">
                         <div className="space-y-1 p-5 z-60 bg-white w-full">
 
                             {/* Current: "bg-indigo-50 border-indigo-500 text-indigo-700", Default: "border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700" */}
                             {navigation_data.map((nav, i) => (
                                 <Fragment key={`${nav.name}-${i}`}>
-                                    {nav.children ? (<div className='p-1'>
+                                    {nav.children ? (<div className='px-1 py-2 border-t rounded-t-sm border-gray-100'>
                                         <SubmenuMobile menu={nav} depth={0} />
-                                    </div>) : (<Link href={nav.path} className={`text-[1rem] font-semibold  transition-colors duration-200 hover:text-gray-300 
+                                    </div>) : (<Link href={nav.path} className={`text-[1rem] font-semibold  transition-colors duration-200 hover:text-indigo-500 
                                                 ${path.includes(nav.path) ? "text-indigo-500" : "text-inherit"}`}>
                                         {nav.title}
                                     </Link>)}

@@ -10,11 +10,11 @@ export interface IHeroProps {
 }
 export default function Hero({ image, description, title, children }: IHeroProps) {
     return (
-        <div className='relative w-full h-[50vh] max-h-min z-0'>
+        <div className='relative w-full h-[50vh] max-h-min -z-10'>
             <div className='w-full h-full brightness-50'>
                 <Image src={image} alt={"hero image"} fill className='object-cover' />
             </div>
-            <div className='w-full h-5/6 flex gap-5 text-center justify-center z-50 absolute top-0 right-0 text-white flex-col items-center'>
+            <div className='w-full h-5/6 flex gap-5 text-center justify-center z-50 absolute top-0 right-0 text-white flex-col items-center p-5'>
                 <h1 className='font-bold text-3xl'>{title}</h1>
                 <p className='w-full max-w-2xl text-lg'>{description}</p>
                 {children}
