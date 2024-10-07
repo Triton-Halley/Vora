@@ -29,7 +29,7 @@ export default function RegisterFeedback() {
         resolver: zodResolver(form_schema)
     })
     const { mutateAsync: create_request } = useCreateFeedbackRequest()
-    const { mutateAsync: upload_attachment } = useUploadAttachmentMutation();
+    const { mutateAsync: upload_attachment, isPending: isPending_upload } = useUploadAttachmentMutation();
     const { mutateAsync: delete_attachment } = useDeleteAttachmentMutation()
     const onSubmit = useCallback((data: TFormRegisterFeedback) => {
 
@@ -104,7 +104,7 @@ export default function RegisterFeedback() {
                 </div>
             </> : (<>
                 <form onSubmit={handleSubmit(onSubmit)} className='w-10/12'>
-                    <div className='grid grid-cols-3 gap-5'>
+                    <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                         <div className="">
                             <label htmlFor="firstname" className="block text-sm font-medium leading-6 text-gray-900">
                                 نام
@@ -238,6 +238,7 @@ export default function RegisterFeedback() {
                             className={`rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm  
     focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600
     `}
+                            disabled={isPending_upload}
                         >
                             ثبت
                         </button>
