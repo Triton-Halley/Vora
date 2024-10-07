@@ -9,7 +9,7 @@ export const localeFiles = {
 
 export const API_DOMAIN = env.NEXT_PUBLIC_API_DOMAIN;
 export const API_FOLDER = env.NEXT_PUBLIC_API_FOLDER;
-
+export const Application_Layout_Direction = env.NEXT_PUBLIC_LAYOUT_DIRECTION
 export const dashboardPagesURL = {
     home: "/dashboard",
     articles: "/dashboard/articles",
@@ -20,6 +20,7 @@ export const dashboardPagesURL = {
     faq: "/dashboard/general-settings/faq",
     contactUs: "/dashboard/general-settings/contact-us",
     partnership: "/dashboard/general-settings/partnership-cooperation-requests",
+    ourteam: "/dashboard/general-settings/our-team",
     comments: "/dashboard/comments"
 }
 
