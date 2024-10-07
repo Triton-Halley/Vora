@@ -97,7 +97,7 @@ export default function CoursesForm({ onSubmit, onStepBack, defaultValue }: ICou
             </div>
             <div className='border-t border-gray-200 my-5'></div>
             <form onSubmit={handleSubmit(onAddCourses)}>
-                <div className='grid grid-cols-3 gap-5'>
+                <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                     <div className="">
                         <label htmlFor="course_title" className="block text-sm font-medium leading-6 text-gray-900">
                             عنوان دوره
