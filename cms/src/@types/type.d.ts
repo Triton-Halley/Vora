@@ -45,3 +45,8 @@ export type TResponseError = {
 export type TResponseWithMessage = {
     message: string;
 }
+
+export type TPerpageRequest = {
+    page?: number;
+    length?: number;
+}
