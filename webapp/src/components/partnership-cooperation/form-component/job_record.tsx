@@ -119,7 +119,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
 
                     />
                 </div>
-                <div className='grid grid-cols-3 gap-3'>
+                <div className='grid grid-cols-3 gap-3 max-md:grid-cols-2 max-sm:grid-cols-1'>
                     <div className="">
                         <label htmlFor="company_name" className="block text-sm font-medium leading-6 text-gray-900">
                             نام شرکت / موسسه

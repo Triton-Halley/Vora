@@ -111,7 +111,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
             </div>
             <div className='border-t border-gray-200 my-5'></div>
             <form onSubmit={handleSubmit(onUpdateRefererPersonList)}>
-                <div className='grid grid-cols-3 gap-3'>
+                <div className='grid grid-cols-3 gap-3 max-md:grid-cols-2 max-sm:grid-cols-1'>
                     <div className="">
                         <label htmlFor="first_name" className="block text-sm font-medium leading-6 text-gray-900">
                             نام

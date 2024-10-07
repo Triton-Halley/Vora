@@ -127,7 +127,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
 
     return (
         <form onSubmit={handleSubmit(onSubmitIdentityForm)} >
-            <div className='grid grid-cols-3 gap-5'>
+            <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                 <div className="">
                     <label htmlFor="firstName" className="block text-sm font-medium leading-6 text-gray-900">
                         نام

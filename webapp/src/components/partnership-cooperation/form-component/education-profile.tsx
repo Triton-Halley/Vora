@@ -148,7 +148,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
             </div>
             <div className='border-t border-gray-200 my-5'></div>
             <form onSubmit={handleSubmit(onUpdateCertificateDetail)}>
-                <div className='grid grid-cols-3 gap-5'>
+                <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                     <div>
                         <label
                             htmlFor="degree"
@@ -274,6 +274,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                     type='number'
                                     max={20}
                                     min={0}
+                                    step={0.1}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="معدل"
                                 />

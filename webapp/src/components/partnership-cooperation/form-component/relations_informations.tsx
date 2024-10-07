@@ -40,7 +40,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                 <h1>مشخصات دو نفر از آشنایان از درج بستگان درجه یک (پدر، مادر، همسر، برادر و خواهر) خوداری نمایید.</h1>
                 <div className='w-full my-10'>
                     <h3>آشنای اول</h3>
-                    <div className='w-full grid grid-cols-3 gap-5'>
+                    <div className='w-full grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                         <div className="">
                             <label htmlFor="relation_one_first_name" className="block text-sm font-medium leading-6 text-gray-900">
                                 نام
@@ -171,7 +171,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                 </div>
                 <div>
                     <h3>آشنای دوم</h3>
-                    <div className='grid grid-cols-3 gap-5'>
+                    <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                         <div className="">
                             <label htmlFor="relation_two_first_name" className="block text-sm font-medium leading-6 text-gray-900">
                                 نام

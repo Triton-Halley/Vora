@@ -10,6 +10,9 @@ export interface IRequestedStockProps {
   defaultValue: IRegisterData;
 }
 
+
+
+
 export const form_schema = z.object({
   stock_type: z.enum(["1"]),
   stock_value: z.coerce.number().max(10).min(1)
@@ -27,7 +30,7 @@ export default function RequestedStock({ onSubmit, onStepBack, defaultValue }: I
   return (
     <div>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className='grid grid-cols-2 gap-5'>
+        <div className='grid grid-cols-2 gap-5 max-sm:grid-cols-1'>
           <div>
             <label
               htmlFor="stock_type"
