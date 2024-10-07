@@ -10,5 +10,5 @@ export function isValidIranianNationalCode(input: string) {
 export function persianCharacterAllowed(e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const inputElement = e.target as HTMLInputElement;
     // Only allow Persian characters and spaces
-    inputElement.value = inputElement.value.replace(/[^\u0600-\u06FF\u0660-\u0669\u06F0-\u06F9\s0-9]/g, '');
+    inputElement.value = inputElement.value.replace(/[^\u0600-\u06FF\u0660-\u0669\u06F0-\u06F9\s0-9.]/g, '');
 }
