@@ -14,6 +14,7 @@ import { FaRegComments } from "react-icons/fa6";
 import { FaQuestion } from "react-icons/fa6";
 import { MdOutlineContactPhone } from "react-icons/md";
 import { IoDocumentTextOutline } from "react-icons/io5";
+import { AiOutlineStock } from "react-icons/ai";
 import { RiTeamLine } from "react-icons/ri";
 import { usePathname } from 'next/navigation';
 
@@ -56,6 +57,7 @@ const Navigation = () => {
                                 <Link href={dashboardPagesURL.contactUs} className={`flex items-center gap-3 hover:bg-[rgba(255,255,255,0.09)] px-1 py-2 rounded-lg ${dashboardPagesURL.contactUs === path && "bg-[rgba(255,255,255,0.09)]"}`}><span><MdOutlineContactPhone size={24} /></span><span className='text-base'>{scopedT("navigation.contactus")}</span></Link>
                                 <Link href={dashboardPagesURL.partnership} className={`flex items-center gap-3 hover:bg-[rgba(255,255,255,0.09)] px-1 py-2 rounded-lg ${dashboardPagesURL.partnership === path && "bg-[rgba(255,255,255,0.09)]"}`}><span><IoDocumentTextOutline size={24} /></span><span className='text-base'>{scopedT("navigation.partnership")}</span></Link>
                                 <Link href={dashboardPagesURL.ourteam} className={`flex items-center gap-3 hover:bg-[rgba(255,255,255,0.09)] px-1 py-2 rounded-lg ${dashboardPagesURL.ourteam === path && "bg-[rgba(255,255,255,0.09)]"}`}><span><RiTeamLine size={24} /></span><span className='text-base'>{scopedT("navigation.ourteam")}</span></Link>
+                                <Link href={dashboardPagesURL.stocks} className={`flex items-center gap-3 hover:bg-[rgba(255,255,255,0.09)] px-1 py-2 rounded-lg ${dashboardPagesURL.stocks === path && "bg-[rgba(255,255,255,0.09)]"}`}><span><AiOutlineStock size={24} /></span><span className='text-base'>{scopedT("navigation.stocks")}</span></Link>
                             </div>
                         )}
                     </li>

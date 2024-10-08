@@ -21,7 +21,8 @@ export const dashboardPagesURL = {
     contactUs: "/dashboard/general-settings/contact-us",
     partnership: "/dashboard/general-settings/partnership-cooperation-requests",
     ourteam: "/dashboard/general-settings/our-team",
-    comments: "/dashboard/comments"
+    comments: "/dashboard/comments",
+    stocks:"/dashboard/general-settings/stocks"
 }
 
 export const image_uploader_config = {

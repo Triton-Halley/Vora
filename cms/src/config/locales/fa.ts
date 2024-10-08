@@ -13,7 +13,8 @@ export default {
             "faq": "سؤالات متداول",
             "contactus": "تماس با ما",
             "partnership": "درخواست همکاری و شراکت",
-            ourteam: "تیم ما"
+            ourteam: "تیم ما",
+            "stocks": "سهام ها"
         },
         "home": {
             "charts": {
@@ -179,6 +180,10 @@ export default {
         "general": {
             "submit": "ارسال",
             "active": "فعال",
+            "back_to_dashboard": "بازگشت به داشبورد",
+            "try_again": "تلاش مجدد",
+            "not_found": "صفحه ای پیدا نشد",
+            "not_found_message": "متاسفیم، ما نتوانستیم صفحه ای که به دنبال اش هستید را پیدا بکنیم.",
             "inActive": "غیرفعال",
             "admin": "مدیر",
             "popover": {
@@ -186,6 +191,9 @@ export default {
                 "cancel": "لغو",
                 "update": "به‌روزرسانی"
             },
+            "pending": "در حال انتظار",
+            "approve": "تایید",
+            "reject": "رد",
             "loadmore": "بارگذاری بیشتر"
         },
         "faq": {
@@ -260,6 +268,8 @@ export default {
                     "id": "شناسه",
                     "name": "نام",
                     "type": "نوع",
+                    status: "وضعیت",
+                    phone: "شماره تلفن",
                     "dateCreated": "تاریخ ایجاد",
                     "lastUpdate": "تاریخ به‌روزرسانی"
                 }
@@ -277,7 +287,9 @@ export default {
                     "job_information": "اطلاعات شغلی",
                     "education": "اطلاعات تحصیلی",
                     "courses": "اطلاعات دوره‌ها",
-                    "appearance_profile": "اطلاعات ظاهری"
+                    "appearance_profile": "اطلاعات ظاهری",
+                    "status": "وضعیت",
+                    "response_message": "پیام"
                 },
                 labels: {
                     type: "نوع",
@@ -421,6 +433,34 @@ export default {
             }
 
         },
+        stocks: {
+            header: {
+                stocks: "سهام ها",
+            },
+            filterButton: {
+                search: {
+                    placeholder: "جستجو"
+                },
+            },
+            buttons: {
+                "create_stock": "ایجاد سهام"
+            },
+            table: {
+                header: {
+                    id: "شناسه",
+                    stock_name: "نام سهام",
+                    stock_value: "مقدار سهام",
+                    dateCreated: "تاریخ ایجاد",
+                    lastUpdate: "آخرین بروزرسانی"
+                },
+            },
+            form: {
+                labels: {
+                    stock_name: "نام سهام",
+                    stock_value: "مقدار سهام",
+                },
+            }
+        },
         "messages": {
             "are_you_sure_?": "آیا مطمئن هستید؟",
             "article_created_successfully": "مقاله با موفقیت ایجاد شد",
@@ -441,7 +481,10 @@ export default {
             "profile_successfully_created": "پروفایل با موفقیت ایحاد شد ",
             "profile_successfully_updated": "پروفایل با موفقیت به روزرسانی شد ",
             "edit_comment_status": "ویرایش وضعیت نظر",
-            "comment_updated_successfully": "نظر با موفقیت به‌روزرسانی شد"
+            "comment_updated_successfully": "نظر با موفقیت به‌روزرسانی شد",
+            "something_went_wrong": "متاسفانه خطایی به وجود آمده مجدد تلاش کنید",
+            "partnership_status_updated_successfully": "وضعیت درخواست همکاری با موفقیت بروزرسانی شد",
+            "partnership_request_moved_to_trash_successfully": "در خواست همکاری با موفقیت به سطل زباله منتقل شد",
         },
         "signin": {
             "form": {

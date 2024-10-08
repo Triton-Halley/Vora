@@ -16,7 +16,8 @@ export default {
             faq: "FAQ",
             contactus: "Contact us",
             partnership: "Partnership and Cooperation Request",
-            ourteam: "Our Team"
+            ourteam: "Our Team",
+            stocks: "Stocks"
         },
         home: {
             charts: {
@@ -187,9 +188,16 @@ export default {
         },
         general: {
             submit: "Submit",
+            "back_to_dashboard": "Back to Home Dashboard",
+            "try_again": "Try Again",
+            "not_found": "Page not found",
+            "not_found_message": "Sorry, we couldn't find the page you're looking for.",
             active: "Active",
             inActive: "In Active",
             admin: "Admin",
+            "pending": "Pending",
+            "approve": "Approve",
+            "reject": "Reject",
             popover: {
                 "delete": "Delete",
                 "cancel": "Cancel",
@@ -272,6 +280,8 @@ export default {
                     id: "ID",
                     name: "Name",
                     type: "Type",
+                    status: "Status",
+                    phone: "Phone",
                     dateCreated: "Date Created",
                     lastUpdate: "Last Update"
                 },
@@ -291,6 +301,8 @@ export default {
                     education: "Education Information",
                     courses: "Courses Information",
                     appearance_profile: "Appearance Information",
+                    "status": "Status",
+                    "response_message": "Response Message"
                 },
                 labels: {
                     type: "Type",
@@ -436,6 +448,34 @@ export default {
             }
 
         },
+        stocks: {
+            header: {
+                stocks: "Stocks",
+            },
+            filterButton: {
+                search: {
+                    placeholder: "Search"
+                },
+            },
+            buttons: {
+                "create_stock": "Create Stock"
+            },
+            table: {
+                header: {
+                    id: "ID",
+                    stock_name: "Stock Name",
+                    stock_value: "Stock Value",
+                    dateCreated: "Date Created",
+                    lastUpdate: "Last Update"
+                },
+            },
+            form: {
+                labels: {
+                    stock_name: "Stock Name",
+                    stock_value: "Stock Value",
+                },
+            }
+        },
         messages: {
             "are_you_sure_?": "Are you sure ?",
             "article_created_successfully": "Article created successfully",
@@ -455,9 +495,14 @@ export default {
             "profile_successfully_moved_to_trash": "Profile Successfully Moved To Trash",
             "profile_successfully_created": "Profile Successfully Created",
             "profile_successfully_updated": "Profile Successfully Updated",
+            "stocks_successfully_moved_to_trash": "Stocks Successfully Moved To Trash",
+            "stocks_successfully_created": "Stocks Successfully Created",
+            "stocks_successfully_updated": "Stocks Successfully Updated",
             "edit_comment_status": "Edit Comment Status",
-            "comment_updated_successfully": "Comment Updated Successfully"
-
+            "comment_updated_successfully": "Comment Updated Successfully",
+            "something_went_wrong": "Sorry! Something Went Wrong Please Try again",
+            "partnership_status_updated_successfully": "Partnership Request Status Updated Successfully",
+            "partnership_request_moved_to_trash_successfully": "Partnership Request Moved to Trash Successfully",
         },
         signin: {
             form: {

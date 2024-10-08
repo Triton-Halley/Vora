@@ -1,6 +1,7 @@
 import { TPageableResponse, TPerpageRequest } from "@/@types/type";
 import { API_DOMAIN, API_FOLDER, apiNamespace } from "@/config/application";
 import { apiCall } from "@/lib/myFetch";
+import { AxiosRequestConfig } from "axios";
 
 export type TGetStockResponse = {
     id: string;
@@ -13,6 +14,7 @@ export type TGetStockResponse = {
 
 export type TGetStockByIdRequest = {
     id: string;
+    options?: AxiosRequestConfig
 }
 
 export type TCreateStockRequest = {
@@ -42,7 +44,8 @@ export async function get_all(param?: TPerpageRequest) {
     if (param?.length) search_params.append("length", param.length.toString());
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/stocks/get_all${search_params.size > 0 ? `?${search_params.toString()}` : ""}`
     return await apiCall<TPageableResponse<TGetStockResponse>>(url, {
-        method: "GET"
+        method: "GET",
+        ...param?.options
     })
 }
 
@@ -51,7 +54,8 @@ export async function get_one(param: TGetStockByIdRequest) {
     if (param.id) search_params.append("id", param.id.toString());
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/stocks/get_one${search_params.size > 0 ? `?${search_params.toString()}` : ""}`
     return await apiCall<TGetStockResponse>(url, {
-        method: "GET"
+        method: "GET",
+        ...param.options
     })
 }
 
