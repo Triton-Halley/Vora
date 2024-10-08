@@ -17,6 +17,5 @@ public class CreateStockRequest {
 
 
     @NotNull(message = "stock_value field must not be null")
-    @NotBlank(message = "stock_value field must not be empty")
     private Integer stock_value;
 }

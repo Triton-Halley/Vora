@@ -66,7 +66,7 @@ public class OurTeamStaffController {
         return ResponseEntity.ok(new ResponseWithMessage("profile.restored.from.trash"));
     }
 
-    @DeleteMapping("/delete")
+        @DeleteMapping("/delete")
     public ResponseEntity<?> delete_profile_from_trash(@RequestParam String id){
         ourTeamDBService.delete_deleted_profile(id);
         return ResponseEntity.ok(new ResponseWithMessage("profile.deleted.from.trash"));
