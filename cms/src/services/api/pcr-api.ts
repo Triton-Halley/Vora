@@ -161,6 +161,9 @@ export type TPCR = {
         }[]
 
     };
+    status: "pending" | "approve" | "reject";
+    phone: string;
+    response_message: string;
     create_date: number;
     update_date: number;
 }
@@ -194,6 +197,19 @@ export async function update_pcr({ pcr_id, application }: { pcr_id: string, appl
     return await apiCall<TPCR>(url, {
         method: "PUT",
         data: application
+    })
+}
+
+export async function update_pcr_status({ pcr_id, status, response_message }: { pcr_id: string, status?: string, response_message?: string; }) {
+    const search_params = new URLSearchParams();
+    if (pcr_id) search_params.append("id", pcr_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/update_status?${search_params.toString()}`
+    return await apiCall<TPCR>(url, {
+        method: "PUT",
+        data: {
+            status,
+            response_message
+        }
     })
 }
 export async function move_pcr_to_trash({ pcr_id }: { pcr_id: string }) {

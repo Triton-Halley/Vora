@@ -1,3 +1,5 @@
+import { AxiosRequestConfig } from "axios";
+
 export type TUser = {
     id: number;
     name: string;
@@ -49,4 +51,5 @@ export type TResponseWithMessage = {
 export type TPerpageRequest = {
     page?: number;
     length?: number;
+    options?: AxiosRequestConfig
 }
