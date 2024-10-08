@@ -45,7 +45,6 @@ export default function OurTeamTable(props: IOurTeamTableProps) {
         isOpen: false,
         row_id: null
     });
-    console.log("data : ", props.data)
     return (
         <div className='mt-5'>
             <Table>
@@ -54,7 +53,7 @@ export default function OurTeamTable(props: IOurTeamTableProps) {
                         <TableHead className='text-center'>{scopeT("ourteam.table.header.avatar")}</TableHead>
                         <TableHead className='text-center'>{scopeT("ourteam.table.header.id")}</TableHead>
                         <TableHead className='text-center'>{scopeT("ourteam.table.header.name")}</TableHead>
-                        <TableHead className='text-center'>{scopeT("ourteam.table.header.description")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("ourteam.table.header.role")}</TableHead>
                         <TableHead className='text-center'>{scopeT("ourteam.table.header.description")}</TableHead>
                         <TableHead className='text-center'>{scopeT("ourteam.table.header.lastUpdate")}</TableHead>
                         <TableHead className='text-center'>{scopeT("ourteam.table.header.dateCreated")}</TableHead>
@@ -85,7 +84,7 @@ export default function OurTeamTable(props: IOurTeamTableProps) {
                                             <Button variant={"default"} className='bg-red-500' onClick={async (e) => {
                                                 await move_profile_to_trash({ id: profile.id }, {
                                                     onSuccess() {
-                                                        toast.success(scopeT("messages.faq_successfully_moved_to_trash"))
+                                                        toast.success(scopeT("messages.profile_successfully_moved_to_trash"))
                                                         router.refresh()
                                                     },
                                                     onError(error) {
@@ -108,15 +107,15 @@ export default function OurTeamTable(props: IOurTeamTableProps) {
                         <TableCell colSpan={9} align={appDirection === "rtl" ? "left" : "right"} className='w-full'>
                             <Button className='mr-2' variant={"outline"} disabled={!props.data?.meta.page.hasPrevious} onClick={() => {
                                 setPage((prev) => prev - 1)
-                                router.push(`our-team?page=${props.data.meta.page.nextPage}`)
+                                router.push(`our-team?page=${props.data.meta.page.previousPage}`)
                             }}>
                                 {appDirection === "rtl" ? <IoIosArrowForward /> : <IoIosArrowBack />}
 
                             </Button>
                             <Button variant={"outline"} onClick={() => {
-                                router.push(`our-team?page=${props.data.meta.page.previousPage}`)
+                                router.push(`our-team?page=${props.data.meta.page.nextPage}`)
                             }} disabled={!props.data?.meta.page.hasNext}>
-                                {appDirection === "rtl" ?   <IoIosArrowBack />:<IoIosArrowForward />}
+                                {appDirection === "rtl" ? <IoIosArrowBack /> : <IoIosArrowForward />}
                             </Button>
                         </TableCell>
                     </TableRow>

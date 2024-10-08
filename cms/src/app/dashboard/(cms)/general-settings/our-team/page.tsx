@@ -6,6 +6,9 @@ import React from 'react'
 
 export interface IOurTeamPageProps {
   params: {
+
+  },
+  searchParams: {
     page?: number,
     length?: number
   }
@@ -13,8 +16,8 @@ export interface IOurTeamPageProps {
 
 export default async function OurTeamPage(props?: IOurTeamPageProps) {
 
-  const page = props?.params.page
-  const length = props?.params.length
+  const page = props?.searchParams.page
+  const length = props?.searchParams.length
 
   try {
     const token = cookies().get("token")

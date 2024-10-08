@@ -72,7 +72,8 @@ export default function OurTeamForm(props?: IOurTeamFormProps) {
                 },
                 onSuccess() {
                     toast.success(scopeT("messages.profile_successfully_updated"))
-                    router.push("/dashboard/general-settings/our-team/");
+                    window.location.href = "/dashboard/general-settings/our-team/"
+                    // router.push("/dashboard/general-settings/our-team/");
                 },
             })
         } else {
@@ -87,7 +88,8 @@ export default function OurTeamForm(props?: IOurTeamFormProps) {
                 },
                 onSuccess() {
                     toast.success(scopeT("messages.profile_successfully_created"))
-                    router.push("/dashboard/general-settings/our-team/");
+                    window.location.href = "/dashboard/general-settings/our-team/"
+                    // router.push("/dashboard/general-settings/our-team/");
                 },
             })
         }
