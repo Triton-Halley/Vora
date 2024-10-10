@@ -25,9 +25,6 @@ export const form_schema = z.object({
     gender: z.enum(["زن", "مرد"]),
     religion: z.enum(["اسلام", "زرتشتی", "کلیمی", "آشوری", "مسیحی", "یهودی", "سایر ادیان"]),
     nationality: z.enum(["ایرانی", "اتباع خارجی"]),
-    // avatar: z
-    //     .instanceof(FileList)
-    //     .refine((file) => file?.length == 1, 'عکس پرسنلی ضروری است'),
     phone: z.string().min(11,
         "فیلد شماره تلفن همراه 11 رقم است"
     )

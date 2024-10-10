@@ -51,7 +51,7 @@ const form_schema = z.object({
         hasPlanEnd: z.boolean(),
         plan_end_code: z.coerce.number().optional(),
         plan_end_date: z.coerce.number().optional(),
-        plan_end_certificate: z.instanceof(FileList).optional()
+        plan_end_certificate: z.instanceof(Object).optional()
     }).optional().superRefine((val, ctx) => {
         if (val) {
             if (val.hasPlanEnd && (val.plan_end_code === undefined || val.plan_end_code <= 0)) {
