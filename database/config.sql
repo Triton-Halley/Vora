@@ -1,0 +1,10 @@
+CREATE USER tritondata WITH PASSWORD 'nT7xxSnzmQ&2WGg';
+GRANT ALL PRIVILEGES ON DATABASE "almahdi-database" TO tritondata;
+GRANT CONNECT ON DATABASE "almahdi-database" TO tritondata;
+\connect almahdi-database;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA cms TO tritondata;
+
+GRANT CREATE ON SCHEMA cms TO tritondata;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO tritondata;
