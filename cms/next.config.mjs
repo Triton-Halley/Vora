@@ -13,7 +13,12 @@ export default defineNextConfig({
                 hostname: "localhost",
                 port: "8002",
                 protocol: "http"
-            }
+            },
+            {
+                hostname: "static-almahdi.gharin.co",
+                protocol: "https"
+            },
+
         ]
     },
     webpack(config) {

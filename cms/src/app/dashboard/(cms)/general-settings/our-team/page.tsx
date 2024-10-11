@@ -14,7 +14,7 @@ export interface IOurTeamPageProps {
   }
 }
 
-export default async function OurTeamPage(props?: IOurTeamPageProps) {
+export default async function OurTeamPage(props: IOurTeamPageProps) {
 
   const page = props?.searchParams.page
   const length = props?.searchParams.length

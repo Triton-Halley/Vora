@@ -10,7 +10,7 @@ const nextConfig = {
     images: {
         remotePatterns: [
             {
-                hostname: "flowbite.com",
+                hostname: "static-almahdi.gharin.co",
                 protocol: "https"
             },
             {

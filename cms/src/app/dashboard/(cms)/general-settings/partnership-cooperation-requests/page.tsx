@@ -11,9 +11,8 @@ export interface IPartnershipCooperationPageProps {
 }
 
 export default async function PartnershipCooperationPage(props: IPartnershipCooperationPageProps) {
-
+  const token = cookies().get("token")
   try {
-    const token = cookies().get("token")
     const pcrs = await get_all_pcrs({
       length: props.searchParams.length,
       page: props.searchParams.page,
@@ -29,6 +28,7 @@ export default async function PartnershipCooperationPage(props: IPartnershipCoop
       </div>
     )
   } catch (error) {
+    console.log(error)
     throw new Error("errr", { cause: error })
   }
 

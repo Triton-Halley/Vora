@@ -11,7 +11,7 @@ export interface IStocksPageProps {
         length?: number
     }
 }
-export default async function StocksPage(props?: IStocksPageProps) {
+export default async function StocksPage(props: IStocksPageProps) {
     const page = props?.searchParams.page
     const length = props?.searchParams.length
     try {

@@ -95,7 +95,8 @@ export default {
         },
         "category": {
             "header": {
-                "categories": "دسته‌بندی‌ها"
+                "categories": "دسته‌بندی‌ها",
+                "newCategory": "ایجاد دسته جدید"
             },
             "filterButton": {
                 "search": {
@@ -124,7 +125,8 @@ export default {
         },
         "user": {
             "header": {
-                "users": "کاربران"
+                "users": "کاربران",
+                newUser: "ایجاد کاربر جدید"
             },
             "filterButton": {
                 "search": {
@@ -198,7 +200,8 @@ export default {
         },
         "faq": {
             "header": {
-                "faq": "پرسش‌های متداول"
+                "faq": "پرسش‌های متداول",
+                newFaq: "ایجاد پرسش متداول جدید"
             },
             "filterButton": {
                 "search": {

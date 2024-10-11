@@ -14,7 +14,7 @@
 	<name>triton_cms_backend_service</name>
 	<description>triton_cms_backend_service</description>
 	<properties>
-		<java.version>22</java.version>
+		<java.version>20</java.version>
 	</properties>
 	<dependencies>
 		<dependency>

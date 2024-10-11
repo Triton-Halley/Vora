@@ -100,7 +100,8 @@ export default {
         },
         category: {
             header: {
-                categories: "Categories"
+                categories: "Categories",
+                "newCategory": "Create New Category"
             },
             filterButton: {
                 search: {
@@ -131,7 +132,8 @@ export default {
         },
         user: {
             header: {
-                users: "Users"
+                users: "Users",
+                newUser: "Create New User"
             },
             filterButton: {
                 search: {
@@ -167,7 +169,8 @@ export default {
         },
         comments: {
             headers: {
-                comments: "Comments"
+                comments: "Comments",
+
             },
             table: {
                 header: {
@@ -207,7 +210,8 @@ export default {
         },
         faq: {
             header: {
-                faq: "FAQ"
+                faq: "FAQ",
+                newFaq: "Create new FAQ"
             },
             filterButton: {
                 search: {

@@ -1,6 +1,10 @@
 package co.gharin.triton_cms_backend_service.advice_handler;
 
 import co.gharin.triton_cms_backend_service.exceptions.*;
+import co.gharin.triton_cms_backend_service.jwt.AuthEntryPointJwt;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.ObjectError;
@@ -16,7 +20,9 @@ import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
+@Slf4j
 public class ExceptionAdviceHandler {
+    private static final Logger logger = LoggerFactory.getLogger(ExceptionAdviceHandler.class);
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<?> handleValidationException(MethodArgumentNotValidException ex) {
         // extract validation errors from the exception
@@ -29,7 +35,7 @@ public class ExceptionAdviceHandler {
         Map<String,Object> errorBody = new HashMap<>();
         errorBody.put("status",400);
         errorBody.put("message",errorMessage);
-
+        logger.error("cause : handleValidationException" + "message : "+errorMessage);
         return ResponseEntity.badRequest().body(errorBody);
     }
 

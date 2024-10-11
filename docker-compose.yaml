@@ -60,7 +60,8 @@ services:
 #BACKEND
   backend:
     container_name: almahdi-backend
-    build: "./Ict-backend/"
+    build: 
+      context: "./backend"
     environment:
       - BACKEND_SERVICE_PORT=8080
       - APPLICATION_NAME=triton_cms_backend
