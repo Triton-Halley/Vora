@@ -488,6 +488,7 @@ export default {
             "something_went_wrong": "متاسفانه خطایی به وجود آمده مجدد تلاش کنید",
             "partnership_status_updated_successfully": "وضعیت درخواست همکاری با موفقیت بروزرسانی شد",
             "partnership_request_moved_to_trash_successfully": "در خواست همکاری با موفقیت به سطل زباله منتقل شد",
+            "contact_us_request_moved_to_trash_successfully": "در خواست ارتباط با ما با موفقیت به سطل زباله منتقل شد"
         },
         "signin": {
             "form": {

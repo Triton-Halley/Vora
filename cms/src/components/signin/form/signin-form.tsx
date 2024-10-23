@@ -45,7 +45,7 @@ export default function SigninForm() {
             onError(error) {
                 toast.error(error.message);
             },
-            onSuccess(data, variables, context) {
+            onSuccess() {
                 toast.success(scopeT("messages.signin_successfully"))
                 router.push("/dashboard")
             },

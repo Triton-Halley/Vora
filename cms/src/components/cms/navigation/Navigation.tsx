@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from "next/link";
 
 import { useScopedI18n } from '@/lib/i18n/client';
@@ -20,9 +20,15 @@ import { usePathname } from 'next/navigation';
 
 const Navigation = () => {
     const path = usePathname();
-    const [showGeneralDropDown, setShowGeneralDropDown] = useState(false)
+    const [showGeneralDropDown, setShowGeneralDropDown] = useState(path.includes("general-settings"))
     const scopedT = useScopedI18n("dashboard")
     const appDirection = Application_Layout_Direction;
+
+    useEffect(() => {
+        if (path.includes("general-settings")) {
+            setShowGeneralDropDown(true);
+        }
+    }, [path])
     return (
         <div className=' w-full'>
             <div className='flex items-center justify-between'>

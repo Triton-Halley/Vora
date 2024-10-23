@@ -79,10 +79,16 @@ export default function PartnershipCooperationTable(props: IPartnershipCooperati
                                             <div className='flex gap-2'>
                                                 <Button variant={"outline"}>{scopeT("general.popover.cancel")}</Button>
                                                 <Button variant={"default"} className='bg-red-500' onClick={async (e) => {
-                                                    const response = await moveToTrash({ pcr_id: partnership.id });
-                                                    toast.success("Category successfully moved to trash")
-                                                    setDeletePopoverOpen({ row_id: null, isOpen: false })
-                                                    router.refresh()
+                                                    moveToTrash({ pcr_id: partnership.id }, {
+                                                        onError(error) {
+                                                            toast.error(error.message);
+                                                        },
+                                                        onSuccess() {
+                                                            toast.success(scopeT("messages.partnership_request_moved_to_trash_successfully"))
+                                                            setDeletePopoverOpen({ row_id: null, isOpen: false })
+                                                            router.refresh()
+                                                        },
+                                                    });
                                                 }}>{scopeT("general.popover.delete")}</Button>
                                             </div>
                                         </PopoverContent>

@@ -507,6 +507,7 @@ export default {
             "something_went_wrong": "Sorry! Something Went Wrong Please Try again",
             "partnership_status_updated_successfully": "Partnership Request Status Updated Successfully",
             "partnership_request_moved_to_trash_successfully": "Partnership Request Moved to Trash Successfully",
+            "contact_us_request_moved_to_trash_successfully": "Contact us Request Moved to Trash Successfully"
         },
         signin: {
             form: {

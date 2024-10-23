@@ -11,6 +11,7 @@ export default function NotFoundPage() {
   return (
     <div className='w-full flex justify-center items-center flex-col gap-10 h-screen'>
       <WarningBlackIcon className="w-20 h-20" />
+      <p className='font-bold text-xl'>404</p>
       <div>
         <p className='font-semibold text-2xl text-center'>{scopT("general.not_found")}</p>
         <p className='text-lg'>{scopT("general.not_found_message")}</p>
