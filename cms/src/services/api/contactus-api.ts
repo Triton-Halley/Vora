@@ -1,6 +1,7 @@
 import { TPageableResponse, TResponseSuccess } from "@/@types/type";
 import { API_DOMAIN, API_FOLDER, apiNamespace } from "@/config/application";
 import { apiCall } from "@/lib/myFetch";
+import { IRequestProps } from "./pcr-api";
 
 export type TGetContactusResponse = {
     id: string;
@@ -13,14 +14,20 @@ export type TGetContactusResponse = {
     updated_date: number;
 }
 
-export async function get_all(page?: number, length?: number) {
+export interface IGetAllContactus extends IRequestProps {
+    page?: number,
+    length?: number
+}
+
+export async function get_all(param?: IGetAllContactus) {
     const query_search = new URLSearchParams();
-    if (page) query_search.append("page", page.toString())
-    if (length) query_search.append("length", length.toString())
-    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/contactus/get-all?${query_search.toString()}`;
+    if (param?.page) query_search.append("page", param?.page.toString())
+    if (param?.length) query_search.append("length", param?.length.toString())
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/contactus/get-all${query_search.toString().length > 0 ? `?${query_search.toString()}` : ''}`;
     console.log("url : ", url)
     return await apiCall<TPageableResponse<TGetContactusResponse>>(url, {
-        method: "GET"
+        method: "GET",
+        ...param?.options
     })
 }
 export async function move_contactus_to_trash(contact_id: string) {
