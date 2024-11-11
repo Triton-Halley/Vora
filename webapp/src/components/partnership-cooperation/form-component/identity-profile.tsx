@@ -1,11 +1,15 @@
-import React, { useMemo } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { useForm, UseFormReturn, Controller } from 'react-hook-form'
 import { form_type, IRegisterData } from '../register'
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { UserCircleIcon } from '@heroicons/react/24/solid';
 import { DatePicker } from "zaman";
-import { isValidIranianNationalCode } from '@/components/util/helper-functions';
+import { isValidIranianNationalCode, persianCharacterAllowed } from '@/components/util/helper-functions';
+import { TGetAttachmentResponse } from '@/services/api/attachment-api';
+import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment';
+import { toast } from 'sonner';
+import Image from 'next/image';
 
 export const form_schema = z.object({
     firstName: z.string().min(1, "فیلد نام ضروری است"),
@@ -18,12 +22,12 @@ export const form_schema = z.object({
         required_error: "فیلد تاریخ تولد ضروری هست"
     }).min(1),
     birthLocation: z.string().min(1, "فیلد محل تولد ضروری هست"),
-    gender: z.enum(["men", "women"]),
-    religion: z.enum(["Islam", "Zoroastrian", "Klimi", "Assyrian", "christian", "Jew", "others"]),
-    nationality: z.enum(["iranian", "foreign"]),
-    avatar: z
-        .instanceof(FileList)
-        .refine((file) => file?.length == 1, 'عکس پرسنلی ضروری است')
+    gender: z.enum(["زن", "مرد"]),
+    religion: z.enum(["اسلام", "زرتشتی", "کلیمی", "آشوری", "مسیحی", "یهودی", "سایر ادیان"]),
+    nationality: z.enum(["ایرانی", "اتباع خارجی"]),
+    phone: z.string().min(11,
+        "فیلد شماره تلفن همراه 11 رقم است"
+    )
 })
 
 export type TFormIdentityProfile = z.infer<typeof form_schema>;
@@ -34,21 +38,25 @@ export interface IIdentityProfile extends IRegisterData {
     nationalId: string;
     birthdayDate: number;
     birthLocation: string;
-    gender: "men" | "women";
-    religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
-    nationality: "iranian" | "foreign";
-    avatar: FileList;
+    gender: "زن" | "مرد";
+    religion: "اسلام" | "زرتشتی" | "کلیمی" | "آشوری" | "مسیحی" | "یهودی" | "سایر ادیان";
+    nationality: "ایرانی" | "اتباع خارجی";
+    avatar: TGetAttachmentResponse;
+    phone: string
 }
 export interface IIdentityProfileProps {
-    onSubmit: (data: IIdentityProfile) => void;
+    onSubmit: (data: unknown) => void;
     onStepBack: () => void;
     defaultValue: IRegisterData;
 }
 
 export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: IIdentityProfileProps) {
+    const [avatarAttachment, setAvatarAttachment] = useState<TGetAttachmentResponse | undefined>(undefined);
+    const [avatarAttachmentError, setAvatarAttachmentError] = useState("")
+    const { mutateAsync: upload_avatar } = useUploadAttachmentMutation()
+    const { mutateAsync: delete_avatar } = useDeleteAttachmentMutation()
 
     const defaultValue_form: TFormIdentityProfile = useMemo(() => ({
-        avatar: defaultValue.avatar,
         birthdayDate: defaultValue.birthdayDate,
         birthLocation: defaultValue.birthLocation,
         fatherName: defaultValue.fatherName,
@@ -57,7 +65,8 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
         lastName: defaultValue.lastName,
         nationalId: defaultValue.nationalId,
         nationality: defaultValue.nationality,
-        religion: defaultValue.religion
+        religion: defaultValue.religion,
+        phone: defaultValue.phone
     }), [defaultValue])
 
     const { handleSubmit, register, formState: { errors }, control } = useForm<TFormIdentityProfile>({
@@ -65,10 +74,57 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
         defaultValues: defaultValue_form
     })
 
-    return (
-        <form onSubmit={handleSubmit((data) => onSubmit(data as IIdentityProfile))} >
+    const onSubmitIdentityForm = useCallback((data: TFormIdentityProfile) => {
+        if (!avatarAttachment) {
+            setAvatarAttachmentError("عکس پرسنلی ضروری است")
+        } else {
+            onSubmit({ ...data, avatar: avatarAttachment })
+            setAvatarAttachmentError("")
+        }
+    }, [avatarAttachment, onSubmit])
 
-            <div className='grid grid-cols-3 gap-5'>
+    const onUploadAvatar = useCallback(async (avatar: File) => {
+        if (avatarAttachment) {
+            delete_avatar({ attachment_id: avatarAttachment.id }, {
+                onError() {
+                    toast.error("خطا در حذف عکس")
+                },
+                onSuccess() {
+                    setAvatarAttachment(undefined)
+                    upload_avatar({
+                        attachment: {
+                            file: avatar
+                        }
+                    }, {
+                        onError() {
+                            toast.error("خطا در آپلود عکس")
+                        },
+                        onSuccess(data) {
+                            setAvatarAttachment(data);
+                        },
+                    })
+                },
+            })
+        }
+        else {
+            upload_avatar({
+                attachment: {
+                    file: avatar
+                }
+            }, {
+                onError() {
+                    toast.error("خطا در آپلود عکس")
+                },
+                onSuccess(data) {
+                    setAvatarAttachment(data);
+                },
+            })
+        }
+    }, [avatarAttachment, delete_avatar, upload_avatar])
+
+    return (
+        <form onSubmit={handleSubmit(onSubmitIdentityForm)} >
+            <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                 <div className="">
                     <label htmlFor="firstName" className="block text-sm font-medium leading-6 text-gray-900">
                         نام
@@ -81,6 +137,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 autoComplete="name"
                                 className="block flex-1 outline-none border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.firstName && (
@@ -102,6 +159,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 autoComplete="family-name"
                                 className="block flex-1 border-0 bg-transparent py-1.5 p-1 outline-none text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام خانوادگی"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.lastName && (
@@ -122,6 +180,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 id="fatherName"
                                 className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام پدر"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.fatherName && (
@@ -183,11 +242,33 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 id="birthLocation"
                                 className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="محل تولد"
+                                onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.birthLocation && (
                             <span className="text-red-500">
                                 {errors.birthLocation.message}
+                            </span>
+                        )}
+                    </div>
+                </div>
+                <div className="">
+                    <label htmlFor="phone" className="block text-sm font-medium leading-6 text-gray-900">
+                        شماره تلفن همراه
+                    </label>
+                    <div className="mt-2">
+                        <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
+                            <input
+                                {...register("phone")}
+                                id="phone"
+                                type={"number"}
+                                className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
+                                placeholder="شماره تلفن همراه"
+                            />
+                        </div>
+                        {errors.phone && (
+                            <span className="text-red-500">
+                                {errors.phone.message}
                             </span>
                         )}
                     </div>
@@ -206,8 +287,8 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                             className="block outline-none w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
-                            <option value={"men"}>مرد</option>
-                            <option value={"women"}>زن</option>
+                            <option value={"مرد"}>مرد</option>
+                            <option value={"زن"}>زن</option>
                         </select>
                     </div>
                     {errors.gender && (
@@ -230,13 +311,13 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                             className="block outline-none w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
-                            <option value={"Islam"}>اسلام</option>
-                            <option value={"Zoroastrian"}>زرتشتی</option>
-                            <option value={"Klimi"}>کلیمی</option>
-                            <option value={"Assyrian"}>آشوری</option>
-                            <option value={"christian"}>مسیحی</option>
-                            <option value={"Jew"}>یهودی</option>
-                            <option value={"others"}>سایر ادیان</option>
+                            <option value={"اسلام"}>اسلام</option>
+                            <option value={"زرتشتی"}>زرتشتی</option>
+                            <option value={"کلیمی"}>کلیمی</option>
+                            <option value={"آشوری"}>آشوری</option>
+                            <option value={"مسیحی"}>مسیحی</option>
+                            <option value={"یهودی"}>یهودی</option>
+                            <option value={"سایر ادیان"}>سایر ادیان</option>
                         </select>
                     </div>
                     {errors.religion && (
@@ -259,8 +340,8 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                             className="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1
           ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6"
                         >
-                            <option value={"iranian"}>ایرانی</option>
-                            <option value={"foreign"}>اتباع خارجی</option>
+                            <option value={"ایرانی"}>ایرانی</option>
+                            <option value={"اتباع خارجی"}>اتباع خارجی</option>
                         </select>
                     </div>
                     {errors.nationality && (
@@ -276,18 +357,23 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                     عکس پرسنلی
                 </label>
                 <div className="mt-2 flex items-center gap-x-3">
-                    <UserCircleIcon className="h-12 w-12 text-gray-300" aria-hidden="true" />
+                    {avatarAttachment ? <><Image src={avatarAttachment.url} alt='avatar' width={150} height={150} /></> : <UserCircleIcon className="h-12 w-12 text-gray-300" aria-hidden="true" />}
                     <input
-                        {...register("avatar")}
                         id='photo'
                         type="file"
                         accept='image/*'
+                        multiple={false}
+                        onChange={(e) => {
+                            if (e.currentTarget.files?.length && e.currentTarget.files?.length > 0) {
+                                onUploadAvatar(e.currentTarget.files[0])
+                            }
+                        }}
                         className="rounded-md bg-white text-sm font-semibold outline-none text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
                     />
                 </div>
-                {errors.avatar && (
+                {avatarAttachmentError.length > 0 && (
                     <span className="text-red-500">
-                        {errors.avatar.message}
+                        {avatarAttachmentError}
                     </span>
                 )}
             </div>

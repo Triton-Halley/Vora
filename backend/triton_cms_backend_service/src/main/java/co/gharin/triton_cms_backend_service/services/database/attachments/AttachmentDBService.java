@@ -56,6 +56,11 @@ public class AttachmentDBService implements IAttachmentsDBService {
     }
 
     @Override
+    public Optional<Attachment> getAttachmentByIdOptional(int attachment_id) {
+        return attachmentRepository.findByIdNotDeleted(attachment_id);
+    }
+
+    @Override
     @Transactional(rollbackFor = Throwable.class)
     public Page<Attachment> getAttachmentsPerPage(Optional<Integer> page) {
         return attachmentRepository.findAllNotDeletedPageable(PageRequest.of(page.orElse(0), 8));
@@ -96,6 +101,13 @@ public class AttachmentDBService implements IAttachmentsDBService {
         var deleted_attachment = attachmentRepository.findByIdDeleted(attachment_id).orElseThrow();
         attachmentRepository.delete(deleted_attachment);
         return deleted_attachment;
+    }
+
+    @Override
+    public Attachment deleteAttachment(int attachment_id) {
+        var attachment = attachmentRepository.findById(attachment_id).orElseThrow();
+        attachmentRepository.delete(attachment);
+        return attachment;
     }
 
 }

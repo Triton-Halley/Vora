@@ -27,7 +27,7 @@ export default function TrackingRequest() {
       <h1 className='text-xl font-semibold my-10'>پیگری درخواست ها</h1>
       <form onSubmit={handleSubmit(onSubmit)} className='w-5/12'>
         <div className='w-full flex justify-center'>
-          <div className='w-5/12'>
+          <div className='w-5/12 max-md:w-full'>
             <label htmlFor="tracking" className="block text-sm font-medium leading-6 text-gray-900">
               کد پیگیری
             </label>

@@ -1,5 +1,5 @@
 "use client";
-import React, { useCallback, useReducer } from "react";
+import React, { useCallback, useReducer, useState } from "react";
 import Progress from "./progress";
 import z from "zod";
 import { useForm } from "react-hook-form";
@@ -17,6 +17,11 @@ import RequestedJob, { TFormRequestedJob } from "./form-component/requested_job"
 import CoursesForm, { TFormCoursesForm } from "./form-component/courses-form";
 import SkillsForm, { TFormSkillsForm } from "./form-component/skills-form";
 import RelationsInformation, { TFormRelationsInformation } from "./form-component/relations_informations";
+import { useCreatePCR } from "@/hooks/api-hooks/usepcr";
+import { TGetAttachmentResponse } from "@/services/api/attachment-api";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { Sent } from "@/assets/svg";
 export type TStep = {
   uniqueId: number;
   id: string;
@@ -25,17 +30,18 @@ export type TStep = {
 };
 
 export interface IRegisterData {
-  type: "partnership" | "partnership";
+  type: "شراکت" | "استخدام";
   firstName: string;
   lastName: string;
   fatherName: string;
   nationalId: string;
   birthdayDate: number;
   birthLocation: string;
-  gender: "men" | "women";
-  religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
-  nationality: "iranian" | "foreign";
-  avatar: FileList;
+  phone: string;
+  gender: "زن" | "مرد";
+  religion: "اسلام" | "زرتشتی" | "کلیمی" | "آشوری" | "مسیحی" | "یهودی" | "سایر ادیان";
+  nationality: "ایرانی" | "اتباع خارجی";
+  avatar: TGetAttachmentResponse;
   education: TFormEducationProfile[]
   requested_stock: TRequestedStock;
   job_record: TFormJobRecord[] | undefined
@@ -69,6 +75,7 @@ enum EActionType {
 type TReducerAction = {
   type: EActionType;
   payload: IRegisterData | unknown;
+  submit?: ({ application: { } }) => void;
 };
 
 export type TRegister = {
@@ -113,7 +120,7 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
         ...state,
         state: {
           steps:
-            cooperation_payload.type === "partnership"
+            cooperation_payload.type === "شراکت"
               ? partnershipSteps.map((step) => {
                 if (step.uniqueId === 1) {
                   return { ...step, status: "complete" }
@@ -134,7 +141,7 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
                 return step;
               }),
           current_step: {
-            uniqueId: (cooperation_payload.type === "partnership" ? 2 : 9),
+            uniqueId: (cooperation_payload.type === "شراکت" ? 2 : 9),
             id: "02",
             name: "مشخصات هویتی",
             status: "current",
@@ -187,15 +194,25 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
       };
     case EActionType.REFERER_PERSON:
       const referer_person_payload = action.payload as TFormRefererPerson[] | undefined
-      if (state.data.type === "partnership") {
-        // TODO
-        // Send Data to Server 
+      if (state.data.type === "شراکت" && action.submit) {
+        const val = {
+          ...state,
+          data: { ...state.data, referer_persons: referer_person_payload }
+        }
+        action.submit({ application: val.data })
+
+        return {
+          ...state,
+          state: { current_step: state.state.current_step, steps: state.state.steps },
+          data: { ...state.data, referer_persons: referer_person_payload }
+        };
+      } else {
+        return {
+          ...state,
+          state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
+          data: { ...state.data, referer_persons: referer_person_payload }
+        };
       }
-      return {
-        ...state,
-        state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
-        data: { ...state.data, referer_persons: referer_person_payload }
-      };
     case EActionType.PERSONAL_PROFILE:
       const personal_information_payload = action.payload as TFormPersonalInformation
       return {
@@ -233,7 +250,9 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
       };
     case EActionType.INTRODUCE_RELATIONS:
       const relations_information_payload = action.payload as TFormRelationsInformation
-
+      if (action.submit) {
+        action.submit({ application: state.data })
+      }
       // TODO
       // send Data to server 
       return {
@@ -309,6 +328,8 @@ function stepBackStateObj(uniqueId: number, steps: TStep[]): {
 }
 
 export default function Register() {
+  const { mutateAsync: create_pcr } = useCreatePCR();
+  const [showSuccessMessage, setShowSuccessMessage] = useState<boolean>(false)
   const [state, dispatch] = useReducer(reducerFunc, {
     state: {
       steps: employmentSteps,
@@ -320,16 +341,27 @@ export default function Register() {
       },
     },
     data: {
-      type: "partnership",
+      type: "شراکت",
     } as IRegisterData,
   } as TRegister);
-
-  const form = useForm<form_type>({
-    resolver: zodResolver(form_schema),
-  });
-
+  const router = useRouter();
   const step_back = useCallback(() => {
     dispatch({ type: EActionType.BACK, payload: undefined })
+  }, [])
+
+  const onSubmitRequest = useCallback((data: { application: object }) => {
+    create_pcr({ application: data.application }, {
+      onError(error, variables, context) {
+        toast.error("درخواست شما با خطا مواجه شد")
+      },
+      onSuccess(data, variables, context) {
+        setShowSuccessMessage(true)
+        setTimeout(() => {
+          router.replace("/partnership-cooperation")
+          setShowSuccessMessage(false)
+        }, 4000)
+      },
+    })
   }, [])
 
   const get_form = useCallback(() => {
@@ -346,7 +378,7 @@ export default function Register() {
           />
         );
       case 2:
-        return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
+        return <IdentityProfile onSubmit={(data) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data :", data);
         }}
@@ -387,14 +419,14 @@ export default function Register() {
         />;
       case 7:
         return <RefererPerson onSubmit={(data) => {
-          dispatch({ type: EActionType.REFERER_PERSON, payload: data })
+          dispatch({ type: EActionType.REFERER_PERSON, payload: data, submit: onSubmitRequest })
           console.log("form data REFERER_PERSON :", data);
         }}
           onStepBack={step_back}
           defaultValue={state.data}
         />;
       case 9:
-        return <IdentityProfile onSubmit={(data: IIdentityProfile) => {
+        return <IdentityProfile onSubmit={(data) => {
           dispatch({ type: EActionType.IDENTITY_PROFILE, payload: data });
           console.log("form data IDENTITY_PROFILE :", data);
         }}
@@ -467,7 +499,7 @@ export default function Register() {
         />;
       case 18:
         return <RefererPerson onSubmit={(data) => {
-          dispatch({ type: EActionType.REFERER_PERSON, payload: data })
+          dispatch({ type: EActionType.REFERER_PERSON, payload: data, })
           console.log("form data REFERER_PERSON :", data);
         }}
           onStepBack={step_back}
@@ -475,7 +507,7 @@ export default function Register() {
         />;
       case 19:
         return <RelationsInformation onSubmit={(data) => {
-          dispatch({ type: EActionType.INTRODUCE_RELATIONS, payload: data })
+          dispatch({ type: EActionType.INTRODUCE_RELATIONS, payload: data, submit: onSubmitRequest })
           console.log("form data INTRODUCE_RELATIONS :", data);
         }}
           onStepBack={step_back}
@@ -484,14 +516,19 @@ export default function Register() {
       default:
         throw new Error("wrong unique Id");
     }
-  }, [state.data, state.state.current_step.uniqueId, step_back]);
+  }, [create_pcr, state.data, state.state.current_step.uniqueId, step_back]);
 
   return (
     <div className="w-full flex justify-center my-10">
-      <div className="w-11/12">
-        <Progress steps={state.state.steps} />
-        <div className="p-5">{get_form()}</div>
-      </div>
+      {showSuccessMessage ? <>
+        <div className='flex flex-col items-center justify-center gap-5'>
+          <Sent className="w-32 h-32" />
+          <p className='text-2xl'>درخواست شما با موفقیت ارسال شد</p>
+        </div></> : (<div className="w-11/12">
+          <Progress steps={state.state.steps} />
+          <div className="p-5">{get_form()}</div>
+        </div>)}
+
     </div>
   );
 }

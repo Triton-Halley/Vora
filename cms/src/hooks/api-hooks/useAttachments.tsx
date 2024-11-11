@@ -1,4 +1,4 @@
-import { delete_attachment, get_one_attachment, move_attachment_to_trash, restore_attachment_from_trash, update_attachment_attribute, upload_attachment } from "@/services/api/attachment-api";
+import { delete_attachment, delete_attachment_from_trash, get_one_attachment, move_attachment_to_trash, restore_attachment_from_trash, update_attachment_attribute, upload_attachment } from "@/services/api/attachment-api";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 export function useUploadAttachmentMutation() {
@@ -37,6 +37,13 @@ export function useRestoreAttachmentFromTrashMutation() {
         mutationFn: restore_attachment_from_trash
     })
 }
+export function useDeleteAttachmentFromTrashMutation() {
+    return useMutation({
+        mutationKey: ["delete-delete_attachment_from_trash"],
+        mutationFn: delete_attachment_from_trash
+    })
+}
+
 export function useDeleteAttachmentMutation() {
     return useMutation({
         mutationKey: ["delete-attachment"],

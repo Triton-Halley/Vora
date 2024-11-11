@@ -4,19 +4,18 @@ import { cookies } from 'next/headers';
 import React from 'react'
 
 export interface IPartnershipCooperationPageProps {
-  params: {
+  searchParams: {
     page?: number,
     length?: number
   }
 }
 
 export default async function PartnershipCooperationPage(props: IPartnershipCooperationPageProps) {
-
+  const token = cookies().get("token")
   try {
-    const token = cookies().get("token")
     const pcrs = await get_all_pcrs({
-      length: props.params.length,
-      page: props.params.page,
+      length: props.searchParams.length,
+      page: props.searchParams.page,
       options: {
         headers: {
           Cookie: `token=${token?.value}`
@@ -29,6 +28,7 @@ export default async function PartnershipCooperationPage(props: IPartnershipCoop
       </div>
     )
   } catch (error) {
+    console.log(error)
     throw new Error("errr", { cause: error })
   }
 

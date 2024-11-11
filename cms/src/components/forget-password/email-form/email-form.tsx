@@ -27,7 +27,7 @@ const formSchema = z.object({
 export type FormValues = z.infer<typeof formSchema>;
 
 export default function EmailForm() {
-    const scopeT = useScopedI18n("forgetpassword")
+    const scopeT = useScopedI18n("dashboard.forgetpassword")
     const [isEmailSent, setIsEmailSent] = useState(false);
     const { mutateAsync: forget_password, isPending: isForgetPasswordPending } = useForgetPasswordMutation();
     const router = useRouter();

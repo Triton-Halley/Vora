@@ -18,7 +18,8 @@ import { MdDeleteOutline } from 'react-icons/md'
 import { useMovePartnershipToTrashByIdMutation } from '@/hooks/api-hooks/usePartnership'
 import { useRouter } from 'next/navigation';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io'
-import { FiEye } from "react-icons/fi";
+import { FiEdit, FiEdit2, FiEye } from "react-icons/fi";
+import { Application_Layout_Direction } from '@/config/application'
 
 export interface IPartnershipCooperationTableProps {
     data: TPageableResponse<TPCR>
@@ -27,6 +28,7 @@ export interface IPartnershipCooperationTableProps {
 export default function PartnershipCooperationTable(props: IPartnershipCooperationTableProps) {
     const scopeT = useScopedI18n("dashboard");
     const router = useRouter();
+    const app_direction = Application_Layout_Direction;
     const partnership_data = props.data.data;
     const { mutateAsync: moveToTrash, } = useMovePartnershipToTrashByIdMutation()
     const [deletePopoverOpen, setDeletePopoverOpen] = useState<{
@@ -42,11 +44,14 @@ export default function PartnershipCooperationTable(props: IPartnershipCooperati
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>{scopeT("partnership.table.header.id")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.type")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.name")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.dateCreated")}</TableHead>
-                        <TableHead>{scopeT("partnership.table.header.lastUpdate")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("partnership.table.header.id")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.type")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.name")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.status")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.phone")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.dateCreated")}</TableHead>
+                        <TableHead className='text-center'>{scopeT("partnership.table.header.lastUpdate")}</TableHead>
+                        <TableHead align='center'><FiEdit className='text-black text-2xl' /></TableHead>
                         <TableHead align='center'><IoEye className='text-black text-2xl' /></TableHead>
                         <TableHead align='center'><AiFillDelete className='text-red-500 text-2xl' /></TableHead>
                     </TableRow>
@@ -55,11 +60,14 @@ export default function PartnershipCooperationTable(props: IPartnershipCooperati
                     {partnership_data.map((partnership, index) => {
                         return <Fragment key={`partnership-row-${index}`}>
                             <TableRow>
-                                <TableCell>{partnership.id}</TableCell>
-                                <TableCell>{partnership.application.type}</TableCell>
-                                <TableCell>{`${partnership.application.firstName} ${partnership.application.lastName}`}</TableCell>
-                                <TableCell>{new Date(partnership.create_date).toISOString()}</TableCell>
-                                <TableCell>{new Date(partnership.update_date).toISOString()}</TableCell>
+                                <TableCell className='text-center'>{partnership.id}</TableCell>
+                                <TableCell className='text-center'>{partnership.application.type}</TableCell>
+                                <TableCell className='text-center'>{`${partnership.application.firstName} ${partnership.application.lastName}`}</TableCell>
+                                <TableCell className={`text-center uppercase `}><span className={`w-fit px-2 py-1 rounded-full ${partnership.status === "pending" ? "bg-blue-500" : partnership.status === "approve" ? "bg-green-500" : "bg-red-500"}`}>{partnership.status}</span></TableCell>
+                                <TableCell className='text-center'>{partnership.phone}</TableCell>
+                                <TableCell className='text-center'>{new Date(partnership.create_date).toISOString()}</TableCell>
+                                <TableCell className='text-center'>{new Date(partnership.update_date).toISOString()}</TableCell>
+                                <TableCell className='text-center'><Link href={`/dashboard/general-settings/partnership-cooperation-requests/update/${partnership.id}`} className='text-lg'><FiEdit2 /></Link></TableCell>
                                 <TableCell className='text-center'><Link href={`/dashboard/general-settings/partnership-cooperation-requests/${partnership.id}`} className='text-lg'><FiEye /></Link></TableCell>
                                 <TableCell className='text-xl'>
                                     <Popover open={deletePopoverOpen.row_id === partnership.id && deletePopoverOpen.isOpen}>
@@ -71,10 +79,16 @@ export default function PartnershipCooperationTable(props: IPartnershipCooperati
                                             <div className='flex gap-2'>
                                                 <Button variant={"outline"}>{scopeT("general.popover.cancel")}</Button>
                                                 <Button variant={"default"} className='bg-red-500' onClick={async (e) => {
-                                                    const response = await moveToTrash({ pcr_id: partnership.id });
-                                                    toast.success("Category successfully moved to trash")
-                                                    setDeletePopoverOpen({ row_id: null, isOpen: false })
-                                                    router.refresh()
+                                                    moveToTrash({ pcr_id: partnership.id }, {
+                                                        onError(error) {
+                                                            toast.error(error.message);
+                                                        },
+                                                        onSuccess() {
+                                                            toast.success(scopeT("messages.partnership_request_moved_to_trash_successfully"))
+                                                            setDeletePopoverOpen({ row_id: null, isOpen: false })
+                                                            router.refresh()
+                                                        },
+                                                    });
                                                 }}>{scopeT("general.popover.delete")}</Button>
                                             </div>
                                         </PopoverContent>
@@ -86,16 +100,22 @@ export default function PartnershipCooperationTable(props: IPartnershipCooperati
                 </TableBody>
                 <TableFooter>
                     <TableRow>
-                        <TableCell colSpan={12} align='right' className='w-full'>
+                        <TableCell colSpan={12} align={app_direction === "ltr" ? "right" : "left"} className='w-full'>
                             <Button className='mr-2' variant={"outline"} disabled={!props.data?.meta.page.hasPrevious} onClick={() => {
                                 // setPage((prev) => prev - 1)
-                                router.push(`/dashboard/general-settings/partnership-cooperation-requests?page=${props.data.meta.page.nextPage}`)
-                            }}><IoIosArrowBack /></Button>
+                                router.push(`/dashboard/general-settings/partnership-cooperation-requests?page=${props.data.meta.page.previousPage}`)
+                            }}>
+                                {app_direction === "rtl" ? <IoIosArrowForward /> : <IoIosArrowBack />}
+
+                            </Button>
                             {/* <span>{categories?.pages}</span> */}
                             <Button variant={"outline"} onClick={() => {
                                 // setPage((prev) => prev + 1)
-                                router.push(`/dashboard/general-settings/partnership-cooperation-requests?page=${props.data.meta.page.previousPage}`)
-                            }} disabled={!props.data?.meta.page.hasNext}><IoIosArrowForward /></Button>
+                                router.push(`/dashboard/general-settings/partnership-cooperation-requests?page=${props.data.meta.page.nextPage}`)
+                            }} disabled={!props.data?.meta.page.hasNext}>
+                                {app_direction === "rtl" ? <IoIosArrowBack /> : <IoIosArrowForward />}
+
+                            </Button>
                         </TableCell>
                     </TableRow>
                 </TableFooter>

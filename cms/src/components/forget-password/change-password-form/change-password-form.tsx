@@ -25,7 +25,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export default function ChangePasswordForm() {
-    const scopeT = useScopedI18n("forgetpassword");
+    const scopeT = useScopedI18n("dashboard.forgetpassword");
     const { mutateAsync: change_password, isPending: isChangePasswordPending } = useChangePasswordMutation()
     const router = useRouter();
     const { token } = useParams<{ token: string }>();

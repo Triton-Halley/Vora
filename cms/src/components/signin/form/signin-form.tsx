@@ -29,7 +29,7 @@ const formSchema = z.object({
 
 export type FormValues = z.infer<typeof formSchema>;
 export default function SigninForm() {
-    const scopeT = useScopedI18n("signin");
+    const scopeT = useScopedI18n("dashboard.signin");
     const router = useRouter();
     const { mutateAsync: signin } = useSigninUserMutation()
     const form = useForm<FormValues>({
@@ -45,7 +45,7 @@ export default function SigninForm() {
             onError(error) {
                 toast.error(error.message);
             },
-            onSuccess(data, variables, context) {
+            onSuccess() {
                 toast.success(scopeT("messages.signin_successfully"))
                 router.push("/dashboard")
             },

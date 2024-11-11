@@ -57,9 +57,6 @@ body {
     border-radius: 8px !important;
 }
 
-.Button:hover button{
-    background-color: #5c54a0;
-}
 
 .datepicker-form-component input {
     width: 100%;

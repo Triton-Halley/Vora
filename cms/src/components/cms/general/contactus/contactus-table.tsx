@@ -3,6 +3,8 @@ import { TPageableResponse } from '@/@types/type'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Application_Layout_Direction } from '@/config/application'
+import { useMoveContactusToTrashMutation } from '@/hooks/api-hooks/useContactus'
 import { useScopedI18n } from '@/lib/i18n/client'
 import { TGetContactusResponse } from '@/services/api/contactus-api'
 import Link from 'next/link'
@@ -11,6 +13,7 @@ import React, { useState } from 'react'
 import { AiFillDelete } from 'react-icons/ai'
 import { IoIosArrowBack, IoIosArrowForward, IoMdEye } from "react-icons/io";
 import { MdDeleteOutline } from 'react-icons/md'
+import { toast } from 'sonner'
 
 
 export interface IContactusTableProps {
@@ -26,6 +29,8 @@ export default function ContactusTable({ data }: IContactusTableProps) {
         isOpen: false,
         row_id: null
     });
+    const { mutateAsync: move_to_trash } = useMoveContactusToTrashMutation()
+    const app_direction = Application_Layout_Direction;
     const path = usePathname();
     const router = useRouter();
     return (
@@ -67,17 +72,17 @@ export default function ContactusTable({ data }: IContactusTableProps) {
                                         <div className='flex gap-2'>
                                             <Button variant={"outline"} onClick={() => setDeletePopoverOpen({ row_id: null, isOpen: false })}>{scopeT("general.popover.cancel")}</Button>
                                             <Button variant={"default"} className='bg-red-500' onClick={async (e) => {
-                                                // await move_faq_to_trash({ faq_id: faq.id }, {
-                                                //     onSuccess() {
-                                                //         toast.success(scopeT("messages.faq_successfully_moved_to_trash"))
-                                                //         refetch();
-                                                //     },
-                                                //     onError(error) {
-                                                //         toast.error(error.message);
-                                                //     },
-                                                // });
+                                                move_to_trash(contactus.id, {
+                                                    onError(error, variables, context) {
+                                                        toast.error(error.message)
+                                                    },
+                                                    onSuccess(data, variables, context) {
+                                                        toast.success(scopeT("messages.contact_us_request_moved_to_trash_successfully"))
+                                                        setDeletePopoverOpen({ row_id: null, isOpen: false })
+                                                        router.refresh()
+                                                    },
+                                                })
 
-                                                setDeletePopoverOpen({ row_id: null, isOpen: false })
                                             }}>{scopeT("general.popover.delete")}</Button>
                                         </div>
                                     </PopoverContent>
@@ -89,13 +94,17 @@ export default function ContactusTable({ data }: IContactusTableProps) {
                 </TableBody>
                 <TableFooter>
                     <TableRow>
-                        <TableCell colSpan={9} align='right' className='w-full'>
+                        <TableCell colSpan={10} align={app_direction === "ltr" ? "right" : "left"} className='w-full'>
                             <Button className='mr-2' variant={"outline"} disabled={!data?.meta.page.hasPrevious} onClick={() => {
                                 router.push(path + `?p=${data.meta.page.currentPage - 1}`)
-                            }}><IoIosArrowBack /></Button>
+                            }}>
+                                {app_direction === "rtl" ? <IoIosArrowForward /> : <IoIosArrowBack />}
+                            </Button>
                             <Button variant={"outline"} onClick={() => {
                                 router.push(path + `?p=${data.meta.page.currentPage + 1}`)
-                            }} disabled={!data?.meta.page.hasNext}><IoIosArrowForward /></Button>
+                            }} disabled={!data?.meta.page.hasNext}>
+                                {app_direction === "rtl" ? <IoIosArrowBack /> : <IoIosArrowForward />}
+                            </Button>
                         </TableCell>
                     </TableRow>
                 </TableFooter>

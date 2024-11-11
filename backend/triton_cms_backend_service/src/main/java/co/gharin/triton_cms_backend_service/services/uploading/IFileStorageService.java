@@ -10,12 +10,14 @@ public interface IFileStorageService {
 
     void saveFile(MultipartFile file , String fileUniqName) throws IOException;
 
-    void deleteFile(String filename) throws IOException;
+    void deleteFileFromTrash(String filename) throws IOException;
 
     Resource getFile(String fileName);
 
     void moveFileToTrash(String filename) throws IOException;
     
     void restoreFileFromTrash(String filename) throws IOException;
+
+    void deleteFileFromUploads(String filename) throws IOException;
 
 }

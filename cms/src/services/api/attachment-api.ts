@@ -54,6 +54,14 @@ export async function update_attachment_attribute({ attachment_id, attachment_at
     })
 }
 
+export async function delete_attachment_from_trash({ attachment_id }: { attachment_id: number }) {
+    const query_string = new URLSearchParams();
+    if (attachment_id) query_string.append("attachment_id", attachment_id.toString());
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/attachments/delete_from_trash?${query_string.toString()}`;
+    return await apiCall<void>(url, {
+        method: "DELETE",
+    })
+}
 export async function delete_attachment({ attachment_id }: { attachment_id: number }) {
     const query_string = new URLSearchParams();
     if (attachment_id) query_string.append("attachment_id", attachment_id.toString());

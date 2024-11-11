@@ -4,6 +4,7 @@ import React, { use, useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register'
+import { persianCharacterAllowed } from '@/components/util/helper-functions'
 
 export interface IRefererPersonProps {
     onSubmit: (data: TFormRefererPerson[]) => void;
@@ -110,7 +111,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
             </div>
             <div className='border-t border-gray-200 my-5'></div>
             <form onSubmit={handleSubmit(onUpdateRefererPersonList)}>
-                <div className='grid grid-cols-3 gap-3'>
+                <div className='grid grid-cols-3 gap-3 max-md:grid-cols-2 max-sm:grid-cols-1'>
                     <div className="">
                         <label htmlFor="first_name" className="block text-sm font-medium leading-6 text-gray-900">
                             نام
@@ -120,6 +121,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("first_name")}
                                     id="first_name"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام"
                                 />
@@ -140,6 +142,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("last_name")}
                                     id="last_name"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام خانوادگی"
                                 />
@@ -160,6 +163,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("relation")}
                                     id="relation"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نسبت"
                                 />
@@ -179,6 +183,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                             <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
                                 <input
                                     {...register("duration_of_acquaintance")}
+                                    onInput={persianCharacterAllowed}
                                     id="duration_of_acquaintance"
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="مدت زمان آشنایی"
@@ -225,6 +230,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("job")}
                                     id="job"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="شغل"
                                 />
@@ -245,6 +251,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("workplace_name")}
                                     id="workplace_name"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام محل کار"
                                 />
@@ -265,6 +272,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("tel")}
                                     id="tel"
+                                    type='number'
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="تلفن تماس"
                                 />

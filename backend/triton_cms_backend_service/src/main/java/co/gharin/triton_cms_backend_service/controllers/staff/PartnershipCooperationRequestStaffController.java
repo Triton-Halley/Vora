@@ -1,6 +1,7 @@
 package co.gharin.triton_cms_backend_service.controllers.staff;
 
 import co.gharin.triton_cms_backend_service.dto.requests.CreatePartnershipCooperationRequest;
+import co.gharin.triton_cms_backend_service.dto.requests.UpdatePartnershipApplicationStatus;
 import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessage;
 import co.gharin.triton_cms_backend_service.services.database.partnership_cooperation.IPartnerShipCooperationDBService;
 import co.gharin.triton_cms_backend_service.services.utility.UtilityFunctions;
@@ -24,8 +25,8 @@ public class PartnershipCooperationRequestStaffController {
     }
 
     @GetMapping("/get_all")
-    public ResponseEntity<?> getApplications(@RequestParam Optional<Integer> page
-            , @RequestParam Optional<Integer> length){
+    public ResponseEntity<?> getApplications(@RequestParam(required = false) Optional<Integer> page
+            , @RequestParam(required = false) Optional<Integer> length){
         var requests = partnerShipCooperationDBService.getApplicationPerPage(page, length);
         var result = utilityFunctions.getPageDetail(requests);
         result.put("data",requests.toList());
@@ -44,6 +45,12 @@ public class PartnershipCooperationRequestStaffController {
         var result = partnerShipCooperationDBService.updateApplication(id , partnershipCooperationRequest);
         return ResponseEntity.ok(result);
     }
+    @PutMapping("/update_status")
+    public ResponseEntity<?> updateApplicationStatus(@RequestParam String id , @RequestBody UpdatePartnershipApplicationStatus
+            partnershipCooperationRequest){
+        partnerShipCooperationDBService.updateApplicationStatus(id , partnershipCooperationRequest);
+        return ResponseEntity.ok(new ResponseWithMessage("application.status.updated.successfully"));
+    }
     @PutMapping("/move_to_trash")
     public ResponseEntity<?> moveApplicationToTrash(@RequestParam String id){
         partnerShipCooperationDBService.moveApplicationToTrash(id);
@@ -60,4 +67,6 @@ public class PartnershipCooperationRequestStaffController {
         partnerShipCooperationDBService.moveApplicationToTrash(id);
         return ResponseEntity.ok(new ResponseWithMessage("delete.Application.successfully"));
     }
+
+
 }

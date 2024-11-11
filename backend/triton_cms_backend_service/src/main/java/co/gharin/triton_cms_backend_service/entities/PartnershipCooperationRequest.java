@@ -36,6 +36,15 @@ public class PartnershipCooperationRequest {
     @Column(name="create_date")
     private long create_date;
 
+    @Column(name="phone")
+    private String phone;
+
+    @Column(name="status")
+    private Feedback.StatusEnum status;
+
+    @Column(name="response_message")
+    private String response_message;
+
     @Column(name="deleted")
     @JsonIgnore
     private int delete;

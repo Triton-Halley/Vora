@@ -1,6 +1,8 @@
 package co.gharin.triton_cms_backend_service.services.database.partnership_cooperation;
 
 import co.gharin.triton_cms_backend_service.dto.requests.CreatePartnershipCooperationRequest;
+import co.gharin.triton_cms_backend_service.dto.requests.UpdatePartnershipApplicationStatus;
+import co.gharin.triton_cms_backend_service.entities.Feedback;
 import co.gharin.triton_cms_backend_service.entities.PartnershipCooperationRequest;
 import co.gharin.triton_cms_backend_service.services.repositories.IPartnershipCooperationRequestRepository;
 import org.springframework.data.domain.Page;
@@ -31,6 +33,9 @@ public class PartnershipCooperationDBService implements IPartnerShipCooperationD
                         .application(pcr.getApplication())
                         .create_date(new Date().getTime())
                         .update_date(new Date().getTime())
+                        .status(Feedback.StatusEnum.pending)
+                        .response_message("")
+                        .phone(pcr.getApplication().get("phone").toString())
                         .delete(0)
                         .build();
         return repository.save(request);
@@ -76,5 +81,14 @@ public class PartnershipCooperationDBService implements IPartnerShipCooperationD
     public void deleteApplication(String id) {
         var old_pcr = repository.findByIdAndNotDeleted(id).orElseThrow();
         repository.delete(old_pcr);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Throwable.class)
+    public void updateApplicationStatus(String id, UpdatePartnershipApplicationStatus applicationStatus) {
+        var old_pcr = repository.findByIdAndNotDeleted(id).orElseThrow();
+        old_pcr.setStatus(applicationStatus.getStatus());
+        old_pcr.setResponse_message(applicationStatus.getResponse_message());
+        repository.save(old_pcr);
     }
 }

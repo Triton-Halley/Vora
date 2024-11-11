@@ -3,6 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
+import { persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IAppearanceProfileProps {
     onSubmit: (data: TFormAppearanceProfile) => void;
@@ -22,15 +23,7 @@ const form_schema = z.object({
 
 export type TFormAppearanceProfile = z.infer<typeof form_schema>
 export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }: IAppearanceProfileProps) {
-    const defaultValue_form: TFormAppearanceProfile = useMemo(() => ({
-        blood_type: defaultValue.appearance_profile.blood_type,
-        height: defaultValue.appearance_profile.height,
-        weight: defaultValue.appearance_profile.weight,
-        medications: defaultValue.appearance_profile.medications,
-        physical_status: defaultValue.appearance_profile.physical_status,
-        special_disease: defaultValue.appearance_profile.special_disease,
-        surgical_history: defaultValue.appearance_profile.surgical_history
-    }), [defaultValue])
+    const defaultValue_form: TFormAppearanceProfile = useMemo(() => ({ ...defaultValue.appearance_profile }), [defaultValue])
 
     const { handleSubmit, register, formState: { errors }, watch } = useForm<TFormAppearanceProfile>({
         resolver: zodResolver(form_schema),
@@ -40,7 +33,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
     return (
         <div>
             <form onSubmit={handleSubmit(onSubmit)}>
-                <div className='grid grid-cols-3 gap-5'>
+                <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                     <div>
                         <label
                             htmlFor="blood_type"
@@ -139,6 +132,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("special_disease")}
                                     id="special_disease"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>
@@ -158,6 +152,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("surgical_history")}
                                     id="surgical_history"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>
@@ -177,6 +172,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("medications")}
                                     id="medications"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>

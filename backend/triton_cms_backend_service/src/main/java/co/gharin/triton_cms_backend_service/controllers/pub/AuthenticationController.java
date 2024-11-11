@@ -51,7 +51,7 @@ public class AuthenticationController {
     }
 
     @PostMapping("/signin")
-    public ResponseEntity<?> authenticateUser(@RequestBody SigninRequest signinRequest, HttpServletResponse response) {
+    public ResponseEntity<?> authenticateUser(@RequestBody SigninRequest signinRequest, HttpServletResponse response , HttpServletRequest request) {
         Authentication authentication;
 
         try {
@@ -64,7 +64,7 @@ public class AuthenticationController {
             cookie.setPath("/");
             cookie.setSecure(true);
             cookie.setHttpOnly(true);
-            cookie.setDomain("localhost");
+//            cookie.setDomain("gharin.co");
             cookie.setAttribute("sameSite","None");
             response.addCookie(cookie);
 

@@ -5,6 +5,10 @@ import { Controller, useForm } from 'react-hook-form'
 import { DatePicker } from 'zaman'
 import { z } from 'zod'
 import { IRegisterData } from '../register'
+import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment'
+import { TGetAttachmentResponse } from '@/services/api/attachment-api'
+import { toast } from 'sonner'
+import { persianCharacterAllowed } from '@/components/util/helper-functions'
 
 export interface IRequestedJobProps {
     onSubmit: (data: TFormRequestedJob[]) => void;
@@ -47,7 +51,7 @@ const form_schema = z.object({
         hasPlanEnd: z.boolean(),
         plan_end_code: z.coerce.number().optional(),
         plan_end_date: z.coerce.number().optional(),
-        plan_end_certificate: z.instanceof(FileList).optional()
+        plan_end_certificate: z.instanceof(Object).optional()
     }).optional().superRefine((val, ctx) => {
         if (val) {
             if (val.hasPlanEnd && (val.plan_end_code === undefined || val.plan_end_code <= 0)) {
@@ -73,10 +77,12 @@ export type TFormRequestedJob = z.infer<typeof form_schema>;
 
 export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRequestedJobProps) {
     const [jobList, setJobList] = useState<TFormRequestedJob[]>(defaultValue.request_position || [])
+    const { mutateAsync: upload_attachment } = useUploadAttachmentMutation();
+    const { mutateAsync: delete_attachment } = useDeleteAttachmentMutation();
     const { handleSubmit, register, reset, formState: { errors }, watch, control } = useForm<TFormRequestedJob>({
         resolver: zodResolver(form_schema)
     })
-    const [planEndCertificate, setPlanEndCertificate] = useState<FileList | undefined>(undefined)
+    const [planEndCertificate, setPlanEndCertificate] = useState<TGetAttachmentResponse | undefined>(undefined)
     const [planEndCertificateError, setPlanEndCertificateError] = useState<string | undefined>(undefined)
 
     const onUpdateRegisterData = useCallback(() => {
@@ -117,7 +123,34 @@ export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRe
 
     const requested_job_field = watch("job_field")
     const hasPlanEnd = watch("plan_end.hasPlanEnd")
-    console.log("form error : ", errors)
+    const onUploadPlanCertificate = useCallback((certificate: File) => {
+        if (planEndCertificate) {
+            delete_attachment({ attachment_id: planEndCertificate.id }, {
+                onError() {
+                    toast.error("خطا در حذف مدرک تحصیلی یا پایان طرح")
+                },
+                onSuccess() {
+                    upload_attachment({ attachment: { file: certificate } }, {
+                        onError() {
+                            toast.error("خطا در آپلود مدرک تحصیلی یا پایان طرح")
+                        },
+                        onSuccess(data) {
+                            setPlanEndCertificate(data)
+                        },
+                    })
+                },
+            })
+        } else {
+            upload_attachment({ attachment: { file: certificate } }, {
+                onError() {
+                    toast.error("خطا در آپلود مدرک تحصیلی یا پایان طرح")
+                },
+                onSuccess(data) {
+                    setPlanEndCertificate(data)
+                },
+            })
+        }
+    }, [delete_attachment, planEndCertificate, upload_attachment])
     return (
         <div>
             <div className='w-full flex justify-center my-10'>
@@ -167,7 +200,7 @@ export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRe
             </div>
             <div className='border-t border-gray-200 my-5'></div>
             <form onSubmit={handleSubmit(onAddJobToList)}>
-                <div className='grid grid-cols-3 gap-5'>
+                <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
                     <div>
                         <label
                             htmlFor="job_field"
@@ -227,6 +260,7 @@ export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRe
                                 <textarea
                                     {...register("description")}
                                     id="description"
+                                    onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات شغل درخواستی"
                                 />
@@ -358,9 +392,10 @@ export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRe
                                 type='file'
                                 className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="مدرک تحصیلی/ پایان طرح"
+                                multiple={false}
                                 onChange={(e) => {
-                                    if (e.target.files) {
-                                        setPlanEndCertificate(e.target.files)
+                                    if (e.target.files?.length && e.target.files?.length > 0) {
+                                        onUploadPlanCertificate(e.target.files[0])
                                     }
                                 }}
                             />

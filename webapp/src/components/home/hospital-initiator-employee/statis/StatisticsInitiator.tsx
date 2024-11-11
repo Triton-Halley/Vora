@@ -20,10 +20,10 @@ const a = [
 export default function StatisticsInitiator() {
     return (
         <div className={"w-full"}>
-            <div className={"w-full flex items-center bg-secondary justify-around px-5 py-10 rounded-lg"}>
+            <div className={"w-full flex items-center bg-secondary justify-around px-5 py-10 rounded-lg max-md:flex-col"}>
                 {a.map((item, i) => {
                     return <StatisticsItem key={item.tag + i} tag={item.tag} title={item.title}
-                                           description={item.description}/>
+                        description={item.description} />
                 })}
             </div>
 

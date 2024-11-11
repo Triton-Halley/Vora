@@ -20,7 +20,7 @@ export interface IGetPCRRequest extends IRequestProps {
 export type TPCR = {
     id: string;
     application: {
-        type: "partnership" | "partnership",
+        type: "شراکت" | "همکاری",
         firstName: string;
         lastName: string;
         fatherName: string;
@@ -28,6 +28,7 @@ export type TPCR = {
         birthdayDate: number;
         birthLocation: string;
         gender: "men" | "women";
+        avatar: TGetAttachmentResponse,
         religion: "Islam" | "Zoroastrian" | "Klimi" | "Assyrian" | "christian" | "Jew" | "others";
         nationality: "iranian" | "foreign";
         education: {
@@ -90,7 +91,7 @@ export type TPCR = {
             other_computer_skills: string;
             english_skill: string;
             english_skill_description: string;
-            english_certificate: TGetAttachmentResponse,
+            english_certificate: string,
             arabic_skill: string;
             arabic_skill_description: string;
             other_language_description: string;
@@ -141,9 +142,28 @@ export type TPCR = {
             addressOfResidence: string,
             homeTel: string,
             durationAtCurrentResidence: string,
-        }
+        },
+        appearance_profile: {
+            blood_type: "A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-",
+            height: number,
+            weight: number,
+            physical_status: string,
+            special_disease: string,
+            surgical_history: string,
+            medications: string,
+        },
+        courses: {
+            course_title: string,
+            organization_name: string,
+            year_of_course: string,
+            duration_of_course: string,
+            description: string,
+        }[]
 
     };
+    status: "pending" | "approve" | "reject";
+    phone: string;
+    response_message: string;
     create_date: number;
     update_date: number;
 }
@@ -177,6 +197,19 @@ export async function update_pcr({ pcr_id, application }: { pcr_id: string, appl
     return await apiCall<TPCR>(url, {
         method: "PUT",
         data: application
+    })
+}
+
+export async function update_pcr_status({ pcr_id, status, response_message }: { pcr_id: string, status?: string, response_message?: string; }) {
+    const search_params = new URLSearchParams();
+    if (pcr_id) search_params.append("id", pcr_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/pcr/update_status?${search_params.toString()}`
+    return await apiCall<TPCR>(url, {
+        method: "PUT",
+        data: {
+            status,
+            response_message
+        }
     })
 }
 export async function move_pcr_to_trash({ pcr_id }: { pcr_id: string }) {

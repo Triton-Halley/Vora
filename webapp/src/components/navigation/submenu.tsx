@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react'
-import { TNavigationMenu } from './navigation'
+import { TNavigationMenu } from '@/components/navigation/navigation'
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react'
 import { ChevronDownIcon, ChevronLeftIcon } from '@heroicons/react/20/solid'
 
@@ -13,7 +13,7 @@ export interface ISubmenuProps {
 export default function Submenu({ menu, depth }: ISubmenuProps) {
     return (
         <Popover className="relative z-50">
-            <PopoverButton className={`inline-flex items-center gap-x-1 text-sm font-semibold leading-6 ${depth > 0 ? "text-gray-900" : "text-inherit"} outline-none`}>
+            <PopoverButton className={`inline-flex items-center gap-x-1 text-lg leading-6 ${depth > 0 ? "text-gray-900" : "text-inherit"} outline-none`}>
                 <span>{menu.title}</span>
                 {depth === 0 ? <ChevronDownIcon className="h-5 w-5" /> : <ChevronLeftIcon className="h-5 w-5" />}
 
@@ -44,3 +44,4 @@ export default function Submenu({ menu, depth }: ISubmenuProps) {
         </Popover>
     )
 }
+

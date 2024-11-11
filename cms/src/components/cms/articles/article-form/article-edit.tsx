@@ -164,7 +164,9 @@ export default function ArticleEdit({ article }: TArticleEditType) {
                 </div>
                 <div className='w-10/12'>
                     <Label>{scopeT("article.edit.form.labels.coverImage")}</Label>
-                    <ImageUploader uploaderId='article_cover_image' multiple={true} onUploadedImageIds={onUploadCoverImageGetResponse} currentImages={coverImage ? [coverImage] : []} />
+                    <ImageUploader uploaderId='article_cover_image' multiple={true} onUploadedImageIds={onUploadCoverImageGetResponse} currentImages={coverImage ? [coverImage] : []} accept={{
+                        "image/*": []
+                    }} />
                 </div>
                 <div className='w-10/12 p-2 relative'>
                     <PlateEditor editorRef={editorRef} defaultValue={article?.content} />

@@ -1,10 +1,11 @@
-"use client";
-
-import React from 'react'
-
+"use client"
 
 export default function error(p: any) {
   return (
-    <div>{JSON.stringify(p)}</div>
+    <div className='flex items-center justify-center w-full gap-[30%]'>
+      <div>
+        {JSON.stringify(p)}
+      </div>
+    </div>
   )
 }
