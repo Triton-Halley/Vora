@@ -1,6 +1,7 @@
 import React from 'react'
 import { AtSymbolIcon, MapPinIcon, PhoneIcon } from '@heroicons/react/24/solid';
 import { RiInstagramFill } from "react-icons/ri";
+import { FaFax } from "react-icons/fa";
 import Link from 'next/link';
 import neshanIcon from "@/assets/neshan_platform.png"
 import baladIcon from "@/assets/balad-logo-150x150.png"
@@ -31,6 +32,15 @@ export default function ContactUs() {
                         </div>
                         <div>
                             <p className='text-text font-semibold'>شماره تلفن</p>
+                            <p className='text-gray-600 rounded'><Link href={"tel:02122665412"}>02122665412</Link></p>
+                        </div>
+                    </div>
+                    <div className='flex items-center gap-3'>
+                        <div className='w-11 h-11'>
+                            <FaFax className='w-10 h-10 ring-1 rounded-lg shadow-sm  ring-gray-900/10  text-primary p-1 -rotate-90 ' />
+                        </div>
+                        <div>
+                            <p className='text-text font-semibold'>شماره فکس</p>
                             <p className='text-gray-600 rounded'><Link href={"tel:02122665412"}>02122665412</Link></p>
                         </div>
                     </div>

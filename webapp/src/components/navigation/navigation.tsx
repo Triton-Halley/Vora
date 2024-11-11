@@ -19,6 +19,11 @@ export type TNavigationMenu = {
 
 const navigation_data: TNavigationMenu[] = [
     {
+        name: "home",
+        title: "خانه",
+        path: "/",
+    },
+    {
         name: "departments",
         title: "واحدها",
         path: "/departments",

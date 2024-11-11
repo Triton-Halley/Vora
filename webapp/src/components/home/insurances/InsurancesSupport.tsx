@@ -26,8 +26,8 @@ export default function InsurancesSupport() {
     return (
         <div className='w-full flex justify-center items-center mt-20'>
             <div className='w-8/12 flex flex-col gap-5 max-xl:w-8/12 max-sm:w-[96%]'>
-                <h3 className='text-primary font-bold text-center text-xl'>بیمه های طرق قرارداد آزمایشگاه میلاد</h3>
-                <p className='text-gray-500 text-center text-lg'>به منظور رفاه حال بیماران و کاهش پرداخت مستقیم هزینه های درمانی آنها در تلاشی پیگیرانه از سوی مدیران آزمایشگاه تخصصی میلاد با اکثر بیمه های خدمات درمانی توانسته است قرارد عقد نماید .</p>
+                <h3 className='text-primary font-bold text-center text-xl'>بیمه های طرق قرارداد بیمارستان المهدی</h3>
+                <p className='text-gray-500 text-center text-lg'>به منظور رفاه حال بیماران و کاهش پرداخت مستقیم هزینه های درمانی آنها در تلاشی پیگیرانه از سوی مدیران بیمارستان المهدی  با اکثر بیمه های خدمات درمانی توانسته است قرارد عقد نماید .</p>
                 <div className='flex flex-wrap gap-x-10 gap-y-16 justify-center '>
                     <Insurance logo={saderat} name='بیمه بانک صادرات' />
                     <Insurance logo={artesh} name='بیمه نیروهای مسلح' />
