@@ -22,8 +22,11 @@ export default function RootLayout({
     return (
         <html
             lang={env.NEXT_PUBLIC_SITE_LANGUAGE}
-            dir={env.NEXT_PUBLIC_LAYOUT_DIRECTION}>
-            <body className={inter.className}>
+            dir={env.NEXT_PUBLIC_LAYOUT_DIRECTION}
+            className='h-full bg-white'
+        >
+
+            <body className="h-full">
                 <Providers>
                     <div className="overflow-hidden">
                         {children}

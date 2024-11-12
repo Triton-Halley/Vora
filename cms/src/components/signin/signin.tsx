@@ -1,7 +1,7 @@
 import React from 'react'
 import SigninForm from './form/signin-form'
 import style from "./signin.module.css"
-import backgroundImage from "@/config/assets/images/signin-bg.jpg"
+import backgroundImage from "@/config/assets/images/background.jpg"
 import Image from 'next/image'
 export default function Signin() {
   return (

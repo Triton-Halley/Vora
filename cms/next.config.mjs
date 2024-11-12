@@ -15,6 +15,10 @@ export default defineNextConfig({
                 protocol: "http"
             },
             {
+                hostname: "images.unsplash.com",
+                protocol: "https"
+            },
+            {
                 hostname: "static-almahdi.gharin.co",
                 protocol: "https"
             },
