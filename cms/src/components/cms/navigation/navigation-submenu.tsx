@@ -1,6 +1,7 @@
 import { TNavigation } from '@/app/dashboard/layout'
 import { Application_Layout_Direction } from '@/config/application'
-import { Transition, TransitionChild } from '@headlessui/react'
+import { useScopedI18n } from '@/lib/i18n/client'
+import { Transition, TransitionChild, } from '@headlessui/react'
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline'
 import React, { useState } from 'react'
 
@@ -12,7 +13,7 @@ function classNames(...classes: any[]) {
 }
 export default function NavigationSubmenu({ data }: INavigationSubmenuProps) {
     const [openDropDown, setOpenDropDown] = useState(false)
-
+    const scopedT = useScopedI18n("dashboard.navigation")
     return (
         <>
             <div
@@ -25,7 +26,7 @@ export default function NavigationSubmenu({ data }: INavigationSubmenuProps) {
                 )}
             >
                 <data.icon aria-hidden="true" className="h-6 w-6 shrink-0" />
-                {data.name}
+                {scopedT(data.name)}
                 {openDropDown ? <ChevronDownIcon className={classNames(`${Application_Layout_Direction === "rtl" ? "mr-auto" : "ml-auto"}`, 'h-4 w-4')} /> : Application_Layout_Direction === "rtl" ? <ChevronRightIcon className={classNames('h-4 w-4 mr-auto')} /> : <ChevronLeftIcon className={classNames('h-4 w-4 ml-auto')} />}
             </div>
             <div className={classNames(`${Application_Layout_Direction === "rtl" ? "mr-7" : "ml-7"}`, "space-y-1")}>
@@ -33,8 +34,9 @@ export default function NavigationSubmenu({ data }: INavigationSubmenuProps) {
                     {data?.childNav!.map((item) => (
                         <>
                             {item.childNav ? <NavigationSubmenu data={item} /> : <TransitionChild><li key={item.name} className={classNames(`transition ease-in-out`,
-                                `data-[enter]:duration-300 data-[enter]:opacity-100`,
-                                `data-[closed]:opacity-50`
+                                `data-[enter]:duration-100 data-[enter]:opacity-100`,
+                                `data-[closed]:opacity-50`,
+                                `data-[closed]:opacity-0 data-[closed]:duration-100`
                             )}>
                                 <a
                                     href={item.href}
@@ -46,7 +48,7 @@ export default function NavigationSubmenu({ data }: INavigationSubmenuProps) {
                                     )}
                                 >
                                     <item.icon aria-hidden="true" className="h-6 w-6 shrink-0" />
-                                    {item.name}
+                                    {scopedT(item.name)}
                                 </a>
                             </li></TransitionChild>}
                         </>

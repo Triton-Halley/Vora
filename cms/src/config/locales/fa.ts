@@ -1,12 +1,12 @@
 export default {
     dashboard: {
-        "name": "تریتون سی‌ام‌اس",
+        "name": "مضمون",
         "navigation": {
-            "dashboard": "خانه",
-            "article": "مقالات",
+            "dashboard": "داشبورد",
+            "articles": "مقالات",
             "users": "کاربران",
             "settings": "تنظیمات",
-            "categories": "دسته‌ها",
+            "categories": "دسته‌ بندی",
             "assets": "دارایی‌ها",
             "general": "عمومی",
             "comments": "نظرات",
@@ -14,7 +14,16 @@ export default {
             "contactus": "تماس با ما",
             "partnership": "درخواست همکاری و شراکت",
             ourteam: "تیم ما",
-            "stocks": "سهام ها"
+            "stocks": "سهام ها",
+            content: "محتوا",
+            services: "خدمات",
+            gallery: "گالری",
+            communication: "ارتباطات",
+            smspanel: "پنل پیامکی",
+            sections: "بخش ها",
+            roles: "سمت ها",
+            theme: "پوسته",
+            connectionnode: "نقاط اتصال",
         },
         "home": {
             "charts": {

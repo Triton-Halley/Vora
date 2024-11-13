@@ -5,8 +5,8 @@ export default {
     dashboard: {
         name: "Triton CMS",
         navigation: {
-            dashboard: "Home",
-            article: "Articles",
+            dashboard: "Dashboard",
+            articles: "Articles",
             users: "Users",
             settings: "Settings",
             categories: "Categories",
@@ -15,9 +15,18 @@ export default {
             comments: "Comments",
             faq: "FAQ",
             contactus: "Contact us",
-            partnership: "Partnership and Cooperation Request",
+            partnership: "Partnership & Cooperation",
             ourteam: "Our Team",
-            stocks: "Stocks"
+            stocks: "Stocks",
+            content: "Content",
+            services: "Services",
+            gallery: "Gallery",
+            communication: "Communication",
+            smspanel: "SMSPanel",
+            sections: "Sections",
+            roles: "Roles",
+            theme: "Theme",
+            connectionnode: "Connection Node",
         },
         home: {
             charts: {

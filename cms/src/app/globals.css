@@ -2,6 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-*{
-    font-family: Vazirmatn;
-}
+@font-face {
+    font-family: 'IRANYekanXVF';
+    src: url('../config/assets/fonts/IRANYekanXVF.woff') format('woff-variations'),
+    url('../config/assets/fonts/IRANYekanXVF.woff') format('woff');
+    font-weight: 100 1000;
+    font-display: fallback;
+  }
+  @font-face {
+    font-family: IRANYekanX;
+    src: url('../config/assets/fonts/IRANYekanX-Regular.woff') format('woff');
+  }
+  @font-face {
+    font-family: IRANYekanX;
+    src: url('../config/assets/fonts/IRANYekanX-Bold.woff') format('woff');
+    font-weight: 700;
+  }
+
+
+
+  * {
+    font-family: IRANYekanX, tahoma;
+  }
+  
+
+  @supports (font-variation-settings: normal) {
+    * {
+     font-family: 'IRANYekanXVF', tahoma;
+     font-variation-settings: "dots" 4
+    }
+  }
