@@ -1,3 +1,6 @@
+DROP SCHEMA IF EXISTS "cms";
+CREATE SCHEMA "cms";
+
 -- ----------------------------
 -- Sequence structure for articles_id_seq
 -- ----------------------------

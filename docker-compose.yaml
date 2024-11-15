@@ -10,8 +10,8 @@ services:
       - db-data:/var/lib/pgsql/data
       - ./database/config.sql:/docker-entrypoint-initdb.d/init.sql
     environment:
-        POSTGRES_PASSWORD: tritondata
-        POSTGRES_USER: nT7xxSnzmQ&2WGg
+        POSTGRES_PASSWORD: nT7xxSnzmQ&2WGg
+        POSTGRES_USER: tritondata
         POSTGRES_DB: almahdi-database
         
     ports:
@@ -106,5 +106,6 @@ volumes:
   db-data:
   redis-data:
 networks:
-  backend-database
-  almahdi-application-networks
+  backend-database:
+  backend-redis:
+  almahdi-application-networks:
