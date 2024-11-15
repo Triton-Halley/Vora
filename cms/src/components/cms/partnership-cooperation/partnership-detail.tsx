@@ -7,6 +7,7 @@ import { IoCloudDownloadOutline } from "react-icons/io5";
 import { Checkbox } from '@/components/ui/checkbox';
 import GeneratePdf from './generate-pdf';
 import Image from 'next/image';
+import { dashboardPagesURL } from '@/config/application';
 
 export interface IPartnershipDetailProps {
   data: TPCR
@@ -17,7 +18,10 @@ export default function PartnershipDetail(props: IPartnershipDetailProps) {
   const data = props.data.application;
   return (
     <div>
-      <GeneratePdf data={props.data} />
+      <div className='flex items-center justify-between'>
+        <GeneratePdf data={props.data} />
+        <Link href={dashboardPagesURL.partnership} className='bg-slate-900 text-white h-9 px-4 py-2 rounded-md'>{scopeT("partnership.header.back")}</Link>
+      </div>
 
       <div className='p-5' id='application-detail'>
         <h1 className='font-bold text-2xl'>{scopeT("partnership.header.application_detail")}</h1>

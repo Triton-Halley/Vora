@@ -3,10 +3,12 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { dashboardPagesURL } from '@/config/application'
 import { useUpdatePartnershipStatusMutation } from '@/hooks/api-hooks/usePartnership'
 import { useScopedI18n } from '@/lib/i18n/client'
 import { TPCR } from '@/services/api/pcr-api'
 import { zodResolver } from '@hookform/resolvers/zod'
+import Link from 'next/link'
 import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
@@ -54,6 +56,9 @@ export default function UpdateRequestStatusForm(props: IUpdateRequestStatusFormP
 
     return (
         <div>
+            <div className='w-full flex justify-end py-2'>
+                <Link href={dashboardPagesURL.partnership} className='bg-slate-900 text-white h-9 px-4 py-2 rounded-md'>{scopeT("partnership.header.back")}</Link>
+            </div>
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                     <FormField control={form.control} name='status' render={({ field }) => (

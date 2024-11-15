@@ -268,7 +268,9 @@ export default {
         partnership: {
             header: {
                 partnership: "درخواست همکاری و مشارکت",
-                "application_detail": "اطلاعات درخواست همکاری یا شراکت"
+                "application_detail": "اطلاعات درخواست همکاری یا شراکت",
+                "ExportPDF": "استخراح فایل پی دی اف",
+                "back": "بازگشت"
             },
             filterButton: {
                 search: {

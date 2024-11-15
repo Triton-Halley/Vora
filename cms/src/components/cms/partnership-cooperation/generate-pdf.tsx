@@ -3,12 +3,14 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Button } from '@/components/ui/button';
 import { TPCR } from '@/services/api/pcr-api';
+import { useScopedI18n } from '@/lib/i18n/client';
 
 export interface IGeneratePdfProps {
     data: TPCR
 }
 
 export default function GeneratePdf(props: IGeneratePdfProps) {
+    const scopedT = useScopedI18n("dashboard.partnership")
     const doc_type = props.data.application.type;
     const printDocument = () => {
         const input = document.getElementById('application-detail');
@@ -46,7 +48,7 @@ export default function GeneratePdf(props: IGeneratePdfProps) {
     };
     return (
         <div>
-            <Button variant={"default"} className='bg-slate-900 text-white' onClick={printDocument}>Export PDF</Button>
+            <Button variant={"default"} className='bg-slate-900 text-white' onClick={printDocument}>{scopedT("header.ExportPDF")}</Button>
         </div>
     )
 }

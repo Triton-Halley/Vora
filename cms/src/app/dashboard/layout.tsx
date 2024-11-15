@@ -33,6 +33,7 @@ import {
   UserIcon,
   PaintBrushIcon,
   WifiIcon,
+  CircleStackIcon,
 } from '@heroicons/react/24/outline'
 import { Fragment, useState } from "react";
 import Image from "next/image";
@@ -43,6 +44,7 @@ import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/react/20/solid'
 import { ChatBubbleIcon } from '@radix-ui/react-icons';
 import { Cog } from 'lucide-react';
 import { useScopedI18n } from '@/lib/i18n/client';
+import Link from 'next/link';
 
 function classNames(...classes: any[]) {
   return classes.filter(Boolean).join(' ')
@@ -65,7 +67,7 @@ const navigation: TNavigation[] = [
       { name: 'articles', href: dashboardPagesURL.articles, icon: NewspaperIcon, current: false },
       { name: 'services', href: '#', icon: BriefcaseIcon, current: false },
       { name: 'gallery', href: dashboardPagesURL.categories, icon: PhotoIcon, current: false },
-      { name: 'categories', href: '#', icon: TagIcon, current: false },
+      { name: 'categories', href: dashboardPagesURL.categories, icon: TagIcon, current: false },
       { name: 'faq', href: dashboardPagesURL.faq, icon: QuestionMarkCircleIcon, current: false },
     ]
   },
@@ -96,6 +98,7 @@ const navigation: TNavigation[] = [
       { name: 'users', href: dashboardPagesURL.users, icon: UsersIcon, current: false },
       { name: 'theme', href: '#', icon: PaintBrushIcon, current: false },
       { name: 'connectionnode', href: '#', icon: WifiIcon, current: false },
+      { name: 'Storage', href: '#', icon: CircleStackIcon, current: false },
     ]
   },
 
@@ -171,15 +174,16 @@ export default function RootLayout({
         <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
           {/* Sidebar component, swap this element with another sidebar if you like */}
           <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4">
-            <div className="flex h-16 shrink-0 items-center">
+            <div className="flex h-16 shrink-0 items-center gap-x-4">
               <IoPlanetSharp className="w-8 h-8 text-white" />
+              <h1 className='text-white font-bold text-xl'>{scopedT("name")}</h1>
             </div>
             <nav className="flex flex-1 flex-col">
               <ul role="list" className="-mx-2 space-y-1">
                 {navigation.map((item) => (
                   <Fragment key={item.name}>
                     {item?.childNav ? <NavigationSubmenu data={item} /> : <li >
-                      <a
+                      <Link
                         href={item.href}
                         className={classNames(
                           item.current
@@ -190,7 +194,7 @@ export default function RootLayout({
                       >
                         <item.icon aria-hidden="true" className="h-6 w-6 shrink-0" />
                         {scopedT(`navigation.${item.name}`)}
-                      </a>
+                      </Link>
                     </li>}
                   </Fragment>
                 ))}

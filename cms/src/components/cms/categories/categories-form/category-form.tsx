@@ -22,6 +22,7 @@ import { usePathname } from 'next/navigation';
 import { TGetCategoryResponse } from '@/services/api/category-api';
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import { dashboardLogoSize, dashboardPagesURL } from '@/config/application';
 
 const formSchema = z.object({
     name: z.string(),
@@ -37,7 +38,7 @@ export default function CategoryForm({ categoryData }: { categoryData?: TGetCate
     const isEditing = usePathname().includes("edit")
     const { mutateAsync: create_category } = useCreateCategoryMutation()
     const { mutateAsync: update_category } = useUpdateCategoryByIdMutation();
-    
+
     const defaultValues: FormValues = useMemo(() => ({
         description: categoryData?.description ?? "",
         name: categoryData?.name ?? ""
@@ -66,7 +67,7 @@ export default function CategoryForm({ categoryData }: { categoryData?: TGetCate
             })
             toast.success('Category updated successfully')
         }
-        router.push("/categories")
+        router.push(dashboardPagesURL.categories)
     }
     return (
         <div>

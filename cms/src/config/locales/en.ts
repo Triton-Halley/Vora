@@ -281,7 +281,9 @@ export default {
         partnership: {
             header: {
                 partnership: "Partnership and Cooperation Request",
-                "application_detail": "Application Detail"
+                "application_detail": "Application Detail",
+                "ExportPDF": "Export PDF",
+                "back": "Back"
             },
             filterButton: {
                 search: {
