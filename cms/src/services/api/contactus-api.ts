@@ -19,13 +19,26 @@ export interface IGetAllContactus extends IRequestProps {
     length?: number
 }
 
+export interface IGetContactusById extends IRequestProps {
+    id: string
+}
+
 export async function get_all(param?: IGetAllContactus) {
     const query_search = new URLSearchParams();
     if (param?.page) query_search.append("page", param?.page.toString())
     if (param?.length) query_search.append("length", param?.length.toString())
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/contactus/get-all${query_search.toString().length > 0 ? `?${query_search.toString()}` : ''}`;
-    console.log("url : ", url)
     return await apiCall<TPageableResponse<TGetContactusResponse>>(url, {
+        method: "GET",
+        ...param?.options
+    })
+}
+
+export async function get_one(param?: IGetContactusById) {
+    const query_search = new URLSearchParams();
+    if (param?.id) query_search.append("contactus_id", param.id)
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/contactus/get-one${query_search.toString().length > 0 ? `?${query_search.toString()}` : ''}`;
+    return await apiCall<TGetContactusResponse>(url, {
         method: "GET",
         ...param?.options
     })

@@ -1,6 +1,7 @@
 package co.gharin.triton_cms_backend_service.controllers.staff;
 
 import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessage;
+import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessageAndData;
 import co.gharin.triton_cms_backend_service.services.database.contactus.IContactusDatabaseService;
 import co.gharin.triton_cms_backend_service.services.utility.IUtilityFunctionsService;
 import org.springframework.http.ResponseEntity;
@@ -27,6 +28,11 @@ public class ContactusController {
         var result =utilityFunctionsService.getPageDetail(contactusList);
         result.put("data",contactusList.toList());
         return ResponseEntity.ok(result);
+    }
+    @GetMapping("/get-one")
+    public ResponseEntity<?> getContactusFormById(@RequestParam String contactus_id){
+        var contactus = contactusDatabaseService.getContactusByIdNotDeleted(contactus_id);
+        return ResponseEntity.ok(contactus);
     }
 
     @PutMapping("/move-to-trash")

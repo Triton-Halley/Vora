@@ -8,10 +8,7 @@ import {
 import {
   Bars3Icon,
   BriefcaseIcon,
-  CalendarIcon,
-  ChartPieIcon,
   DocumentDuplicateIcon,
-  FolderIcon,
   HomeIcon,
   NewspaperIcon,
   PhotoIcon,
@@ -30,21 +27,21 @@ import {
   BuildingOfficeIcon,
   UserGroupIcon,
   PresentationChartBarIcon,
-  UserIcon,
   PaintBrushIcon,
   WifiIcon,
   CircleStackIcon,
+  ArrowLeftStartOnRectangleIcon,
 } from '@heroicons/react/24/outline'
 import { Fragment, useState } from "react";
-import Image from "next/image";
 import { IoPlanetSharp } from "react-icons/io5";
 import NavigationSubmenu from "@/components/cms/navigation/navigation-submenu";
 import { Application_Layout_Direction, dashboardPagesURL } from '@/config/application';
-import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/react/20/solid'
-import { ChatBubbleIcon } from '@radix-ui/react-icons';
-import { Cog } from 'lucide-react';
+import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { useScopedI18n } from '@/lib/i18n/client';
 import Link from 'next/link';
+import { useSignoutMutation } from '@/hooks/api-hooks/UseAuth';
+import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 function classNames(...classes: any[]) {
   return classes.filter(Boolean).join(' ')
@@ -114,7 +111,16 @@ export default function RootLayout({
 }>) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const scopedT = useScopedI18n("dashboard")
-
+  const { mutateAsync: signout } = useSignoutMutation()
+  const router = useRouter()
+  const onSignout = function () {
+    signout(undefined, {
+      onSuccess(data) {
+        toast.success(data.message)
+        router.push("/");
+      }
+    })
+  }
   return (
     <>
       <div>
@@ -148,7 +154,7 @@ export default function RootLayout({
                     {navigation.map((item) => (
                       <Fragment key={item.name}>
                         {item?.childNav ? <NavigationSubmenu data={item} /> : <li >
-                          <a
+                          <Link
                             href={item.href}
                             className={classNames(
                               item.current
@@ -159,7 +165,7 @@ export default function RootLayout({
                           >
                             <item.icon aria-hidden="true" className="h-6 w-6 shrink-0" />
                             {scopedT(`navigation.${item.name}`)}
-                          </a>
+                          </Link>
                         </li>}
                       </Fragment>
                     ))}
@@ -227,14 +233,14 @@ export default function RootLayout({
                 <Menu as="div" className="relative ">
                   <MenuButton className="-m-1.5 flex items-center p-1.5">
                     <span className="sr-only">Open user menu</span>
-                    <img
-                      alt=""
-                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                      className="h-8 w-8 rounded-full bg-gray-50"
-                    />
+                    <span className="inline-block h-8 w-8 overflow-hidden rounded-full bg-gray-100">
+                      <svg className="h-full w-full text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                      </svg>
+                    </span>
                     <span className="hidden lg:flex lg:items-center">
                       <span aria-hidden="true" className="ml-4 text-sm font-semibold leading-6 text-gray-900">
-                        Tom Cook
+                        {/* Logged in User,  username  */}
                       </span>
                       <ChevronDownIcon aria-hidden="true" className="ml-2 h-5 w-5 text-gray-400" />
                     </span>
@@ -243,16 +249,17 @@ export default function RootLayout({
                     transition
                     className="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
                   >
-                    {userNavigation.map((item) => (
-                      <MenuItem key={item.name}>
-                        <a
-                          href={item.href}
-                          className="block px-3 py-1 text-sm leading-6 text-gray-900 data-[focus]:bg-gray-50"
-                        >
-                          {item.name}
-                        </a>
-                      </MenuItem>
-                    ))}
+                    <MenuItem>
+                      <span
+                        className="flex items-center gap-2 px-3 py-1 cursor-pointer text-sm leading-6 text-gray-900 data-[focus]:bg-gray-50"
+                        onClick={() => onSignout()}
+                      >
+                        {scopedT("navigation.signout")}
+                        <ArrowLeftStartOnRectangleIcon className='w-6 h-6' />
+                      </span>
+                    </MenuItem>
+
+
                   </MenuItems>
                 </Menu>
               </div>

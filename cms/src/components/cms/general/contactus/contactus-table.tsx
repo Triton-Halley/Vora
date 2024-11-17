@@ -3,7 +3,7 @@ import { TPageableResponse } from '@/@types/type'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Application_Layout_Direction } from '@/config/application'
+import { Application_Layout_Direction, dashboardPagesURL } from '@/config/application'
 import { useMoveContactusToTrashMutation } from '@/hooks/api-hooks/useContactus'
 import { useScopedI18n } from '@/lib/i18n/client'
 import { TGetContactusResponse } from '@/services/api/contactus-api'
@@ -38,14 +38,14 @@ export default function ContactusTable({ data }: IContactusTableProps) {
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>{scopeT("contactus.table.header.id")}</TableHead>
-                        <TableHead>{scopeT("contactus.table.header.name")}</TableHead>
-                        <TableHead>{scopeT("contactus.table.header.email")}</TableHead>
-                        <TableHead>{scopeT("contactus.table.header.phoneNumber")}</TableHead>
-                        <TableHead>{scopeT("contactus.table.header.subject")}</TableHead>
-                        <TableHead>{scopeT("contactus.table.header.message")}</TableHead>
-                        <TableHead>{scopeT("contactus.table.header.created_date")}</TableHead>
-                        <TableHead>{scopeT("contactus.table.header.updated_date")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.id")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.name")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.email")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.phoneNumber")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.subject")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.message")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.created_date")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("contactus.table.header.updated_date")}</TableHead>
                         <TableHead align='center'><IoMdEye className='text-2xl text-blue-500' /></TableHead>
                         <TableHead align='center'><AiFillDelete className='text-red-500 text-2xl' /></TableHead>
                     </TableRow>
@@ -61,7 +61,7 @@ export default function ContactusTable({ data }: IContactusTableProps) {
                             <TableCell className='text-ellipsis text-nowrap overflow-hidden max-w-xs'>{contactus.message}</TableCell>
                             <TableCell>{new Date(contactus.updated_date).toISOString()}</TableCell>
                             <TableCell>{new Date(contactus.created_date).toISOString()}</TableCell>
-                            <TableCell className='text-center'><IoMdEye /></TableCell>
+                            <TableCell className='text-center'><Link href={`${dashboardPagesURL.contactUs}/${contactus.id}`}><IoMdEye />    </Link></TableCell>
                             <TableCell className='text-xl'>
                                 <Popover open={deletePopoverOpen.row_id === contactus.id && deletePopoverOpen.isOpen}>
                                     <PopoverTrigger asChild>

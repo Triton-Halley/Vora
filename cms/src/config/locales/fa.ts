@@ -24,6 +24,7 @@ export default {
             roles: "سمت ها",
             theme: "پوسته",
             connectionnode: "نقاط اتصال",
+            signout: "خروج"
         },
         "home": {
             "charts": {

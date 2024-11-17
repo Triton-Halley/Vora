@@ -69,4 +69,9 @@ public class ContactusDatabaseService implements IContactusDatabaseService{
         var old_contactus = contactusRepository.findById(contactus_id).orElseThrow();
         contactusRepository.delete(old_contactus);
     }
+
+    @Override
+    public Contactus getContactusByIdNotDeleted(String id) {
+        return contactusRepository.findContactusByIdAndNotDeleted(id).orElseThrow();
+    }
 }

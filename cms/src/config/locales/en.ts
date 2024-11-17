@@ -27,6 +27,7 @@ export default {
             roles: "Roles",
             theme: "Theme",
             connectionnode: "Connection Node",
+            signout: "Signout"
         },
         home: {
             charts: {

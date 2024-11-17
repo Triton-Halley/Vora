@@ -18,4 +18,6 @@ public interface IContactusDatabaseService {
 
     void deleteContactus(String contactus_id);
 
+    Contactus getContactusByIdNotDeleted(String id);
+
 }
