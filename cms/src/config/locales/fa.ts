@@ -24,7 +24,8 @@ export default {
             roles: "سمت ها",
             theme: "پوسته",
             connectionnode: "نقاط اتصال",
-            signout: "خروج"
+            signout: "خروج",
+            feedback: "بازخورد"
         },
         "home": {
             "charts": {
@@ -186,6 +187,39 @@ export default {
                     "status": "وضعیت",
                     "publish": "منتشر شده",
                     "draft": "پیش‌نویس"
+                }
+            }
+        },
+        feedback: {
+            headers: {
+                feedback: "بازخورد",
+                back: "بازگشت"
+            },
+            filterButton: {
+                search: {
+                    placeholder: "جستجو"
+                },
+            },
+            table: {
+                header: {
+                    id: "شناسه",
+                    firstname: "نام",
+                    lastname: "نام خانوادگی",
+                    phone: "شمار تلفن همراه",
+                    email: "ایمیل",
+                    message: "پیام",
+                    attachment: "پیوست",
+                    status: "وضعیت",
+                    feedback_response: "پاسخ به بازخورد",
+                    created_date: "تاریخ ایجاد",
+                    updated_date: "تاریخ آخرین بروزرسانی"
+                }
+            },
+            form: {
+                feedback_status: {
+                    pending: "Pending",
+                    approve: "Approve",
+                    reject: "Reject"
                 }
             }
         },

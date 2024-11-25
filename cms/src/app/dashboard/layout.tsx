@@ -31,6 +31,7 @@ import {
   WifiIcon,
   CircleStackIcon,
   ArrowLeftStartOnRectangleIcon,
+  DocumentTextIcon,
 } from '@heroicons/react/24/outline'
 import { Fragment, useState } from "react";
 import { IoPlanetSharp } from "react-icons/io5";
@@ -74,6 +75,7 @@ const navigation: TNavigation[] = [
     childNav: [
       { name: 'smspanel', href: '#', icon: ChatBubbleBottomCenterTextIcon, current: false },
       { name: 'comments', href: dashboardPagesURL.comments, icon: ChatBubbleLeftRightIcon, current: false },
+      { name: 'feedback', href: dashboardPagesURL.feedback, icon: DocumentTextIcon, current: false },
       { name: 'partnership', href: dashboardPagesURL.partnership, icon: ClipboardDocumentListIcon, current: false },
       { name: 'contactus', href: dashboardPagesURL.contactUs, icon: InboxIcon, current: false },
     ]

@@ -22,7 +22,8 @@ export const dashboardPagesURL = {
     partnership: "/dashboard/general-settings/partnership-cooperation-requests",
     ourteam: "/dashboard/general-settings/our-team",
     comments: "/dashboard/comments",
-    stocks:"/dashboard/general-settings/stocks"
+    stocks: "/dashboard/general-settings/stocks",
+    feedback: "/dashboard/general-settings/feedback"
 }
 
 export const image_uploader_config = {

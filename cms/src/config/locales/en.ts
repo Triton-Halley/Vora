@@ -27,7 +27,8 @@ export default {
             roles: "Roles",
             theme: "Theme",
             connectionnode: "Connection Node",
-            signout: "Signout"
+            signout: "Signout",
+            feedback: "Feedback"
         },
         home: {
             charts: {
@@ -198,6 +199,39 @@ export default {
                     draft: "Draft"
                 }
             },
+        },
+        feedback: {
+            headers: {
+                feedback: "Feedback",
+                back: "Back"
+            },
+            filterButton: {
+                search: {
+                    placeholder: "Search"
+                },
+            },
+            table: {
+                header: {
+                    id: "ID",
+                    firstname: "Firstname",
+                    lastname: "Lastname",
+                    phone: "Phone",
+                    email: "Email",
+                    message: "Message",
+                    attachment: "Attachment",
+                    status: "Status",
+                    feedback_response: "Feedback Response",
+                    created_date: "Created Date",
+                    updated_date: "Update Date"
+                }
+            },
+            form: {
+                feedback_status: {
+                    pending: "Pending",
+                    approve: "Approve",
+                    reject: "Reject"
+                }
+            }
         },
         general: {
             submit: "Submit",
@@ -519,7 +553,9 @@ export default {
             "something_went_wrong": "Sorry! Something Went Wrong Please Try again",
             "partnership_status_updated_successfully": "Partnership Request Status Updated Successfully",
             "partnership_request_moved_to_trash_successfully": "Partnership Request Moved to Trash Successfully",
-            "contact_us_request_moved_to_trash_successfully": "Contact us Request Moved to Trash Successfully"
+            "contact_us_request_moved_to_trash_successfully": "Contact us Request Moved to Trash Successfully",
+            "feedback_moved_to_trash_successfully": "Feedback Moved to Trash Successfully",
+            "update_feedback_status_successfully": "Feedback Status Updated Successfully"
         },
         signin: {
             form: {

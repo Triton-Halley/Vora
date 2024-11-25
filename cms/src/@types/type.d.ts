@@ -53,3 +53,7 @@ export type TPerpageRequest = {
     length?: number;
     options?: AxiosRequestConfig
 }
+
+export interface IAxiosRequestConfig {
+    options?: AxiosRequestConfig
+}
