@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/v1/feedback")
+@RequestMapping("/api/v1/staff/feedback")
 public class FeedbackStaffController {
 
     private final IFeedbackDBService feedbackDBService;

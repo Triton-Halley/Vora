@@ -18,7 +18,7 @@ public class UpdateFeedbackStatusRequest {
 
     @NotBlank(message = "feedback status is required")
     @NotNull(message = "feedback status is required")
-    private Feedback.StatusEnum status;
+    private String status;
 
     private String feedback_response;
 }

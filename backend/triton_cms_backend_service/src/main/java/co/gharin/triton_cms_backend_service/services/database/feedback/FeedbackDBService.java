@@ -67,7 +67,7 @@ public class FeedbackDBService implements IFeedbackDBService {
 
     @Override
     public void restore_from_trash(String id) {
-        var old_feedback = feedbackRepository.getNotDeletedFeedbackById(id).orElseThrow();
+        var old_feedback = feedbackRepository.getDeletedFeedbackById(id).orElseThrow();
         old_feedback.setDelete(0);
         old_feedback.setUpdated_date(new Date().getTime());
         feedbackRepository.save(old_feedback);
@@ -75,14 +75,14 @@ public class FeedbackDBService implements IFeedbackDBService {
 
     @Override
     public void delete_feedback(String id) {
-        var old_feedback = feedbackRepository.getNotDeletedFeedbackById(id).orElseThrow();
+        var old_feedback = feedbackRepository.getDeletedFeedbackById(id).orElseThrow();
         feedbackRepository.delete(old_feedback);
     }
 
     @Override
     public void update_feedback_status(UpdateFeedbackStatusRequest updateFeedbackStatusRequest) {
         var old_feedback = feedbackRepository.getNotDeletedFeedbackById(updateFeedbackStatusRequest.getId()).orElseThrow();
-        old_feedback.setStatus(updateFeedbackStatusRequest.getStatus());
+        old_feedback.setStatus(Feedback.StatusEnum.valueOf(updateFeedbackStatusRequest.getStatus()));
         old_feedback.setFeedback_response(updateFeedbackStatusRequest.getFeedback_response());
 
         feedbackRepository.save(old_feedback);

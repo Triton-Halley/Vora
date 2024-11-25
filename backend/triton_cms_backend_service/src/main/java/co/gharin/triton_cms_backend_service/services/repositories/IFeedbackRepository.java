@@ -19,5 +19,6 @@ public interface IFeedbackRepository extends JpaRepository<Feedback,String> {
     @Query("select f from Feedback f where f.id =:id and f.delete!=1")
     Optional<Feedback> getNotDeletedFeedbackById(String id);
 
-
+    @Query("select f from Feedback f where f.id =:id and f.delete=1")
+    Optional<Feedback> getDeletedFeedbackById(String id);
 }
