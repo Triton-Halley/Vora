@@ -1,11 +1,6 @@
 import React from "react";
-import Image from "next/image";
-import heroImage from "../../../assets/building.jpg";
 import "@/app/globals.css";
-import semilogopng from "../../../assets/semilogopng.png";
 import Link from "next/link";
-// import {Button} from "@mui/material";
-import bimesalamat from "../../../assets/trustedby/bime-salamat.svg";
 import Navigation from "@/components/navigation/navigation";
 import style from "./Hero.module.css"
 

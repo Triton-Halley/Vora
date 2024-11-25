@@ -1,4 +1,3 @@
-"use client"
 import React from 'react'
 import { Deadline, MedialRecord, Calender, TestResult } from "@/assets/svg"
 import Link from 'next/link'

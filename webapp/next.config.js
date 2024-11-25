@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+
+    // experimental: {
+    //     turbo: {
+    //         loaders: {
+    //             '.svg': [{ loader: '@svgr/webpack', options: { icon: true } }]
+    //         }
+    //     }
+    // },
     webpack(config) {
         config.module.rules.push({
             test: /\.svg$/,
