@@ -13,12 +13,12 @@ export interface ICooperationTypeProps {
 
 
 export const form_schema = z.object({
-  type: z.enum(["شراکت", "استخدام"]),
+  type: z.enum(["شراکت", "استخدام", "پرویلیج یا پزشک مهمان", "سایر"]),
 })
 
 export type TFormCooperationType = z.infer<typeof form_schema>;
 export interface ICooperationType extends IRegisterData {
-  type: "شراکت" | "استخدام"
+  type: "شراکت" | "استخدام" | "پرویلیج یا پزشک مهمان" | "سایر"
 }
 export default function CooperationType({
   onSubmit,
@@ -48,6 +48,8 @@ export default function CooperationType({
         >
           <option value={"شراکت"}>خرید سهام</option>
           <option value={"استخدام"}>استخدام</option>
+          <option value={"پرویلیج یا پزشک مهمان"}>پرویلیج یا پزشک مهمان</option>
+          <option value={"سایر"}>سایر</option>
         </select>
         {form.formState.errors.type && (
           <span className="text-red-500">

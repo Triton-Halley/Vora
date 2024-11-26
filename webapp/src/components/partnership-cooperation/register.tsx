@@ -30,7 +30,7 @@ export type TStep = {
 };
 
 export interface IRegisterData {
-  type: "شراکت" | "استخدام";
+  type: "شراکت" | "استخدام" | "پرویلیج یا پزشک مهمان" | "سایر";
   firstName: string;
   lastName: string;
   fatherName: string;
@@ -251,10 +251,8 @@ function reducerFunc(state: TRegister, action: TReducerAction): TRegister {
     case EActionType.INTRODUCE_RELATIONS:
       const relations_information_payload = action.payload as TFormRelationsInformation
       if (action.submit) {
-        action.submit({ application: state.data })
+        action.submit({ application: { ...state.data, relations: relations_information_payload } })
       }
-      // TODO
-      // send Data to server 
       return {
         ...state,
         state: { ...updateStepStateObj(state.state.current_step.uniqueId, state.state.steps) },
@@ -295,8 +293,8 @@ function updateStepStateObj(uniqueId: number, steps: TStep[]): {
     }),
     current_step: {
       uniqueId: nextUniqueId,
-      id: steps.find(step => step.uniqueId === nextUniqueId)!.id,
-      name: steps.find(step => step.uniqueId === nextUniqueId)!.name,
+      id: steps.find(step => step.uniqueId === nextUniqueId)?.id || "",
+      name: steps.find(step => step.uniqueId === nextUniqueId)?.name || "",
       status: "current"
     }
   }
@@ -514,7 +512,7 @@ export default function Register() {
           defaultValue={state.data}
         />;
       default:
-        throw new Error("wrong unique Id");
+        // throw new Error("wrong unique Id");
     }
   }, [create_pcr, state.data, state.state.current_step.uniqueId, step_back]);
 
