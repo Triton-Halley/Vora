@@ -5,29 +5,57 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { UserCircleIcon } from '@heroicons/react/24/solid';
 import { DatePicker } from "zaman";
-import { isValidIranianNationalCode, persianCharacterAllowed } from '@/components/util/helper-functions';
+import { isPersianCharactersOnly, isValidIranianNationalCode, persianCharacterAllowed } from '@/components/util/helper-functions';
 import { TGetAttachmentResponse } from '@/services/api/attachment-api';
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment';
 import { toast } from 'sonner';
 import Image from 'next/image';
 
 export const form_schema = z.object({
-    firstName: z.string().min(1, "فیلد نام ضروری است"),
-    lastName: z.string().min(1, "فیلد نام خانوادگی ضروری است"),
-    fatherName: z.string().min(1, "فیلد نام پدر ضروری است"),
+    firstName: z.string().min(1, "فیلد نام ضروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    lastName: z.string().min(1, "فیلد نام خانوادگی ضروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    fatherName: z.string().min(1, "فیلد نام پدر ضروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     nationalId: z.string().min(10, "کدملی وارد شده صحیح نیست").refine((data) => isValidIranianNationalCode(data), {
         message: "کدملی وارد شده صحیح نیست"
     }),
     birthdayDate: z.number({
         required_error: "فیلد تاریخ تولد ضروری هست"
     }).min(1),
-    birthLocation: z.string().min(1, "فیلد محل تولد ضروری هست"),
+    birthLocation: z.string().min(1, "فیلد محل تولد ضروری هست").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     gender: z.enum(["زن", "مرد"]),
     religion: z.enum(["اسلام", "زرتشتی", "کلیمی", "آشوری", "مسیحی", "یهودی", "سایر ادیان"]),
     nationality: z.enum(["ایرانی", "اتباع خارجی"]),
     phone: z.string().min(11,
         "فیلد شماره تلفن همراه 11 رقم است"
-    )
+    ).max(11, "فیلد شماره تلفن همراه 11 رقم است")
 })
 
 export type TFormIdentityProfile = z.infer<typeof form_schema>;
@@ -121,7 +149,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
             })
         }
     }, [avatarAttachment, delete_avatar, upload_avatar])
-
+    console.log("errors : ", errors)
     return (
         <form onSubmit={handleSubmit(onSubmitIdentityForm)} >
             <div className='grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1'>
@@ -137,7 +165,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 autoComplete="name"
                                 className="block flex-1 outline-none border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام"
-                                onInput={persianCharacterAllowed}
+                            // onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.firstName && (
@@ -159,7 +187,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 autoComplete="family-name"
                                 className="block flex-1 border-0 bg-transparent py-1.5 p-1 outline-none text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام خانوادگی"
-                                onInput={persianCharacterAllowed}
+                                // onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.lastName && (
@@ -180,7 +208,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 id="fatherName"
                                 className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="نام پدر"
-                                onInput={persianCharacterAllowed}
+                                // onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.fatherName && (
@@ -242,7 +270,7 @@ export default function IdentityProfile({ onSubmit, onStepBack, defaultValue }: 
                                 id="birthLocation"
                                 className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 placeholder="محل تولد"
-                                onInput={persianCharacterAllowed}
+                                // onInput={persianCharacterAllowed}
                             />
                         </div>
                         {errors.birthLocation && (

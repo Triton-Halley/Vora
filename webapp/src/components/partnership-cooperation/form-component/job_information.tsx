@@ -4,7 +4,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { DatePicker } from 'zaman';
 import { z } from 'zod'
 import { IRegisterData } from '../register';
-import { persianCharacterAllowed } from '@/components/util/helper-functions';
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IJobInformationProps {
     onSubmit: (data: TJobInformationForm) => void;
@@ -20,7 +20,14 @@ const form_schema = z.object({
     willing_to_work_at_two_places: z.boolean().optional(),
     retired_or_bought_out: z.boolean().optional(),
     military_person: z.boolean().optional(),
-    type_insurance: z.string().optional(),
+    type_insurance: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     total_year_of_insurance: z.coerce.string().optional(),
     has_insurance_history: z.boolean().optional(),
 })
@@ -208,7 +215,7 @@ export default function JobInformation({ onSubmit, onStepBack, defaultValue }: I
                                     <input
                                         {...register("type_insurance")}
                                         id="fatherName"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نوع بیمه"
                                     />
@@ -229,7 +236,7 @@ export default function JobInformation({ onSubmit, onStepBack, defaultValue }: I
                                     <input
                                         {...register("total_year_of_insurance")}
                                         id="total_year_of_insurance"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block outline-none flex-1 border-0 bg-transparent py-1.5 p-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="جمع سال های سابقه بیمه"
                                     />

@@ -3,7 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
-import { persianCharacterAllowed } from '@/components/util/helper-functions';
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IAppearanceProfileProps {
     onSubmit: (data: TFormAppearanceProfile) => void;
@@ -15,10 +15,38 @@ const form_schema = z.object({
     blood_type: z.enum(["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]),
     height: z.coerce.number(),
     weight: z.coerce.number(),
-    physical_status: z.string().optional(),
-    special_disease: z.string().optional(),
-    surgical_history: z.string().optional(),
-    medications: z.string().optional()
+    physical_status: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    special_disease: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    surgical_history: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    medications: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    })
 })
 
 export type TFormAppearanceProfile = z.infer<typeof form_schema>
@@ -132,7 +160,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("special_disease")}
                                     id="special_disease"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>
@@ -152,7 +180,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("surgical_history")}
                                     id="surgical_history"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>
@@ -172,7 +200,7 @@ export default function AppearanceProfile({ onSubmit, onStepBack, defaultValue }
                                 <input
                                     {...register("medications")}
                                     id="medications"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                 />
                             </div>

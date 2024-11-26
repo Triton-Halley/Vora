@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import React, { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { persianCharacterAllowed } from '../util/helper-functions'
+import { isPersianCharactersOnly } from '../util/helper-functions'
 import { useCreateFeedbackRequest } from '@/hooks/api-hooks/useFeedback'
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment'
 import { TGetAttachmentResponse } from '@/services/api/attachment-api'
@@ -12,11 +12,32 @@ import { toast } from 'sonner'
 import { Sent } from '@/assets/svg'
 
 const form_schema = z.object({
-    firstname: z.string().min(1, "فیلد نام ضرروری است"),
-    lastname: z.string().min(1, "فیلد نام خانوادگی ضرروری است"),
+    firstname: z.string().min(1, "فیلد نام ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    lastname: z.string().min(1, "فیلد نام خانوادگی ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     phone: z.coerce.string().min(1, "فیلد شماره تلفن ضرروری است"),
     email: z.string().optional(),
-    message: z.string().min(1, "فیلد پیام ضرروری است"),
+    message: z.string().min(1, "فیلد پیام ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
 })
 export type TFormRegisterFeedback = z.infer<typeof form_schema>
 
@@ -114,7 +135,7 @@ export default function RegisterFeedback() {
                                     <input
                                         {...register("firstname")}
                                         id="firstname"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 outline-none bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام"
                                     />
@@ -135,7 +156,7 @@ export default function RegisterFeedback() {
                                     <input
                                         {...register("lastname")}
                                         id="lastname"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block outline-none flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام خانوادگی"
                                     />
@@ -198,7 +219,7 @@ export default function RegisterFeedback() {
                                     <textarea
                                         {...register("message")}
                                         id="message"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 outline-none placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="پیام"
                                     />

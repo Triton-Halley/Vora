@@ -4,7 +4,7 @@ import React, { useCallback, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register'
-import { persianCharacterAllowed } from '@/components/util/helper-functions'
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions'
 
 
 export interface IJobRecordProps {
@@ -14,12 +14,40 @@ export interface IJobRecordProps {
 }
 
 const form_schema = z.object({
-    company_name: z.string().min(1, ""),
-    position: z.string().min(1, ""),
+    company_name: z.string().min(1, "").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    position: z.string().min(1, "").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     started_year: z.coerce.number(),
     ended_year: z.coerce.number(),
-    termination_reason: z.string().min(1, ""),
-    description: z.string().optional(),
+    termination_reason: z.string().min(1, "").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     noWorkExperience: z.boolean().default(false).optional()
 })
 
@@ -129,7 +157,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <input
                                     {...register("company_name")}
                                     id="company_name"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام شرکت / موسسه"
                                 />
@@ -150,7 +178,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <input
                                     {...register("position")}
                                     id="position"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="آخرین سمت"
                                 />
@@ -213,7 +241,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <input
                                     {...register("termination_reason")}
                                     id="termination_reason"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="علت قطع همکاری"
                                 />
@@ -234,7 +262,7 @@ export default function JobRecord({ onSubmit, onStepBack, defaultValue }: IJobRe
                                 <textarea
                                     {...register("description")}
                                     id="description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات"
                                 />

@@ -3,7 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
-import { persianCharacterAllowed } from '@/components/util/helper-functions';
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IRelationsInformationProps {
     onSubmit: (data: TFormRelationsInformation) => void;
@@ -12,17 +12,87 @@ export interface IRelationsInformationProps {
 }
 
 const form_schema = z.object({
-    relation_one_first_name: z.string().min(1, "فیلد نام ضرروری است"),
-    relation_one_last_name: z.string().min(1, "فیلد نام خانوادگی ضرروری است"),
-    relation_one_type_of_relation: z.string().min(1, "فیلد نسبت ضرروری است"),
-    relation_one_job: z.string().min(1, "فیلد شغل ضرروری است"),
-    relation_one_workspace_name: z.string().min(1, "فیلد نام محل کار ضرروری است"),
+    relation_one_first_name: z.string().min(1, "فیلد نام ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_one_last_name: z.string().min(1, "فیلد نام خانوادگی ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_one_type_of_relation: z.string().min(1, "فیلد نسبت ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_one_job: z.string().min(1, "فیلد شغل ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_one_workspace_name: z.string().min(1, "فیلد نام محل کار ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     relation_one_phone: z.coerce.string().min(11, "شماره تلفن وارد شده اشتباه است"),
-    relation_two_first_name: z.string().min(1, "فیلد نام ضرروری است"),
-    relation_two_last_name: z.string().min(1, "فیلد نام خانوادگی ضرروری است"),
-    relation_two_type_of_relation: z.string().min(1, "فیلد نسبت ضرروری است"),
-    relation_two_job: z.string().min(1, "فیلد شغل ضرروری است"),
-    relation_two_workspace_name: z.string().min(1, "فیلد نام محل کار ضرروری است"),
+    relation_two_first_name: z.string().min(1, "فیلد نام ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_two_last_name: z.string().min(1, "فیلد نام خانوادگی ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_two_type_of_relation: z.string().min(1, "فیلد نسبت ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_two_job: z.string().min(1, "فیلد شغل ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation_two_workspace_name: z.string().min(1, "فیلد نام محل کار ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     relation_two_phone: z.coerce.string().min(11, "شماره تلفن وارد شده اشتباه است"),
 })
 
@@ -50,7 +120,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_first_name")}
                                         id="relation_one_first_name"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام"
                                     />
@@ -71,7 +141,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_last_name")}
                                         id="relation_one_last_name"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام خانوادگی"
                                     />
@@ -92,7 +162,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_type_of_relation")}
                                         id="relation_one_type_of_relation"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نسبت"
                                     />
@@ -113,7 +183,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_job")}
                                         id="relation_one_job"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="شغل"
                                     />
@@ -134,7 +204,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_one_workspace_name")}
                                         id="relation_one_workspace_name"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام محل کار"
                                     />
@@ -181,7 +251,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_first_name")}
                                         id="relation_two_first_name"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام"
                                     />
@@ -202,7 +272,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_last_name")}
                                         id="relation_two_last_name"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام خانوادگی"
                                     />
@@ -223,7 +293,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_type_of_relation")}
                                         id="relation_two_type_of_relation"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نسبت"
                                     />
@@ -244,7 +314,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_job")}
                                         id="relation_two_job"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="شغل"
                                     />
@@ -265,7 +335,7 @@ export default function RelationsInformation({ onSubmit, onStepBack, defaultValu
                                     <input
                                         {...register("relation_two_workspace_name")}
                                         id="relation_two_workspace_name"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام محل کار"
                                     />

@@ -3,7 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
-import { persianCharacterAllowed } from '@/components/util/helper-functions';
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface IPersonalInformationProps {
     onSubmit: (data: TFormPersonalInformation) => void;
@@ -14,10 +14,31 @@ export interface IPersonalInformationProps {
 const form_schema = z.object({
     marital: z.object({
         status: z.enum(["مجرد", "متاهل", "متارکه", "فوت همسر"]),
-        partner_name: z.string().optional(),
+        partner_name: z.string().optional().superRefine((val, ctx) => {
+            if (val && !isPersianCharactersOnly(val)) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+                })
+            }
+        }),
         partner_education: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]).optional(),
-        partner_job: z.string().optional(),
-        partner_workspace: z.string().optional(),
+        partner_job: z.string().optional().superRefine((val, ctx) => {
+            if (val && !isPersianCharactersOnly(val)) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+                })
+            }
+        }),
+        partner_workspace: z.string().optional().superRefine((val, ctx) => {
+            if (val && !isPersianCharactersOnly(val)) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+                })
+            }
+        }),
         num_of_children: z.coerce.number().optional()
 
     }).superRefine((val, ctx) => {
@@ -57,14 +78,42 @@ const form_schema = z.object({
     }),
     militaryServiceStatus: z.enum(["کارت پایان خدمت", "در حال خدمت", "معافیت تحصیلی", "معافیت دائم", "انجام نشده"]),
     fatherEducation: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]),
-    fatherJob: z.string().min(1, "فیلد شغل مادر ضرروری است"),
+    fatherJob: z.string().min(1, "فیلد شغل پدر ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     motherEducation: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]),
-    motherJob: z.string().min(1, "فیلد شغل مادر ضرروری است"),
+    motherJob: z.string().min(1, "فیلد شغل مادر ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     residenceStatus: z.enum(["منزل شخصی", "منزل والدین", "منزل استیجاری", "سایر"]),
     cityOfResidence: z.enum(["تهران", "البرز", "سایر شهرستان های استان تهران", "خارج از تهران"]),
-    addressOfResidence: z.string().min(1, "فیلد آدرس محل سکونت ضرروری است"),
+    addressOfResidence: z.string().min(1, "فیلد آدرس محل سکونت ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     homeTel: z.coerce.number(),
-    durationAtCurrentResidence: z.string().min(1, "فیلد مدت زمان سکونت ضرروری است"),
+    durationAtCurrentResidence: z.string().min(1, "فیلد مدت زمان سکونت ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
 })
 export type TFormPersonalInformation = z.infer<typeof form_schema>
 export default function PersonalInformation({ onSubmit, onStepBack, defaultValue }: IPersonalInformationProps) {
@@ -113,7 +162,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
                                     <input
                                         {...register("marital.partner_name", { pattern: /^[\u0600-\u06FF\s]+$/ })}
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         id="marital.partner_name"
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="نام و نام خانوادگی همسر"
@@ -161,7 +210,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                     <input
                                         {...register("marital.partner_job")}
                                         id="marital.partner_job"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="شغل همسر"
                                     />
@@ -182,7 +231,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                     <input
                                         {...register("marital.partner_workspace")}
                                         id="marital.partner_workspace"
-                                        onInput={persianCharacterAllowed}
+                                        // onInput={persianCharacterAllowed}
                                         className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                         placeholder="محل کار همسر"
                                     />
@@ -284,7 +333,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("fatherJob")}
                                     id="fatherJob"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="شغل پدر"
                                 />
@@ -334,7 +383,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("motherJob")}
                                     id="motherJob"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="شغل مادر"
                                 />
@@ -407,7 +456,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("addressOfResidence")}
                                     id="addressOfResidence"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="آدرس محل سکونت"
                                 />
@@ -450,7 +499,7 @@ export default function PersonalInformation({ onSubmit, onStepBack, defaultValue
                                 <input
                                     {...register("durationAtCurrentResidence")}
                                     id="durationAtCurrentResidence"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="مدت زمان سکونت"
                                 />

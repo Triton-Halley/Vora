@@ -4,7 +4,7 @@ import React, { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register'
-import { persianCharacterAllowed } from '@/components/util/helper-functions'
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions'
 
 export interface ICoursesFormProps {
     onSubmit: (data: TFormCoursesForm[]) => void;
@@ -13,11 +13,39 @@ export interface ICoursesFormProps {
 }
 
 const form_schema = z.object({
-    course_title: z.string().min(1, "فیلد عنوان دوره ضرروری است"),
-    organization_name: z.string().min(1, "فیلد نام موسسه ضرروری است"),
+    course_title: z.string().min(1, "فیلد عنوان دوره ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    organization_name: z.string().min(1, "فیلد نام موسسه ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     year_of_course: z.coerce.string().min(1, "فیلد سال گذراندن دوره ضرروری است"),
-    duration_of_course: z.string().min(1, "فیلد مدت دوره ضرروری است"),
-    description: z.string().optional()
+    duration_of_course: z.string().min(1, "فیلد مدت دوره ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    })
 })
 export type TFormCoursesForm = z.infer<typeof form_schema>
 export default function CoursesForm({ onSubmit, onStepBack, defaultValue }: ICoursesFormProps) {
@@ -107,7 +135,7 @@ export default function CoursesForm({ onSubmit, onStepBack, defaultValue }: ICou
                                 <input
                                     {...register("course_title")}
                                     id="course_title"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="عنوان دوره"
                                 />
@@ -128,7 +156,7 @@ export default function CoursesForm({ onSubmit, onStepBack, defaultValue }: ICou
                                 <input
                                     {...register("organization_name")}
                                     id="organization_name"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام موسسه"
                                 />
@@ -170,7 +198,7 @@ export default function CoursesForm({ onSubmit, onStepBack, defaultValue }: ICou
                                 <input
                                     {...register("duration_of_course")}
                                     id="duration_of_course"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="مدت دوره"
                                 />
@@ -191,7 +219,7 @@ export default function CoursesForm({ onSubmit, onStepBack, defaultValue }: ICou
                                 <textarea
                                     {...register("description")}
                                     id="description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات"
                                 />

@@ -8,7 +8,7 @@ import { IRegisterData } from '../register'
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment'
 import { TGetAttachmentResponse } from '@/services/api/attachment-api'
 import { toast } from 'sonner'
-import { persianCharacterAllowed } from '@/components/util/helper-functions'
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions'
 
 export interface IRequestedJobProps {
     onSubmit: (data: TFormRequestedJob[]) => void;
@@ -41,11 +41,25 @@ const form_schema = z.object({
         "سرپرستار", "سوپروایزر", "کارشناس اتاق عمل", "کارشناس بیهوشی", "کارشناس پرستاری", "کارشناس مامایی", "کمک بهیار"], {
         message: "یک مورد را انتخاب کنید"
     }),
-    description: z.string().optional(),
+    description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     job_type: z.enum(["تمام وقت", "پاره وقت"], {
         message: "یک مورد را انتخاب کنید"
     }),
-    requested_salary: z.string().optional(),
+    requested_salary: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
 
     plan_end: z.object({
         hasPlanEnd: z.boolean(),
@@ -260,7 +274,7 @@ export default function RequestedJob({ onSubmit, onStepBack, defaultValue }: IRe
                                 <textarea
                                     {...register("description")}
                                     id="description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات شغل درخواستی"
                                 />

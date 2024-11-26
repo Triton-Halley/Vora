@@ -4,7 +4,7 @@ import React, { use, useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register'
-import { persianCharacterAllowed } from '@/components/util/helper-functions'
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions'
 
 export interface IRefererPersonProps {
     onSubmit: (data: TFormRefererPerson[]) => void;
@@ -13,13 +13,55 @@ export interface IRefererPersonProps {
 }
 
 const form_schema = z.object({
-    first_name: z.string(),
-    last_name: z.string(),
-    relation: z.string(),
-    duration_of_acquaintance: z.string(),
+    first_name: z.string().superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    last_name: z.string().superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    relation: z.string().superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    duration_of_acquaintance: z.string().superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     type_of_acquaintance: z.enum(["مستقیم", "با واسطه"]),
-    job: z.string(),
-    workplace_name: z.string(),
+    job: z.string().superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    workplace_name: z.string().superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     tel: z.coerce.number()
 })
 
@@ -121,7 +163,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("first_name")}
                                     id="first_name"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام"
                                 />
@@ -142,7 +184,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("last_name")}
                                     id="last_name"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام خانوادگی"
                                 />
@@ -163,7 +205,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("relation")}
                                     id="relation"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نسبت"
                                 />
@@ -183,7 +225,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                             <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600 sm:max-w-md">
                                 <input
                                     {...register("duration_of_acquaintance")}
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     id="duration_of_acquaintance"
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="مدت زمان آشنایی"
@@ -230,7 +272,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("job")}
                                     id="job"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="شغل"
                                 />
@@ -251,7 +293,7 @@ export default function RefererPerson({ onSubmit, onStepBack, defaultValue }: IR
                                 <input
                                     {...register("workplace_name")}
                                     id="workplace_name"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="نام محل کار"
                                 />

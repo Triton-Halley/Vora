@@ -12,3 +12,9 @@ export function persianCharacterAllowed(e: FormEvent<HTMLInputElement | HTMLText
     // Only allow Persian characters and spaces
     inputElement.value = inputElement.value.replace(/[^\u0600-\u06FF\u0660-\u0669\u06F0-\u06F9\s0-9.]/g, '');
 }
+
+export function isPersianCharactersOnly(input: string): boolean {
+    // Check if the input contains only Persian characters, numbers, and spaces
+    const persianRegex = /^[\u0600-\u06FF\u0660-\u0669\u06F0-\u06F9\s0-9.]*$/;
+    return persianRegex.test(input);
+}

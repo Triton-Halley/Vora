@@ -7,7 +7,7 @@ import { TrashIcon } from "@heroicons/react/24/outline"
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachment';
 import { TGetAttachmentResponse } from '@/services/api/attachment-api';
 import { toast } from 'sonner';
-import { persianCharacterAllowed } from '@/components/util/helper-functions';
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions';
 export interface IEducationProfileProps {
     onSubmit: (data: TFormEducationProfile[]) => void;
     onStepBack: () => void;
@@ -17,11 +17,25 @@ export interface IEducationProfileProps {
 export const form_schema = z.object({
     degree: z.enum(["زیر دیپلم", "دیپلم", "دانشجو", "کاردانی", "کارشناسی", "کارشناسی ارشد", "دکتر"]),
     field: z.string().min(1, "فیلد رشته تحصیلی ضرروری است"),
-    university: z.string().min(1, "فیلد دانشگاه/موسسه ضرروری است"),
+    university: z.string().min(1, "فیلد دانشگاه/موسسه ضرروری است").superRefine((val, ctx) => {
+        if (!isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     startedYear: z.coerce.string().min(1, "فیلد سال شروع ضرروری است"),
     endYear: z.coerce.string().min(1, "فیلد سال پایان ضرروری است"),
     grade: z.coerce.string().min(1, "فیلد معدل ضرروری است"),
-    description: z.string().optional(),
+    description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     certificate: z.instanceof(Object).optional()
 
 })
@@ -187,7 +201,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                 <input
                                     {...register("field")}
                                     id="field"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="رشته تحصیلی"
                                 />
@@ -208,7 +222,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                 <input
                                     {...register("university")}
                                     id="university"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="دانشگاه/موسسه"
                                 />
@@ -295,7 +309,7 @@ export default function EducationProfile({ onSubmit, onStepBack, defaultValue }:
                                 <input
                                     {...register("description")}
                                     id="description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات"
                                 />

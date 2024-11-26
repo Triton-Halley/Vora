@@ -3,7 +3,7 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { IRegisterData } from '../register';
-import { persianCharacterAllowed } from '@/components/util/helper-functions';
+import { isPersianCharactersOnly, persianCharacterAllowed } from '@/components/util/helper-functions';
 
 export interface ISkillFormProps {
     onSubmit: (data: TFormSkillsForm) => void;
@@ -36,19 +36,61 @@ const form_schema = z.object({
     his_software_skill: z.enum(["عدم آشنایی", "ضعیف", "متوسط", "خوب", "خیلی خوب", "عالی"], {
         message: "یک مورد را انتخاب کنید"
     }),
-    other_computer_skills: z.string().optional(),
+    other_computer_skills: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     english_skill: z.enum(["عدم آشنایی", "ضعیف", "متوسط", "خوب", "خیلی خوب", "عالی"], {
         message: "یک مورد را انتخاب کنید"
     }),
-    english_skill_description: z.string().optional(),
+    english_skill_description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
     english_certificate: z.enum(["", "IELTS", "TOFEL", "TOLIMO", "MCHE"]).optional(),
     arabic_skill: z.enum(["عدم آشنایی", "ضعیف", "متوسط", "خوب", "خیلی خوب", "عالی"], {
         message: "یک مورد را انتخاب کنید"
     }),
-    arabic_skill_description: z.string().optional(),
-    other_language_description: z.string().optional(),
-    dialects_accents_description: z.string().optional(),
-    other_skills: z.string().optional(),
+    arabic_skill_description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    other_language_description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    dialects_accents_description: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
+    other_skills: z.string().optional().superRefine((val, ctx) => {
+        if (val && !isPersianCharactersOnly(val)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "لطفا اطلاعات خود را به زبان فارسی وارد کنید",
+            })
+        }
+    }),
 })
 
 export type TFormSkillsForm = z.infer<typeof form_schema>
@@ -265,7 +307,7 @@ export default function SkillsForm({ onSubmit, onStepBack, defaultValue }: ISkil
                                 <textarea
                                     {...register("other_computer_skills")}
                                     id="other_computer_skills"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 outline-none bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="سایر با ذکر توضیحات در مورد میزان تسلط"
                                 />
@@ -310,7 +352,7 @@ export default function SkillsForm({ onSubmit, onStepBack, defaultValue }: ISkil
                                 <textarea
                                     {...register("english_skill_description")}
                                     id="english_skill_description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 outline-none bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات"
                                 />
@@ -383,7 +425,7 @@ export default function SkillsForm({ onSubmit, onStepBack, defaultValue }: ISkil
                                 <textarea
                                     {...register("arabic_skill_description")}
                                     id="arabic_skill_description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 outline-none bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="توضیحات"
                                 />
@@ -404,7 +446,7 @@ export default function SkillsForm({ onSubmit, onStepBack, defaultValue }: ISkil
                                 <textarea
                                     {...register("other_language_description")}
                                     id="other_language_description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 outline-none bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="سایر زبان ها توضیحات در مورد میزان تسلط"
                                 />
@@ -425,7 +467,7 @@ export default function SkillsForm({ onSubmit, onStepBack, defaultValue }: ISkil
                                 <textarea
                                     {...register("dialects_accents_description")}
                                     id="dialects_accents_description"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 outline-none bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="آشنایی با گویش ها و لهجه های کشور توضیحات در مورد میزان تسلط"
                                 />
@@ -446,7 +488,7 @@ export default function SkillsForm({ onSubmit, onStepBack, defaultValue }: ISkil
                                 <textarea
                                     {...register("other_skills")}
                                     id="other_skills"
-                                    onInput={persianCharacterAllowed}
+                                    // onInput={persianCharacterAllowed}
                                     className="block flex-1 border-0 outline-none bg-transparent py-1.5 pr-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                                     placeholder="سایر مهارت ها (اعم از ورزشی، هنری، فرهنگی، اجتماعی و ...)"
                                 />
