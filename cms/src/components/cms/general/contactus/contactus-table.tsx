@@ -61,7 +61,7 @@ export default function ContactusTable({ data }: IContactusTableProps) {
                             <TableCell className='text-ellipsis text-nowrap overflow-hidden max-w-xs'>{contactus.message}</TableCell>
                             <TableCell>{new Date(contactus.updated_date).toISOString()}</TableCell>
                             <TableCell>{new Date(contactus.created_date).toISOString()}</TableCell>
-                            <TableCell className='text-center'><Link href={`${dashboardPagesURL.contactUs}/${contactus.id}`}><IoMdEye />    </Link></TableCell>
+                            <TableCell className='text-center '><div className='bg-slate-900 p-1 rounded-md'><Link href={`${dashboardPagesURL.contactUs}/${contactus.id}`}><IoMdEye className="text-white bg-slate-900  w-6 h-6 " />    </Link></div></TableCell>
                             <TableCell className='text-xl'>
                                 <Popover open={deletePopoverOpen.row_id === contactus.id && deletePopoverOpen.isOpen}>
                                     <PopoverTrigger asChild>

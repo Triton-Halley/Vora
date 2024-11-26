@@ -39,7 +39,8 @@ export default {
         },
         "article": {
             "header": {
-                "articles": "مقالات"
+                "articles": "مقالات",
+                newArticle: "ایجاد مقاله"
             },
             "filterButton": {
                 "search": {

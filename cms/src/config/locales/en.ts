@@ -43,7 +43,7 @@ export default {
         article: {
             header: {
                 articles: "Articles",
-
+                newArticle:"New Article"
             },
             filterButton: {
                 search: {
