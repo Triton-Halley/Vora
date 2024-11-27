@@ -24,12 +24,12 @@ export default function TableFilter() {
             <div>
                 <Select>
                     <SelectTrigger >
-                        <SelectValue placeholder="Article Status" />
+                        <SelectValue placeholder={scopeT("article.table.header.status")} />
                     </SelectTrigger>
                     <SelectContent className='bg-white'>
-                        <SelectItem value="publish">Publish</SelectItem>
-                        <SelectItem value="draft">Draft</SelectItem>
-                        <SelectItem value="review">Review</SelectItem>
+                        <SelectItem value="publish">{scopeT("article.edit.form.articleStatus.publish")}</SelectItem>
+                        <SelectItem value="draft">{scopeT("article.edit.form.articleStatus.draft")}</SelectItem>
+                        <SelectItem value="review">{scopeT("article.edit.form.articleStatus.review")}</SelectItem>
                     </SelectContent>
                 </Select>
             </div>

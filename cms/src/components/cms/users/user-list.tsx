@@ -12,7 +12,7 @@ export default function UserList() {
             {/* Table Buttons  */}
             <div className='flex items-center justify-between'>
                 <UserTableFilter />
-                <Link href={"/dashboard/users/new"} target='_blank' className='bg-slate-900 text-slate-50 shadow hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-50/90 p-2 rounded-md'>${scopeT("header.newUser")}</Link>
+                <Link href={"/dashboard/users/new"} target='_blank' className='bg-slate-900 text-slate-50 shadow hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-50/90 p-2 rounded-md'>{scopeT("header.newUser")}</Link>
             </div>
             <UserTable />
         </div>

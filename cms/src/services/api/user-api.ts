@@ -53,7 +53,7 @@ export async function sign_in({ credentials }: { credentials: TSigninRequest }) 
 
 
 export async function sign_up({ new_user }: { new_user: TSignupRequest }) {
-    const url = `${API_DOMAIN}${API_FOLDER} / ${apiNamespace.staff} / auth / signup`;
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/auth/signup`;
     return await apiCall(url, {
         method: "POST",
         data: new_user
