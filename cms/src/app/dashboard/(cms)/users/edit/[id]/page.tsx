@@ -8,10 +8,7 @@ import React from 'react'
 
 export default function EditUserPage({ params }: { params: { id: string } }) {
     const id = params.id;
-    if (!id || isNaN(+id)) {
-        return notFound();
-    }
-    const { data: user, isFetching: isFetchingUser } = useGetUserByIdQuery({ user_id: +id });
+    const { data: user, isFetching: isFetchingUser } = useGetUserByIdQuery({ user_id: id });
     return (
         <div>
 

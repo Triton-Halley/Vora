@@ -16,7 +16,7 @@ export function useGetAllUsersQuery({
 export function useGetUserByIdQuery({
     user_id
 }: {
-    user_id: number
+    user_id: string
 }) {
     return useQuery({
         queryKey: ["get-user-by-id"],

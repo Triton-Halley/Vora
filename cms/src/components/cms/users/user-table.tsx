@@ -22,6 +22,7 @@ import { Loading } from '@/components/ui/loading';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { toast } from 'sonner';
+import { dashboardPagesURL } from '@/config/application';
 
 
 export default function UserTable() {
@@ -42,15 +43,14 @@ export default function UserTable() {
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>{scopeT("user.table.header.id")}</TableHead>
-                        <TableHead>{scopeT("user.table.header.name")}</TableHead>
-                        <TableHead>{scopeT("user.table.header.email")}</TableHead>
-                        <TableHead>{scopeT("user.table.header.role")}</TableHead>
-                        <TableHead>{scopeT("user.table.header.status")}</TableHead>
-                        <TableHead>{scopeT("user.table.header.lastUpdate")}</TableHead>
-                        <TableHead>{scopeT("user.table.header.dateCreated")}</TableHead>
-                        <TableHead align='center'><FiEdit className='text-2xl text-blue-500' /></TableHead>
-                        <TableHead align='center'><AiFillDelete className='text-red-500 text-2xl' /></TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("user.table.header.name")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("user.table.header.email")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("user.table.header.role")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("user.table.header.status")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("user.table.header.lastUpdate")}</TableHead>
+                        <TableHead align='center' className='text-center'>{scopeT("user.table.header.dateCreated")}</TableHead>
+                        <TableHead align='center' className='text-center'><FiEdit className='text-2xl text-blue-500' /></TableHead>
+                        <TableHead align='center' className='text-center'><AiFillDelete className='text-red-500 text-2xl' /></TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -59,14 +59,13 @@ export default function UserTable() {
                     </TableRow>}
                     {users && users.data.map((user, index) => {
                         return <TableRow key={`user-row-${index}-${user.id}`}>
-                            <TableCell>{user.id}</TableCell>
-                            <TableCell>{user.name}</TableCell>
-                            <TableCell>{user.email}</TableCell>
-                            <TableCell>{user.role}</TableCell>
-                            <TableCell>{user.status === 1 ? scopeT("general.active") : scopeT("general.inActive")}</TableCell>
-                            <TableCell>{new Date(user.update_date).toISOString()}</TableCell>
-                            <TableCell>{new Date(user.created_date).toISOString()}</TableCell>
-                            <TableCell className='text-center'><Link href={`/users/edit/${user.id}`} target='_blank' className='text-lg'><FiEdit2 /></Link></TableCell>
+                            <TableCell align='center' className='text-center'>{user.name}</TableCell>
+                            <TableCell align='center' className='text-center'>{user.email}</TableCell>
+                            <TableCell align='center' className='text-center'>{user.role}</TableCell>
+                            <TableCell align='center' className='text-center'>{user.status === 1 ? scopeT("general.active") : scopeT("general.inActive")}</TableCell>
+                            <TableCell align='center' className='text-center'>{new Date(user.update_date).toISOString()}</TableCell>
+                            <TableCell align='center' className='text-center'>{new Date(user.created_date).toISOString()}</TableCell>
+                            <TableCell className='text-center'><Link href={`${dashboardPagesURL.users}/edit/${user.id}`} target='_blank' className='text-lg'><FiEdit2 /></Link></TableCell>
                             <TableCell align='center'>
                                 <Popover open={deletePopoverOpen.row_id === user.id && deletePopoverOpen.isOpen}>
                                     <PopoverTrigger asChild>

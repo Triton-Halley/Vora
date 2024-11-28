@@ -30,6 +30,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useSignupUserMutation, useUpdateUserMutation } from '@/hooks/api-hooks/useUsers';
 import { toast } from 'sonner';
 import { TUserResponse } from '@/services/api/user-api';
+import { dashboardPagesURL } from '@/config/application';
 
 const formSchema = z.object({
     name: z.string(),
@@ -77,7 +78,7 @@ export default function UserForm({ userData }: { userData?: TUserResponse }) {
                     {
                         onSuccess() {
                             toast.success(scopeT("messages.user_successfully_updated"))
-                            router.push("/users");
+                            router.push(dashboardPagesURL.users);
                         },
                         onError(error) {
                             toast.error(error.message)
@@ -89,14 +90,14 @@ export default function UserForm({ userData }: { userData?: TUserResponse }) {
                 await create_user({
                     new_user: {
                         ...values,
-                        password: values.status,
+                        password: values.password,
                         status: +values.status
                     }
                 },
                     {
                         onSuccess() {
                             toast.success(scopeT("messages.user_successfully_created"))
-                            router.push("/users");
+                            router.push(dashboardPagesURL.users);
                         },
                         onError(error) {
                             toast.error(error.message)

@@ -69,10 +69,10 @@ export async function get_all_users({ page }: { page: number }): Promise<TPageab
     });
 }
 
-export async function get_one_user({ user_id }: { user_id: number }) {
+export async function get_one_user({ user_id }: { user_id: string }) {
     const query_string = new URLSearchParams();
-    if (user_id) query_string.append("user_id", user_id.toString());
-    const url = `${API_DOMAIN}${API_FOLDER} / ${apiNamespace.staff} / users / get - one ? ${query_string.toString()}`;
+    if (user_id) query_string.append("user_id", user_id);
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/users/get-one?${query_string.toString()}`;
     return await apiCall<TUserResponse>(url, {
         method: "GET"
     });
@@ -81,7 +81,7 @@ export async function get_one_user({ user_id }: { user_id: number }) {
 export async function update_user({ user_id, user }: { user_id: number, user: TUpdateUserRequest }): Promise<TUserResponse> {
     const query_string = new URLSearchParams();
     if (user_id) query_string.append("user_id", user_id.toString());
-    const url = `${API_DOMAIN}${API_FOLDER} / ${apiNamespace.staff} / users / update ? ${query_string.toString()}`;
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/users/update?${query_string.toString()}`;
     return await apiCall<TUserResponse>(url, {
         method: "Put",
         data: user
@@ -91,7 +91,7 @@ export async function update_user({ user_id, user }: { user_id: number, user: TU
 export async function move_user_to_trash({ user_id }: { user_id: number }) {
     const query_string = new URLSearchParams();
     if (user_id) query_string.append("user_id", user_id.toString());
-    const url = `${API_DOMAIN}${API_FOLDER} / ${apiNamespace.staff} / users / move - to - trash ? ${query_string.toString()}`;
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/users/move-to-trash?${query_string.toString()}`;
     return await apiCall(url, {
         method: "PUT"
     })
@@ -100,7 +100,7 @@ export async function move_user_to_trash({ user_id }: { user_id: number }) {
 export async function restore_user_from_trash({ user_id }: { user_id: number }) {
     const query_string = new URLSearchParams();
     if (user_id) query_string.append("user_id", user_id.toString());
-    const url = `${API_DOMAIN}${API_FOLDER} / ${apiNamespace.staff} / users / restore - from - trash ? ${query_string.toString()}`;
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/users/restore-from-trash?${query_string.toString()}`;
     return await apiCall(url, {
         method: "PUT"
     })
@@ -109,7 +109,7 @@ export async function restore_user_from_trash({ user_id }: { user_id: number }) 
 export async function delete_user({ user_id }: { user_id: number }) {
     const query_string = new URLSearchParams();
     if (user_id) query_string.append("user_id", user_id.toString());
-    const url = `${API_DOMAIN}${API_FOLDER} / ${apiNamespace.staff} / users / delete? ${query_string.toString()}`;
+    const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/users/delete?${query_string.toString()}`;
     return await apiCall<void>(url, {
         method: "DELETE"
     })
