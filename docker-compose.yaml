@@ -46,61 +46,64 @@ services:
       - ./apache/uploads/:/usr/local/apache2/htdocs/
     
 # web-app
-  webapp:
-    container_name: almahdi-web-app
-    build: 
-      context: ./webapp
-    ports:
-      - 8005:3000
-    networks:
-      - almahdi-application-networks
-    depends_on:
-      - backend
-    restart: always
+  # webapp:
+  #   container_name: almahdi-web-app
+  #   build: 
+  #     context: ./webapp
+  #   ports:
+  #     - 8005:3000
+  #   networks:
+  #     - almahdi-application-networks
+  #   depends_on:
+  #     - backend
+  #   restart: always
 #BACKEND
-  backend:
-    container_name: almahdi-backend
-    build: 
-      context: "./backend"
-    environment:
-      - BACKEND_SERVICE_PORT=8080
-      - APPLICATION_NAME=triton_cms_backend
-      - DATABASE_HOST=db
-      - DATABASE_PORT=8003
-      - DATABASE_NAME=almahdi-database
-      - DATABASE_SCHEMA=cms
-      - DATABASE_PASSWORD=nT7xxSnzmQ&2WGg
-      - DATABASE_USERNAME=tritondata
-      - CMS_WEB_APP_URL =https://cms.gharin.co
-      - CLIENT_WEB_APP_URL=https://almahdi.gharin.co
-      - REDIS_HOST=redisserver
-      - REDIS_PORT=8004
-      - REDIS_PASSWORD=t2uX&9PBLCK3g3c
-      - ATTACHMENT_SERVER_STORAGE_PATH=/var/uploads/
-      - STATIC_FILE_STORAGE_WEBSERVER_URL=https://static.almahdi.gharin.co
-    ports:
-      - 8006:8080
-    networks:
-      - backend-database
-      - almahdi-application-networks
-      - backend-redis
-    depends_on:
-      - db
-      - redisserver
-      - webserver
-    restart: always
+  # backend:
+  #   container_name: almahdi-backend
+  #   build: 
+  #     context: "./backend"
+  #   environment:
+  #     - BACKEND_SERVICE_PORT=8080
+  #     - APPLICATION_NAME=triton_cms_backend
+  #     - DATABASE_HOST=db
+  #     - DATABASE_PORT=8003
+  #     - DATABASE_NAME=almahdi-database
+  #     - DATABASE_SCHEMA=cms
+  #     - DATABASE_PASSWORD=nT7xxSnzmQ&2WGg
+  #     - DATABASE_USERNAME=tritondata
+  #     - CMS_WEB_APP_URL =https://cms.gharin.co
+  #     - CLIENT_WEB_APP_URL=https://almahdi.gharin.co
+  #     - REDIS_HOST=redisserver
+  #     - REDIS_PORT=8004
+  #     - REDIS_PASSWORD=t2uX&9PBLCK3g3c
+  #     - ATTACHMENT_SERVER_STORAGE_PATH=/var/uploads/
+  #     - STATIC_FILE_STORAGE_WEBSERVER_URL=https://static.almahdi.gharin.co
+  #     - MAIL_SERVER_USERNAME=triton.halley@gmail.com
+  #     - MAIL_SERVER_PASSWORD=xejcjaoeoofjqjcf
+  
+  #   ports:
+  #     - 8006:8080
+  #   networks:
+  #     - backend-database
+  #     - almahdi-application-networks
+  #     - backend-redis
+  #   depends_on:
+  #     - db
+  #     - redisserver
+  #     - webserver
+  #   restart: always
 
 #cms-web-app
-  cms-web-app:
-    container_name: triton-cms-webapp
-    build: "./Frontend/ict-dashboard/"
-    ports:
-      - 8007:3000
-    networks:
-      - almahdi-application-networks
-    depends_on:
-      - backend
-    restart: always
+  # cms-web-app:
+  #   container_name: triton-cms-webapp
+  #   build: "./Frontend/ict-dashboard/"
+  #   ports:
+  #     - 8007:3000
+  #   networks:
+  #     - almahdi-application-networks
+  #   depends_on:
+  #     - backend
+  #   restart: always
 
 volumes:
   db-data:
@@ -108,4 +111,4 @@ volumes:
 networks:
   backend-database:
   backend-redis:
-  almahdi-application-networks:
+  # almahdi-application-networks:
