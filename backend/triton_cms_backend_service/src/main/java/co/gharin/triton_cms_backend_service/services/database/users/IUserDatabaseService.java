@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface IUserDatabaseService {
 
@@ -19,14 +20,14 @@ public interface IUserDatabaseService {
 
     Page<User> getUserPerPage(Optional<Integer> page);
 
-    User getUserById(int user_id);
+    User getUserById(UUID user_id);
 
-    User updateUser(int user_id, UpdateUserRequest updateUserRequest);
+    User updateUser(UUID user_id, UpdateUserRequest updateUserRequest);
 
-    void updatePassword(int user_id , String newPassword);
-    void deleteUser(int user_id);
+    void updatePassword(UUID user_id , String newPassword);
+    void deleteUser(UUID user_id);
 
-    void moveUserToTrash(int user_id);
+    void moveUserToTrash(UUID user_id);
 
-    void restoreUserFromTrash(int user_id);
+    void restoreUserFromTrash(UUID user_id);
 }

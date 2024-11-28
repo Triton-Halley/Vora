@@ -5,6 +5,7 @@ import co.gharin.triton_cms_backend_service.entities.Contactus;
 import org.springframework.data.domain.Page;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public interface IContactusDatabaseService {
 
@@ -12,12 +13,12 @@ public interface IContactusDatabaseService {
 
     Contactus createContactusFormMessage(PostContactUsMessageRequest contactus_data);
 
-    void moveContactusToTrash(String contactus_id);
+    void moveContactusToTrash(UUID contactus_id);
 
-    void restoreContactusFromTrash(String contactus_id);
+    void restoreContactusFromTrash(UUID contactus_id);
 
-    void deleteContactus(String contactus_id);
+    void deleteContactus(UUID contactus_id);
 
-    Contactus getContactusByIdNotDeleted(String id);
+    Contactus getContactusByIdNotDeleted(UUID id);
 
 }

@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface IFaqDatabaseService {
     Faq createFaq(CreateFaqRequest createFaqRequest);
@@ -14,13 +15,13 @@ public interface IFaqDatabaseService {
     Page<Faq> getFaqPerPages(Optional<Integer> page);
     List<Faq> getFaqs();
 
-    Faq getFaqById(int faq_id);
+    Faq getFaqById(UUID faq_id);
 
-    Faq updateFaq(int faq_id , UpdateFaqRequest faqRequest);
+    Faq updateFaq(UUID faq_id , UpdateFaqRequest faqRequest);
 
-    Faq moveFaqToTrash(int faq_id);
+    Faq moveFaqToTrash(UUID faq_id);
 
-    Faq restoreFaqFromTrash(int faq_id);
+    Faq restoreFaqFromTrash(UUID faq_id);
 
-    void deleteFaq(int faq_id);
+    void deleteFaq(UUID faq_id);
 }

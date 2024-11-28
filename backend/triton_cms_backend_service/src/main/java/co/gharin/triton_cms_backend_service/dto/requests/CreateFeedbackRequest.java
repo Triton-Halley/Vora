@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -29,7 +31,7 @@ public class CreateFeedbackRequest {
     @NotBlank(message = "message field required")
     private String message;
 
-    private int attachment_id;
+    private UUID attachment_id;
 
 
 }

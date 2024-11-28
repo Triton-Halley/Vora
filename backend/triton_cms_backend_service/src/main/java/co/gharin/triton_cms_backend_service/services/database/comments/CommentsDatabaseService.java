@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class CommentsDatabaseService implements ICommentsDatabaseService{
@@ -29,7 +30,7 @@ public class CommentsDatabaseService implements ICommentsDatabaseService{
     @Override
     public Comment createComment(CreateCommentRequest createCommentRequest) {
         var article = articleDBService.getArticleById(createCommentRequest.getArticle_id());
-        var newComment = new Comment(0,createCommentRequest.getUsername(), createCommentRequest.getEmail(),
+        var newComment = new Comment(UUID.randomUUID(),createCommentRequest.getUsername(), createCommentRequest.getEmail(),
                 createCommentRequest.getComment() ,0 ,new Date().getTime(),new Date().getTime(),article,0);
         return commentRepository.save(newComment);
     }
@@ -50,23 +51,23 @@ public class CommentsDatabaseService implements ICommentsDatabaseService{
     }
 
     @Override
-    public Page<Comment> getPublishCommentsPerPageByArticleId(int article_id, Optional<Integer> page) {
+    public Page<Comment> getPublishCommentsPerPageByArticleId(UUID article_id, Optional<Integer> page) {
         return commentRepository.findAllPublishCommentAndNotDeletedAndArticleId(
                 PageRequest.of(page.orElse(0),8) , article_id);
     }
 
     @Override
-    public Comment getCommentByIdNotDeleted(int comment_id) {
+    public Comment getCommentByIdNotDeleted(UUID comment_id) {
         return commentRepository.findByIdAndNotDeleted(comment_id).orElseThrow();
     }
 
     @Override
-    public Comment getCommentByIdDeleted(int comment_id) {
+    public Comment getCommentByIdDeleted(UUID comment_id) {
         return commentRepository.findByIdAndDeleted(comment_id).orElseThrow();
     }
 
     @Override
-    public Comment updateComment(int comment_id,UpdateCommentRequest updateCommentRequest) {
+    public Comment updateComment(UUID comment_id,UpdateCommentRequest updateCommentRequest) {
         var old_comment = commentRepository.findByIdAndNotDeleted(comment_id).orElseThrow();
         if(updateCommentRequest.getStatus() != null){
             old_comment.setStatus(updateCommentRequest.getStatus());
@@ -76,7 +77,7 @@ public class CommentsDatabaseService implements ICommentsDatabaseService{
     }
 
     @Override
-    public Comment moveCommentToTrash(int comment_id) {
+    public Comment moveCommentToTrash(UUID comment_id) {
         var old_comment = commentRepository.findByIdAndNotDeleted(comment_id).orElseThrow();
         old_comment.setDeleted(1);
         old_comment.setUpdate_date(new Date().getTime());
@@ -84,7 +85,7 @@ public class CommentsDatabaseService implements ICommentsDatabaseService{
     }
 
     @Override
-    public Comment restoreCommentFromTrash(int comment_id) {
+    public Comment restoreCommentFromTrash(UUID comment_id) {
         var old_comment = commentRepository.findByIdAndDeleted(comment_id).orElseThrow();
         old_comment.setDeleted(0);
         old_comment.setUpdate_date(new Date().getTime());
@@ -92,7 +93,7 @@ public class CommentsDatabaseService implements ICommentsDatabaseService{
     }
 
     @Override
-    public void deleteComment(int comment_id) {
+    public void deleteComment(UUID comment_id) {
         var old_comment = commentRepository.findByIdAndDeleted(comment_id).orElseThrow();
         commentRepository.delete(old_comment);
     }

@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface IArticleDBService {
 
@@ -21,19 +22,19 @@ public interface IArticleDBService {
 
     Page<Article> getArticlesPerPageByCategory(Optional<Integer> page , String category_name ,Optional<Integer> length);
 
-    Article getArticleByIdAndCategory(int article_id , String category_name);
+    Article getArticleByIdAndCategory(UUID article_id , String category_name);
 
     List<Article> getLatestPublishedArticles(Optional<Integer> length);
 
     Integer getCountOfArticleByCategory(String category_name);
 
-    Article getArticleById(int article_id);
+    Article getArticleById(UUID article_id);
 
-    Article updateArticle(int article_id , UpdateArticleRequest articleRequest, HttpServletRequest request);
+    Article updateArticle(UUID article_id , UpdateArticleRequest articleRequest, HttpServletRequest request);
 
-    void moveArticleToTrash(int article_id);
+    void moveArticleToTrash(UUID article_id);
 
-    void restoreArticleFromTrash(int article_id);
+    void restoreArticleFromTrash(UUID article_id);
 
-    void deleteArticle(int article_id);
+    void deleteArticle(UUID article_id);
 }

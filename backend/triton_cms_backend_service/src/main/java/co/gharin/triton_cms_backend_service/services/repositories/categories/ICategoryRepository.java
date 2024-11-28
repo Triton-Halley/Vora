@@ -8,8 +8,9 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-public interface ICategoryRepository extends JpaRepository<Category,Integer> {
+public interface ICategoryRepository extends JpaRepository<Category, UUID> {
 
 
     @Query("select c from Category c  where c.deleted != 1")
@@ -18,11 +19,11 @@ public interface ICategoryRepository extends JpaRepository<Category,Integer> {
     @Query("select c from Category c  where c.deleted != 1")
     List<Category> findAllNotDeleted();
 
-    @Query("select c from Category c where c.deleted!=1 and c.id =:integer")
-    Optional<Category> findByIdNotDeleted(Integer integer);
+    @Query("select c from Category c where c.deleted!=1 and c.id =:id")
+    Optional<Category> findByIdNotDeleted(UUID id);
 
-    @Query("select c from Category c where  c.id =:integer and c.deleted =1")
-    Optional<Category> findByIdAndDeleted(Integer integer);
+    @Query("select c from Category c where  c.id =:id and c.deleted =1")
+    Optional<Category> findByIdAndDeleted(UUID id);
 
     @Query("select c from Category c where c.name =:name")
     Optional<Category> findByNameNotDeleted(String name);

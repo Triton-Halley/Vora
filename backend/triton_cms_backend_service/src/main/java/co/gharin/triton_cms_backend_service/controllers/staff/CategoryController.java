@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/categories")
@@ -53,14 +54,14 @@ public class CategoryController {
     }
 
     @GetMapping("/get-one")
-    public ResponseEntity<?> getOne(@RequestParam int category_id){
+    public ResponseEntity<?> getOne(@RequestParam UUID category_id){
         var category = categoryDatabaseService.getCategoryById(category_id);
 
         return ResponseEntity.ok(category);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<?> updateCategory(@RequestParam int category_id ,
+    public ResponseEntity<?> updateCategory(@RequestParam UUID category_id ,
                                             @Valid @RequestBody CreateCategoryRequest category){
         var updated_cat = categoryDatabaseService.updateCategory(category_id, category);
 
@@ -68,18 +69,18 @@ public class CategoryController {
     }
 
     @PutMapping("/move-to-trash")
-    public void moveCategoryToTrash(@RequestParam int category_id){
+    public void moveCategoryToTrash(@RequestParam UUID category_id){
         categoryDatabaseService.moveCategoryToTrash(category_id);
     }
 
     @PutMapping("/restore-from-trash")
-    public ResponseEntity<?> restoreCategoryFromTrash(@RequestParam int category_id){
+    public ResponseEntity<?> restoreCategoryFromTrash(@RequestParam UUID category_id){
         var category = categoryDatabaseService.restoreCategoryFromTrash(category_id);
         return ResponseEntity.ok(category);
     }
 
     @DeleteMapping("/delete")
-    public void deleteCategory(@RequestParam int category_id){
+    public void deleteCategory(@RequestParam UUID category_id){
         categoryDatabaseService.deleteCategory(category_id);
     }
 

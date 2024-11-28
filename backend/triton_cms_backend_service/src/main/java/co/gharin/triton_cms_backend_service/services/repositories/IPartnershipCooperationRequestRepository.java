@@ -8,12 +8,16 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface IPartnershipCooperationRequestRepository extends JpaRepository<PartnershipCooperationRequest ,String> {
+public interface IPartnershipCooperationRequestRepository extends JpaRepository<PartnershipCooperationRequest , UUID> {
 
-    @Query("select p from PartnershipCooperationRequest p where p.id =:s and p.delete != 1")
-    Optional<PartnershipCooperationRequest> findByIdAndNotDeleted(String s);
+    @Query("select p from PartnershipCooperationRequest p where p.id =:id and p.delete != 1")
+    Optional<PartnershipCooperationRequest> findByIdAndNotDeleted(UUID id);
+
+    @Query("select p from PartnershipCooperationRequest p where p.id =:id and p.delete = 1")
+    Optional<PartnershipCooperationRequest> findByIdAndDeleted(UUID id);
 
     @Query("select p from PartnershipCooperationRequest p where p.delete!=1")
     Page<PartnershipCooperationRequest> findAllNotDeleted(Pageable pageable);

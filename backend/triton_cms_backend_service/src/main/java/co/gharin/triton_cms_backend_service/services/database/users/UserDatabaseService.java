@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class UserDatabaseService implements IUserDatabaseService{
@@ -31,9 +32,9 @@ public class UserDatabaseService implements IUserDatabaseService{
     public User registerUser(SignupRequest newUser){
         var old_user = userRepository.findByEmail(newUser.getEmail());
         if(old_user.isPresent()){
-            throw new DuplicateUserException("User exist with this email");
+            throw new DuplicateUserException("This email already taken");
         }
-        User user = new User(0,newUser.getName(), passwordHashingService.hashPassword(newUser.getPassword()),
+        User user = new User(UUID.randomUUID(),newUser.getName(), passwordHashingService.hashPassword(newUser.getPassword()),
                 newUser.getEmail(), newUser.getRole(), newUser.getStatus() , new Date().getTime(),new Date().getTime(),0);
         return userRepository.save(user);
     }
@@ -66,13 +67,13 @@ public class UserDatabaseService implements IUserDatabaseService{
     }
 
     @Transactional(rollbackFor = Throwable.class)
-    public User getUserById(int user_id){
+    public User getUserById(UUID user_id){
         return userRepository.findByIdNotDeleted(user_id).orElseThrow();
     }
 
 
     @Transactional(rollbackFor = Throwable.class)
-    public User updateUser(int user_id , UpdateUserRequest updateUserRequest){
+    public User updateUser(UUID user_id , UpdateUserRequest updateUserRequest){
         var old_user = userRepository.findByIdNotDeleted(user_id).orElseThrow();
 
         if(updateUserRequest.getName() !=null){
@@ -91,7 +92,7 @@ public class UserDatabaseService implements IUserDatabaseService{
     }
 
     @Override
-    public void updatePassword(int user_id, String newPassword) {
+    public void updatePassword(UUID user_id, String newPassword) {
         var old_user = userRepository.findByIdNotDeleted(user_id).orElseThrow();
         old_user.setPassword(passwordHashingService.hashPassword(newPassword));
         old_user.setUpdate_date(new Date().getTime());
@@ -99,13 +100,13 @@ public class UserDatabaseService implements IUserDatabaseService{
     }
 
     @Transactional(rollbackFor = Throwable.class)
-    public void deleteUser(int user_id){
+    public void deleteUser(UUID user_id){
         userRepository.findByIdAndDeleted(user_id).orElseThrow();
         userRepository.deleteById(user_id);
     }
 
     @Transactional(rollbackFor = Throwable.class)
-    public void moveUserToTrash(int user_id){
+    public void moveUserToTrash(UUID user_id){
         var old_user = userRepository.findByIdNotDeleted(user_id).orElseThrow();
         old_user.setDeleted(1);
         old_user.setUpdate_date(new Date().getTime());
@@ -113,7 +114,7 @@ public class UserDatabaseService implements IUserDatabaseService{
     }
 
     @Override
-    public void restoreUserFromTrash(int user_id) {
+    public void restoreUserFromTrash(UUID user_id) {
         var old_user = userRepository.findByIdAndDeleted(user_id).orElseThrow();
         old_user.setDeleted(0);
         old_user.setUpdate_date(new Date().getTime());

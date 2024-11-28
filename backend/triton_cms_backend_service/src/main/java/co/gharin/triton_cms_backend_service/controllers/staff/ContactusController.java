@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/contactus")
@@ -30,23 +31,23 @@ public class ContactusController {
         return ResponseEntity.ok(result);
     }
     @GetMapping("/get-one")
-    public ResponseEntity<?> getContactusFormById(@RequestParam String contactus_id){
+    public ResponseEntity<?> getContactusFormById(@RequestParam UUID contactus_id){
         var contactus = contactusDatabaseService.getContactusByIdNotDeleted(contactus_id);
         return ResponseEntity.ok(contactus);
     }
 
     @PutMapping("/move-to-trash")
-    public ResponseEntity<?> moveContactusToTrash(@RequestParam(required = true) String contactus_id){
+    public ResponseEntity<?> moveContactusToTrash(@RequestParam(required = true) UUID contactus_id){
         contactusDatabaseService.moveContactusToTrash(contactus_id);
         return ResponseEntity.ok(new ResponseWithMessage("contactForm.successfully.moved.to.trashed"));
     }
     @PutMapping("/restore-from-trash")
-    public ResponseEntity<?> restoreContactusFromTrash(@RequestParam(required = true) String contactus_id){
+    public ResponseEntity<?> restoreContactusFromTrash(@RequestParam(required = true) UUID contactus_id){
         contactusDatabaseService.restoreContactusFromTrash(contactus_id);
         return ResponseEntity.ok(new ResponseWithMessage("contactForm.successfully.restored.from.trashed"));
     }
     @DeleteMapping("/delete")
-    public ResponseEntity<?> deleteContactus(@RequestParam(required = true) String contactus_id){
+    public ResponseEntity<?> deleteContactus(@RequestParam(required = true) UUID contactus_id){
         contactusDatabaseService.deleteContactus(contactus_id);
         return ResponseEntity.ok(new ResponseWithMessage("contactForm.successfully.deleted"));
     }

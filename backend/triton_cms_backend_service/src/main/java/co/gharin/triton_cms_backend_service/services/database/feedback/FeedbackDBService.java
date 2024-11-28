@@ -30,7 +30,7 @@ public class FeedbackDBService implements IFeedbackDBService {
     public Feedback create_feedback(CreateFeedbackRequest feedbackRequest) {
             var attachment = attachmentsDBService.getAttachmentByIdOptional(feedbackRequest.getAttachment_id());
         Feedback new_feedback = Feedback.builder()
-                .id(UUID.randomUUID().toString())
+                .id(UUID.randomUUID())
                 .firstname(feedbackRequest.getFirstname())
                 .lastname(feedbackRequest.getLastname())
                 .phone(feedbackRequest.getPhone())
@@ -52,13 +52,13 @@ public class FeedbackDBService implements IFeedbackDBService {
     }
 
     @Override
-    public Feedback get_one_feedback(String id) {
+    public Feedback get_one_feedback(UUID id) {
         return feedbackRepository.getNotDeletedFeedbackById(id).orElseThrow();
     }
 
 
     @Override
-    public void move_feedback_to_trash(String id) {
+    public void move_feedback_to_trash(UUID id) {
         var old_feedback = feedbackRepository.getNotDeletedFeedbackById(id).orElseThrow();
         old_feedback.setDelete(1);
         old_feedback.setUpdated_date(new Date().getTime());
@@ -66,7 +66,7 @@ public class FeedbackDBService implements IFeedbackDBService {
     }
 
     @Override
-    public void restore_from_trash(String id) {
+    public void restore_from_trash(UUID id) {
         var old_feedback = feedbackRepository.getDeletedFeedbackById(id).orElseThrow();
         old_feedback.setDelete(0);
         old_feedback.setUpdated_date(new Date().getTime());
@@ -74,7 +74,7 @@ public class FeedbackDBService implements IFeedbackDBService {
     }
 
     @Override
-    public void delete_feedback(String id) {
+    public void delete_feedback(UUID id) {
         var old_feedback = feedbackRepository.getDeletedFeedbackById(id).orElseThrow();
         feedbackRepository.delete(old_feedback);
     }

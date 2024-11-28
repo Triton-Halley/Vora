@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/interface/articles/")
@@ -73,7 +74,7 @@ public class ArticleFaceController {
     }
 
     @GetMapping("/get-one")
-    public ResponseEntity<?> getOneArticle(@RequestParam(required = true) int article_id ,@RequestParam(required = true) String category_name) {
+    public ResponseEntity<?> getOneArticle(@RequestParam(required = true) UUID article_id , @RequestParam(required = true) String category_name) {
         var article = articleDBService.getArticleByIdAndCategory(article_id , category_name);
         var recommended_article = articleDBService.getArticlesPerPageByCategory(Optional.empty(),
                 article.getCategory().getName() , Optional.of(3)).toList();
@@ -125,7 +126,7 @@ public class ArticleFaceController {
     }
 
     @GetMapping("/get-article-metadata")
-    public ResponseEntity<?> getArticleMetaData(@RequestParam int article_id,@RequestParam String category_name){
+    public ResponseEntity<?> getArticleMetaData(@RequestParam UUID article_id,@RequestParam String category_name){
         var article = articleDBService.getArticleByIdAndCategory(article_id , category_name);
         return ResponseEntity.ok(article.getMetatags());
     }

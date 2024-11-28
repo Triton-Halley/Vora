@@ -9,9 +9,10 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface IStockRepository extends JpaRepository<Stocks,String> {
+public interface IStockRepository extends JpaRepository<Stocks, UUID> {
 
     @Query("select s from Stocks s where s.deleted!=1")
     Page<Stocks> getNotDeletedStocksPerpage(Pageable pageable);
@@ -20,8 +21,8 @@ public interface IStockRepository extends JpaRepository<Stocks,String> {
     List<Stocks> getNotDeletedStocks();
 
     @Query("select s from Stocks s where s.id=:id and s.deleted!=1")
-    Optional<Stocks> getNotDeletedStocksById(String id);
+    Optional<Stocks> getNotDeletedStocksById(UUID id);
 
     @Query("select s from Stocks s where s.id=:id and s.deleted=1")
-    Optional<Stocks> getDeletedStocksById(String id);
+    Optional<Stocks> getDeletedStocksById(UUID id);
 }

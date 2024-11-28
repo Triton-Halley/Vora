@@ -48,6 +48,15 @@ public class ExceptionAdviceHandler {
 
         return ResponseEntity.badRequest().body(errorBody);
     }
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ResponseEntity<?> categoryNotFoundException(CategoryNotFoundException ex){
+
+        Map<String,Object> errorBody = new HashMap<>();
+        errorBody.put("status",404);
+        errorBody.put("message",ex.getMessage());
+
+        return new ResponseEntity<>(errorBody, HttpStatus.NOT_FOUND);
+    }
 
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<?> noSuchElementException(NoSuchElementException ex){
@@ -108,7 +117,8 @@ public class ExceptionAdviceHandler {
     public ResponseEntity<?> handleException(Exception ex){
         Map<String,Object> errorBody = new HashMap<>();
         errorBody.put("status",500);
-        errorBody.put("message",ex.getMessage());
+        errorBody.put("message","Something Wrong on Server Side Please Contact to Administrator");
+        logger.error("error cause :" +ex.getMessage());
         return ResponseEntity.internalServerError().body(errorBody);
     }
 

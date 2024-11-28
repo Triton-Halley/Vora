@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface ICategoryDatabaseService {
 
@@ -16,16 +17,16 @@ public interface ICategoryDatabaseService {
 
     List<Category> getCategories();
 
-    Category getCategoryById(int category_id);
+    Category getCategoryById(UUID category_id);
 
-    Category updateCategory(int category_id, CreateCategoryRequest categoryRequest);
+    Category updateCategory(UUID category_id, CreateCategoryRequest categoryRequest);
 
-    void deleteCategory(int category_id);
+    void deleteCategory(UUID category_id);
 
-    void moveCategoryToTrash(int category_id);
+    void moveCategoryToTrash(UUID category_id);
 
     Category getCategoryByName(String category_name);
 
-    Category restoreCategoryFromTrash(int category_id);
+    Category restoreCategoryFromTrash(UUID category_id);
 
 }

@@ -9,9 +9,10 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface IFaqRepository extends JpaRepository<Faq,Integer> {
+public interface IFaqRepository extends JpaRepository<Faq, UUID> {
 
     @Query("select f from Faq f where f.delete!=1")
     Page<Faq> findAllNotDeleted(Pageable pageable);
@@ -20,8 +21,8 @@ public interface IFaqRepository extends JpaRepository<Faq,Integer> {
     List<Faq> findAllNotDeleted();
 
     @Query("select f from Faq f where f.delete!=1 and f.id =:id")
-    Optional<Faq> findByIdNotDeleted(Integer id);
+    Optional<Faq> findByIdNotDeleted(UUID id);
 
     @Query("select f from Faq f where f.delete =1 and f.id =:id")
-    Optional<Faq> findByIdDeleted(Integer id);
+    Optional<Faq> findByIdDeleted(UUID id);
 }

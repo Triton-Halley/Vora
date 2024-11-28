@@ -31,7 +31,7 @@ public class OurTeamDBService implements IOurTeamDBService {
     public OurTeam create_profile(CreateOurTeamProfileRequest ourTeamProfileRequest) {
         var attachment = attachmentsDBService.getAttachmentByIdOptional(ourTeamProfileRequest.getAttachment_id());
         var new_profile = OurTeam.builder()
-                .id(UUID.randomUUID().toString())
+                .id(UUID.randomUUID())
                 .name(ourTeamProfileRequest.getName())
                 .role(ourTeamProfileRequest.getRole())
                 .description(ourTeamProfileRequest.getDescription())
@@ -50,13 +50,13 @@ public class OurTeamDBService implements IOurTeamDBService {
     }
 
     @Override
-    public OurTeam get_profile_by_id(String id) {
+    public OurTeam get_profile_by_id(UUID id) {
         return ourTeamRepository.getNotDeletedOurTeamById(id).orElseThrow();
     }
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public OurTeam update_profile(String id, CreateOurTeamProfileRequest ourTeamProfileRequest) {
+    public OurTeam update_profile(UUID id, CreateOurTeamProfileRequest ourTeamProfileRequest) {
         var old_profile = ourTeamRepository.getNotDeletedOurTeamById(id).orElseThrow();
             if(ourTeamProfileRequest.getName() != null){
                 old_profile.setName(ourTeamProfileRequest.getName());
@@ -69,7 +69,7 @@ public class OurTeamDBService implements IOurTeamDBService {
                 old_profile.setDescription(ourTeamProfileRequest.getDescription());
 
             }
-            if(ourTeamProfileRequest.getAttachment_id() > 0 ){
+            if(ourTeamProfileRequest.getAttachment_id()!=null){
                 var attachment = attachmentsDBService.getAttachmentByIdOptional(ourTeamProfileRequest.getAttachment_id());
                 attachment.ifPresent(old_profile::setAttachment);
 
@@ -80,7 +80,7 @@ public class OurTeamDBService implements IOurTeamDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void move_profile_to_trash(String id) {
+    public void move_profile_to_trash(UUID id) {
         var old_profile = ourTeamRepository.getNotDeletedOurTeamById(id).orElseThrow();
         old_profile.setUpdated_date(new Date().getTime());
         old_profile.setDeleted(1);
@@ -89,8 +89,8 @@ public class OurTeamDBService implements IOurTeamDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void restore_profile_from_trash(String id) {
-        var old_profile = ourTeamRepository.getNotDeletedOurTeamById(id).orElseThrow();
+    public void restore_profile_from_trash(UUID id) {
+        var old_profile = ourTeamRepository.getDeletedOurTeamById(id).orElseThrow();
         old_profile.setUpdated_date(new Date().getTime());
         old_profile.setDeleted(0);
         ourTeamRepository.save(old_profile);
@@ -98,7 +98,7 @@ public class OurTeamDBService implements IOurTeamDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void delete_deleted_profile(String id) {
+    public void delete_deleted_profile(UUID id) {
         var old_profile  = ourTeamRepository.getDeletedOurTeamById(id).orElseThrow();
         ourTeamRepository.delete(old_profile);
     }

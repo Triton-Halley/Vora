@@ -5,6 +5,7 @@ import co.gharin.triton_cms_backend_service.entities.OurTeam;
 import org.springframework.data.domain.Page;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public interface IOurTeamDBService {
 
@@ -12,13 +13,13 @@ public interface IOurTeamDBService {
 
     Page<OurTeam> get_profiles_perpage(Optional<Integer> page , Optional<Integer> length);
 
-    OurTeam get_profile_by_id(String id);
+    OurTeam get_profile_by_id(UUID id);
 
-    OurTeam update_profile(String id , CreateOurTeamProfileRequest ourTeamProfileRequest);
+    OurTeam update_profile(UUID id , CreateOurTeamProfileRequest ourTeamProfileRequest);
 
-    void move_profile_to_trash(String id);
+    void move_profile_to_trash(UUID id);
 
-    void restore_profile_from_trash(String id);
+    void restore_profile_from_trash(UUID id);
 
-    void delete_deleted_profile(String id);
+    void delete_deleted_profile(UUID id);
 }

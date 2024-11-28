@@ -49,7 +49,7 @@ public class AttachmentInterfaceController {
     }
 
     @DeleteMapping("/delete")
-    public ResponseEntity<?> deleteAttachment(@RequestParam(required = true) int attachment_id) throws IOException {
+    public ResponseEntity<?> deleteAttachment(@RequestParam(required = true) UUID attachment_id) throws IOException {
         var attachment = attachmentsDBService.getAttachmentById(attachment_id);
         fileStorageService.deleteFileFromUploads(attachment.getFile_name());
         attachmentsDBService.deleteAttachment(attachment_id);

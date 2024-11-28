@@ -8,8 +8,9 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-public interface IArticleRepository extends JpaRepository<Article , Integer> {
+public interface IArticleRepository extends JpaRepository<Article , UUID> {
 
 
     @Query("select a from Article a where a.deleted!=1")
@@ -27,11 +28,14 @@ public interface IArticleRepository extends JpaRepository<Article , Integer> {
     @Query("select a from Article a where a.deleted!=1 and a.status =1 order by a.create_date desc ")
     List<Article> findLatestPublishedArticle(Pageable pageable);
 
-    @Query("select a from Article a where a.deleted!=1 and a.id =:integer")
-    Optional<Article> findByIdNotDeleted(Integer integer);
+    @Query("select a from Article a where a.deleted!=1 and a.id =:id")
+    Optional<Article> findByIdNotDeleted(UUID id);
 
-    @Query("select a from Article a where a.deleted!=1 and a.id =:integer and a.category.name =:category and a.status = 1")
-    Optional<Article> findByIdAndCategoryAndNotDeletedAndPublished(Integer integer , String category);
+    @Query("select a from Article a where a.deleted=1 and a.id =:id")
+    Optional<Article> findByIdANDDeleted(UUID id);
+
+    @Query("select a from Article a where a.deleted!=1 and a.id =:id and a.category.name =:category and a.status = 1")
+    Optional<Article> findByIdAndCategoryAndNotDeletedAndPublished(UUID id , String category);
 
     @Query("select count(a) from Article a where a.category.name =:category and a.status =1")
     Optional<Integer> getCountOfArticleOwnedByCategory(String category);

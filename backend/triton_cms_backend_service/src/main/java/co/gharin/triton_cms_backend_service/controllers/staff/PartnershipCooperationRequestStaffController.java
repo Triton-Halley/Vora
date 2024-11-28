@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/pcr")
@@ -34,37 +35,37 @@ public class PartnershipCooperationRequestStaffController {
     }
 
     @GetMapping("/get_one")
-    public ResponseEntity<?> getApplicationById(@RequestParam String id){
+    public ResponseEntity<?> getApplicationById(@RequestParam UUID id){
         var result = partnerShipCooperationDBService.getApplication(id);
         return ResponseEntity.ok(result);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<?> updateApplication(@RequestParam String id , @Valid @RequestBody CreatePartnershipCooperationRequest
+    public ResponseEntity<?> updateApplication(@RequestParam UUID id , @Valid @RequestBody CreatePartnershipCooperationRequest
                                                            partnershipCooperationRequest){
         var result = partnerShipCooperationDBService.updateApplication(id , partnershipCooperationRequest);
         return ResponseEntity.ok(result);
     }
     @PutMapping("/update_status")
-    public ResponseEntity<?> updateApplicationStatus(@RequestParam String id , @RequestBody UpdatePartnershipApplicationStatus
+    public ResponseEntity<?> updateApplicationStatus(@RequestParam UUID id , @RequestBody UpdatePartnershipApplicationStatus
             partnershipCooperationRequest){
         partnerShipCooperationDBService.updateApplicationStatus(id , partnershipCooperationRequest);
         return ResponseEntity.ok(new ResponseWithMessage("application.status.updated.successfully"));
     }
     @PutMapping("/move_to_trash")
-    public ResponseEntity<?> moveApplicationToTrash(@RequestParam String id){
+    public ResponseEntity<?> moveApplicationToTrash(@RequestParam UUID id){
         partnerShipCooperationDBService.moveApplicationToTrash(id);
         return ResponseEntity.ok(new ResponseWithMessage("move.Application.to.trash.successfully"));
     }
     @PutMapping("/restore_from_trash")
-    public ResponseEntity<?> restoreApplicationFromTrash(@RequestParam String id){
-        partnerShipCooperationDBService.moveApplicationToTrash(id);
+    public ResponseEntity<?> restoreApplicationFromTrash(@RequestParam UUID id){
+        partnerShipCooperationDBService.restoreApplicationFromTrash(id);
         return ResponseEntity.ok(new ResponseWithMessage("restore.Application.from.trash.successfully"));
     }
 
     @DeleteMapping("/delete")
-    public ResponseEntity<?> deleteApplication(@RequestParam String id){
-        partnerShipCooperationDBService.moveApplicationToTrash(id);
+    public ResponseEntity<?> deleteApplication(@RequestParam UUID id){
+        partnerShipCooperationDBService.deleteApplication(id);
         return ResponseEntity.ok(new ResponseWithMessage("delete.Application.successfully"));
     }
 

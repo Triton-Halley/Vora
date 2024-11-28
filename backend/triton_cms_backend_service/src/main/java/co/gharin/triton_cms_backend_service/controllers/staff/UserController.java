@@ -2,6 +2,8 @@ package co.gharin.triton_cms_backend_service.controllers.staff;
 
 import co.gharin.triton_cms_backend_service.dto.requests.ChangePasswordRequest;
 import co.gharin.triton_cms_backend_service.dto.requests.UpdateUserRequest;
+import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessage;
+import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessageAndData;
 import co.gharin.triton_cms_backend_service.entities.User;
 import co.gharin.triton_cms_backend_service.exceptions.LoginUserCanNotDeleteHimSelfException;
 import co.gharin.triton_cms_backend_service.jwt.JwtUtils;
@@ -13,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/users/")
@@ -38,13 +41,13 @@ public class UserController {
     }
 
     @GetMapping("/get-one")
-    public ResponseEntity<?> getOne(@RequestParam int user_id){
+    public ResponseEntity<?> getOne(@RequestParam UUID user_id){
         var user = userDatabaseService.getUserById(user_id);
         return ResponseEntity.ok(user);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<User> update(@RequestParam int user_id , @Valid @RequestBody UpdateUserRequest updateUserRequest , HttpServletRequest request){
+    public ResponseEntity<ResponseWithMessageAndData> update(@RequestParam UUID user_id , @Valid @RequestBody UpdateUserRequest updateUserRequest , HttpServletRequest request){
         var token = jwtUtils.getJwtFromCookie(request);
         var userEmail = jwtUtils.getEmailFromJwtToken(token);
         var user = userDatabaseService.getUserByEmail(userEmail);
@@ -52,11 +55,11 @@ public class UserController {
             throw new LoginUserCanNotDeleteHimSelfException("Logged in user cannot make him self in active");
         }
         var updated_user = userDatabaseService.updateUser(user_id,updateUserRequest);
-        return ResponseEntity.ok(updated_user);
+        return ResponseEntity.ok(new ResponseWithMessageAndData("user.updated.successfully",updated_user));
     }
 
     @PutMapping("/move-to-trash")
-    public void moveToTrash(@RequestParam int user_id , HttpServletRequest request){
+    public ResponseEntity<ResponseWithMessage> moveToTrash(@RequestParam UUID user_id , HttpServletRequest request){
         var token = jwtUtils.getJwtFromCookie(request);
         var userEmail = jwtUtils.getEmailFromJwtToken(token);
         var user = userDatabaseService.getUserByEmail(userEmail);
@@ -64,10 +67,12 @@ public class UserController {
             throw new LoginUserCanNotDeleteHimSelfException("Logged in user cannot delete him self");
         }
         userDatabaseService.moveUserToTrash(user_id);
+        return ResponseEntity.ok(new ResponseWithMessage("user.moved.to.trash.successfully"));
     }
     @PutMapping("/restore-from-trash")
-    public void restoreFromTrash(@RequestParam int user_id){
+    public ResponseEntity<ResponseWithMessage> restoreFromTrash(@RequestParam UUID user_id){
         userDatabaseService.restoreUserFromTrash(user_id);
+        return ResponseEntity.ok(new ResponseWithMessage("user.restore.from.trash.successfully"));
     }
 
 
@@ -83,7 +88,7 @@ public class UserController {
 
 
     @DeleteMapping("/delete")
-    public void delete(@RequestParam int user_id , HttpServletRequest request){
+    public ResponseEntity<ResponseWithMessage> delete(@RequestParam UUID user_id , HttpServletRequest request){
         var token = jwtUtils.getJwtFromCookie(request);
         var userEmail = jwtUtils.getEmailFromJwtToken(token);
         var user = userDatabaseService.getUserByEmail(userEmail);
@@ -91,5 +96,6 @@ public class UserController {
             throw new LoginUserCanNotDeleteHimSelfException("Logged in user cannot delete him self");
         }
         userDatabaseService.deleteUser(user_id);
+        return ResponseEntity.ok(new ResponseWithMessage("user.deleted.successfully"));
     }
 }

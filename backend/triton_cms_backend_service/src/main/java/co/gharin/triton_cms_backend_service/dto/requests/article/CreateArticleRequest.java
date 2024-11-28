@@ -9,6 +9,7 @@ import lombok.Data;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Data
 public class CreateArticleRequest {
@@ -30,7 +31,7 @@ public class CreateArticleRequest {
     @NotNull
     private List<Map<String,Object>> content;
 
-    private Integer coverImage_id;
+    private UUID coverImage_id;
 
     private String summery;
 

@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface ICommentsDatabaseService {
 
@@ -17,17 +18,17 @@ public interface ICommentsDatabaseService {
     List<Comment> getCommentInTrashPerPage(Optional<Integer> page);
 
     List<Comment> getPublishCommentsPerPage(Optional<Integer> page);
-    Page<Comment> getPublishCommentsPerPageByArticleId(int article_id , Optional<Integer> page);
-    Comment getCommentByIdNotDeleted(int comment_id);
+    Page<Comment> getPublishCommentsPerPageByArticleId(UUID article_id , Optional<Integer> page);
+    Comment getCommentByIdNotDeleted(UUID comment_id);
 
-    Comment getCommentByIdDeleted(int comment_id);
-    Comment updateComment(int comment_id,UpdateCommentRequest updateCommentRequest);
+    Comment getCommentByIdDeleted(UUID comment_id);
+    Comment updateComment(UUID comment_id,UpdateCommentRequest updateCommentRequest);
 
-    Comment moveCommentToTrash(int comment_id);
+    Comment moveCommentToTrash(UUID comment_id);
 
-    Comment restoreCommentFromTrash(int comment_id);
+    Comment restoreCommentFromTrash(UUID comment_id);
 
-    void deleteComment(int comment_id);
+    void deleteComment(UUID comment_id);
 
 
 }

@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class FaqDatabaseService implements IFaqDatabaseService{
@@ -23,7 +24,7 @@ public class FaqDatabaseService implements IFaqDatabaseService{
 
     @Override
     public Faq createFaq(CreateFaqRequest createFaqRequest) {
-        Faq newFaq = new Faq(0, createFaqRequest.getQuestion(), createFaqRequest.getAnswer(),
+        Faq newFaq = new Faq(UUID.randomUUID(), createFaqRequest.getQuestion(), createFaqRequest.getAnswer(),
                 new Date().getTime() , new Date().getTime(),0);
         return faqRepository.save(newFaq);
     }
@@ -39,12 +40,12 @@ public class FaqDatabaseService implements IFaqDatabaseService{
     }
 
     @Override
-    public Faq getFaqById(int faq_id) {
+    public Faq getFaqById(UUID faq_id) {
         return faqRepository.findByIdNotDeleted(faq_id).orElseThrow();
     }
 
     @Override
-    public Faq updateFaq(int faq_id, UpdateFaqRequest faqRequest) {
+    public Faq updateFaq(UUID faq_id, UpdateFaqRequest faqRequest) {
         var old_faq = faqRepository.findByIdNotDeleted(faq_id).orElseThrow();
         if(faqRequest.getQuestion() !=null){
             old_faq.setQuestion(faqRequest.getQuestion());
@@ -57,7 +58,7 @@ public class FaqDatabaseService implements IFaqDatabaseService{
     }
 
     @Override
-    public Faq moveFaqToTrash(int faq_id) {
+    public Faq moveFaqToTrash(UUID faq_id) {
         var old_faq = faqRepository.findByIdNotDeleted(faq_id).orElseThrow();
         old_faq.setDelete(1);
         old_faq.setUpdate_date(new Date().getTime());
@@ -65,7 +66,7 @@ public class FaqDatabaseService implements IFaqDatabaseService{
     }
 
     @Override
-    public Faq restoreFaqFromTrash(int faq_id) {
+    public Faq restoreFaqFromTrash(UUID faq_id) {
         var old_faq = faqRepository.findById(faq_id).orElseThrow();
         old_faq.setDelete(0);
         old_faq.setUpdate_date(new Date().getTime());
@@ -73,7 +74,7 @@ public class FaqDatabaseService implements IFaqDatabaseService{
     }
 
     @Override
-    public void deleteFaq(int faq_id) {
+    public void deleteFaq(UUID faq_id) {
         var old_faq = faqRepository.findByIdDeleted(faq_id).orElseThrow();
         faqRepository.delete(old_faq);
     }

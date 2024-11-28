@@ -6,6 +6,7 @@ import co.gharin.triton_cms_backend_service.entities.PartnershipCooperationReque
 import org.springframework.data.domain.Page;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public interface IPartnerShipCooperationDBService {
 
@@ -13,15 +14,15 @@ public interface IPartnerShipCooperationDBService {
 
     Page<PartnershipCooperationRequest> getApplicationPerPage(Optional<Integer> page , Optional<Integer> length);
 
-    PartnershipCooperationRequest getApplication(String id);
+    PartnershipCooperationRequest getApplication(UUID id);
 
-    PartnershipCooperationRequest updateApplication(String id , CreatePartnershipCooperationRequest pcr);
+    PartnershipCooperationRequest updateApplication(UUID id , CreatePartnershipCooperationRequest pcr);
 
-    void moveApplicationToTrash(String id);
+    void moveApplicationToTrash(UUID id);
 
-    void RestoreApplicationFromTrash(String id);
+    void restoreApplicationFromTrash(UUID id);
 
-    void deleteApplication(String id);
+    void deleteApplication(UUID id);
 
-    void updateApplicationStatus(String id , UpdatePartnershipApplicationStatus applicationStatus);
+    void updateApplicationStatus(UUID id , UpdatePartnershipApplicationStatus applicationStatus);
 }

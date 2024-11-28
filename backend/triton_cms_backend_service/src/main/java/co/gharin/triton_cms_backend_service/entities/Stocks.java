@@ -10,6 +10,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Table(name = "stocks")
 @Entity
 @Data
@@ -21,7 +23,7 @@ public class Stocks {
 
     @Id
     @Column(name = "id")
-    private String id;
+    private UUID id;
 
     @Column(name = "stock_name")
     private String stock_name;

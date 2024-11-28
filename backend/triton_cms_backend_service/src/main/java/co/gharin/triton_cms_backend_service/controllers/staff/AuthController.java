@@ -1,6 +1,7 @@
 package co.gharin.triton_cms_backend_service.controllers.staff;
 
 import co.gharin.triton_cms_backend_service.dto.requests.SignupRequest;
+import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessage;
 import co.gharin.triton_cms_backend_service.services.database.users.UserDatabaseService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ public class AuthController {
 
         userDatabaseService.registerUser(signupRequest);
 
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(new ResponseWithMessage("user.created.successfully"));
     }
 
     // TODO => Forgot password

@@ -1,6 +1,7 @@
 package co.gharin.triton_cms_backend_service.controllers.staff;
 
 import co.gharin.triton_cms_backend_service.dto.requests.CreateAttachment;
+import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessage;
 import co.gharin.triton_cms_backend_service.services.database.attachments.IAttachmentsDBService;
 import co.gharin.triton_cms_backend_service.services.uploading.IFileStorageService;
 import co.gharin.triton_cms_backend_service.services.utility.IUtilityFunctionsService;
@@ -39,8 +40,8 @@ public class AttachmentController {
             newAttach.setFileName(fileUniqName);
             newAttach.setType(type);
             fileStorageService.saveFile(file, fileUniqName);
-            var attachment = attachmentsDBService.createAttachment(newAttach);
-            return ResponseEntity.ok(attachment);
+            attachmentsDBService.createAttachment(newAttach);
+            return ResponseEntity.ok(new ResponseWithMessage("file.uploaded.successfully"));
         } else {
             throw new NotSupportedException(type + " file not supported");
         }
@@ -48,7 +49,7 @@ public class AttachmentController {
 
 
     @GetMapping("get-all")
-    public ResponseEntity<?> getAll(@RequestParam(required = true) Optional<Integer> page) {
+    public ResponseEntity<?> getAll(@RequestParam Optional<Integer> page) {
         var attachments = attachmentsDBService.getAttachmentsPerPage(page);
         var result = utilityFunctionsService.getPageDetail(attachments);
         result.put("data",attachments.toList());
@@ -56,46 +57,46 @@ public class AttachmentController {
     }
 
     @GetMapping("get-one")
-    public ResponseEntity<?> getOne(@RequestParam(required = true) int attachment_id) {
+    public ResponseEntity<?> getOne(@RequestParam UUID attachment_id) {
         var attachments = attachmentsDBService.getAttachmentByIdNotDeleted(attachment_id);
 
         return ResponseEntity.ok(attachments);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<?> updateAttribute(@RequestParam(required = true) int attachment_id, @RequestBody Map<String,Object> attribute) {
-        var updatedAttachment = attachmentsDBService.updateAttachmentAttribute(attachment_id, attribute);
-        return ResponseEntity.ok(updatedAttachment);
+    public ResponseEntity<?> updateAttribute(@RequestParam UUID attachment_id, @RequestBody Map<String,Object> attribute) {
+        attachmentsDBService.updateAttachmentAttribute(attachment_id, attribute);
+        return ResponseEntity.ok(new ResponseWithMessage("file.updated.successfully"));
     }
 
     @PutMapping("/move-to-trash")
-    public ResponseEntity<?> moveAttachmentToTrash(@RequestParam(required = true) int attachment_id) throws IOException {
+    public ResponseEntity<?> moveAttachmentToTrash(@RequestParam UUID attachment_id) throws IOException {
         var attachment = attachmentsDBService.getAttachmentByIdNotDeleted(attachment_id);
         fileStorageService.moveFileToTrash(attachment.getFile_name());
         attachmentsDBService.moveAttachmentToTrash(attachment_id);
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(new ResponseWithMessage("file.moved.to.trash.successfully"));
     }
 
     @PutMapping("/restore-from-trash")
-    public ResponseEntity<?> restoreAttachmentFromTrash(@RequestParam(required = true) int attachment_id) throws IOException {
+    public ResponseEntity<?> restoreAttachmentFromTrash(@RequestParam UUID attachment_id) throws IOException {
         var attachment = attachmentsDBService.getAttachmentById(attachment_id);
         fileStorageService.restoreFileFromTrash(attachment.getFile_name());
         attachmentsDBService.restoreAttachmentFromTrash(attachment_id);
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(new ResponseWithMessage("file.restore.from.trash.successfully"));
     }
 
     @DeleteMapping("/delete_from_trash")
-    public ResponseEntity<?> deleteAttachmentFromTrash(@RequestParam(required = true) int attachment_id) throws IOException {
+    public ResponseEntity<?> deleteAttachmentFromTrash(@RequestParam UUID attachment_id) throws IOException {
         var attachment = attachmentsDBService.getAttachmentById(attachment_id);
         fileStorageService.deleteFileFromTrash(attachment.getFile_name());
         attachmentsDBService.deleteAttachmentFromTrash(attachment_id);
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(new ResponseWithMessage("file.deleted.from.trash.successfully"));
     }
     @DeleteMapping("/delete")
-    public ResponseEntity<?> deleteAttachment(@RequestParam(required = true) int attachment_id) throws IOException {
+    public ResponseEntity<?> deleteAttachment(@RequestParam UUID attachment_id) throws IOException {
         var attachment = attachmentsDBService.getAttachmentById(attachment_id);
         fileStorageService.deleteFileFromUploads(attachment.getFile_name());
         attachmentsDBService.deleteAttachment(attachment_id);
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(new ResponseWithMessage("file.deleted.successfully"));
     }
 }

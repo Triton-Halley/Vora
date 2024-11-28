@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class AttachmentDBService implements IAttachmentsDBService {
@@ -29,34 +30,34 @@ public class AttachmentDBService implements IAttachmentsDBService {
     @Override
     @Transactional(rollbackFor = Throwable.class)
     public Attachment createAttachment(CreateAttachment attachment) {
-        Attachment newAttachment = new Attachment();
+        Attachment newAttachment = Attachment.builder()
+                .id(UUID.randomUUID())
+                .file_name(attachment.getFileName())
+                .type(attachment.getType())
+                .url(staticFileServerUrl + attachment.getFileName())
+                .create_date(new Date().getTime())
+                .update_date(new Date().getTime())
+                .build();
 
         if (attachment.getFileAttribute() != null) {
             newAttachment.setAttribute(attachment.getFileAttribute());
         }
-
-        newAttachment.setFile_name(attachment.getFileName());
-        newAttachment.setType(attachment.getType());
-        newAttachment.setUrl(staticFileServerUrl + attachment.getFileName());
-        newAttachment.setCreate_date(new Date().getTime());
-        newAttachment.setUpdate_date(new Date().getTime());
-
         return attachmentRepository.save(newAttachment);
     }
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Attachment getAttachmentByIdNotDeleted(int attachment_id) {
+    public Attachment getAttachmentByIdNotDeleted(UUID attachment_id) {
         return attachmentRepository.findByIdNotDeleted(attachment_id).orElseThrow();
     }
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Attachment getAttachmentById(int attachment_id) {
+    public Attachment getAttachmentById(UUID attachment_id) {
         return attachmentRepository.findById(attachment_id).orElseThrow();
     }
 
     @Override
-    public Optional<Attachment> getAttachmentByIdOptional(int attachment_id) {
+    public Optional<Attachment> getAttachmentByIdOptional(UUID attachment_id) {
         return attachmentRepository.findByIdNotDeleted(attachment_id);
     }
 
@@ -68,7 +69,7 @@ public class AttachmentDBService implements IAttachmentsDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Attachment updateAttachmentAttribute(int attachment_id, Map<String,Object> updatedAttribute) {
+    public Attachment updateAttachmentAttribute(UUID attachment_id, Map<String,Object> updatedAttribute) {
         var attachment = attachmentRepository.findByIdNotDeleted(attachment_id).orElseThrow();
         attachment.setAttribute(updatedAttribute);
         return attachmentRepository.save(attachment);
@@ -76,7 +77,7 @@ public class AttachmentDBService implements IAttachmentsDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Attachment moveAttachmentToTrash(int attachment_id) {
+    public Attachment moveAttachmentToTrash(UUID attachment_id) {
         var old_attachment = attachmentRepository.findByIdNotDeleted(attachment_id).orElseThrow();
         old_attachment.setDeleted(1);
         old_attachment.setUpdate_date(new Date().getTime());
@@ -86,7 +87,7 @@ public class AttachmentDBService implements IAttachmentsDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Attachment restoreAttachmentFromTrash(int attachment_id) {
+    public Attachment restoreAttachmentFromTrash(UUID attachment_id) {
         var old_attachment = attachmentRepository.findById(attachment_id).orElseThrow();
         old_attachment.setDeleted(0);
         old_attachment.setUpdate_date(new Date().getTime());
@@ -96,7 +97,7 @@ public class AttachmentDBService implements IAttachmentsDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Attachment deleteAttachmentFromTrash(int attachment_id) {
+    public Attachment deleteAttachmentFromTrash(UUID attachment_id) {
         attachmentRepository.unlinkAttachmentFromArticle(attachment_id);
         var deleted_attachment = attachmentRepository.findByIdDeleted(attachment_id).orElseThrow();
         attachmentRepository.delete(deleted_attachment);
@@ -104,7 +105,7 @@ public class AttachmentDBService implements IAttachmentsDBService {
     }
 
     @Override
-    public Attachment deleteAttachment(int attachment_id) {
+    public Attachment deleteAttachment(UUID attachment_id) {
         var attachment = attachmentRepository.findById(attachment_id).orElseThrow();
         attachmentRepository.delete(attachment);
         return attachment;

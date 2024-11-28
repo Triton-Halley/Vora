@@ -8,16 +8,17 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface ICommentRepository extends JpaRepository<Comment,Integer> {
+public interface ICommentRepository extends JpaRepository<Comment, UUID> {
 
 
     @Query("select c from Comment c where c.id =:id and c.deleted !=1")
-    Optional<Comment> findByIdAndNotDeleted(Integer id);
+    Optional<Comment> findByIdAndNotDeleted(UUID id);
 
     @Query("select c from Comment c where c.id =:id and c.deleted =1")
-    Optional<Comment> findByIdAndDeleted(Integer id);
+    Optional<Comment> findByIdAndDeleted(UUID id);
 
 
     @Query("select c from Comment c where c.deleted !=1")
@@ -30,5 +31,5 @@ public interface ICommentRepository extends JpaRepository<Comment,Integer> {
     Page<Comment> findAllPublishCommentAndNotDeleted(Pageable pageable);
 
     @Query("select c from Comment c where c.status = 1 and c.deleted != 1 and c.article.id =:article_id")
-    Page<Comment> findAllPublishCommentAndNotDeletedAndArticleId(Pageable pageable , Integer article_id);
+    Page<Comment> findAllPublishCommentAndNotDeletedAndArticleId(Pageable pageable , UUID article_id);
 }

@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ArticleDBService implements IArticleDBService {
@@ -35,24 +36,25 @@ public class ArticleDBService implements IArticleDBService {
     @Override
     @Transactional(rollbackFor = Throwable.class)
     public Article createArticle(CreateArticleRequest articleRequest, HttpServletRequest request) {
-        Article newArticle = new Article();
-        if (articleRequest.getCoverImage_id() != null && articleRequest.getCoverImage_id() > 0 ) {
+        var category = categoryDatabaseService.getCategoryByName(articleRequest.getCategory());
+        Article newArticle = Article.builder()
+                .id(UUID.randomUUID())
+                .title(articleRequest.getTitle())
+                .category(category)
+                .create_date(new Date().getTime())
+                .update_date(new Date().getTime())
+                .deleted(0)
+                .content(articleRequest.getContent())
+                .status(articleRequest.getStatus())
+                .tags(articleRequest.getTags())
+                .readingTime(articleRequest.getReadingTime())
+                .author(utilityFunctions.getUserFromToken(request))
+                .summery(articleRequest.getSummery())
+                .metatags(articleRequest.getMetatags()).build();
+        if (articleRequest.getCoverImage_id() != null) {
             var attachment = attachmentDBService.getAttachmentByIdNotDeleted(articleRequest.getCoverImage_id());
             newArticle.setCoverImage(attachment);
         }
-        var category = categoryDatabaseService.getCategoryByName(articleRequest.getCategory());
-        newArticle.setTitle(articleRequest.getTitle());
-        newArticle.setCategory(category);
-        newArticle.setCreate_date(new Date().getTime());
-        newArticle.setUpdate_date(new Date().getTime());
-        newArticle.setDeleted(0);
-        newArticle.setContent(articleRequest.getContent());
-        newArticle.setStatus(articleRequest.getStatus());
-        newArticle.setTags(articleRequest.getTags());
-        newArticle.setReadingTime(articleRequest.getReadingTime());
-        newArticle.setAuthor(utilityFunctions.getUserFromToken(request));
-        newArticle.setSummery(articleRequest.getSummery());
-        newArticle.setMetatags(articleRequest.getMetatags());
         return articleRepository.save(newArticle);
     }
 
@@ -78,7 +80,7 @@ public class ArticleDBService implements IArticleDBService {
     }
 
     @Override
-    public Article getArticleByIdAndCategory(int article_id, String category_name) {
+    public Article getArticleByIdAndCategory(UUID article_id, String category_name) {
         return articleRepository.findByIdAndCategoryAndNotDeletedAndPublished(article_id , category_name).orElseThrow();
     }
 
@@ -94,7 +96,7 @@ public class ArticleDBService implements IArticleDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Article getArticleById(int article_id) {
+    public Article getArticleById(UUID article_id) {
         var article = articleRepository.findByIdNotDeleted(article_id).orElseThrow();
 
         if (article.getCoverImage()!= null && article.getCoverImage().getDeleted() == 1){
@@ -107,7 +109,7 @@ public class ArticleDBService implements IArticleDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public Article updateArticle(int article_id, UpdateArticleRequest articleRequest, HttpServletRequest request) {
+    public Article updateArticle(UUID article_id, UpdateArticleRequest articleRequest, HttpServletRequest request) {
         var old_article = articleRepository.findByIdNotDeleted(article_id).orElseThrow();
         old_article.setAuthor(utilityFunctions.getUserFromToken(request));
         if (articleRequest.getCategory() != null) {
@@ -144,7 +146,7 @@ public class ArticleDBService implements IArticleDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void moveArticleToTrash(int article_id) {
+    public void moveArticleToTrash(UUID article_id) {
         var old_Article = articleRepository.findByIdNotDeleted(article_id).orElseThrow();
         old_Article.setDeleted(1);
         articleRepository.save(old_Article);
@@ -152,7 +154,7 @@ public class ArticleDBService implements IArticleDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void restoreArticleFromTrash(int article_id) {
+    public void restoreArticleFromTrash(UUID article_id) {
         var old_Article = articleRepository.findById(article_id).orElseThrow();
         old_Article.setDeleted(0);
         articleRepository.save(old_Article);
@@ -160,7 +162,8 @@ public class ArticleDBService implements IArticleDBService {
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void deleteArticle(int article_id) {
+    public void deleteArticle(UUID article_id) {
+        articleRepository.findByIdANDDeleted(article_id).orElseThrow();
         articleRepository.deleteById(article_id);
     }
 

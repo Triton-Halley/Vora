@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Type;
 
 import java.util.Map;
+import java.util.UUID;
 
 @Entity
 @Table(name = "partnership_cooperation_requests")
@@ -24,7 +25,7 @@ public class PartnershipCooperationRequest {
 
     @Id
     @Column(name = "id")
-    private String id;
+    private UUID id;
 
     @Type(JsonType.class)
     @Column(name = "application",columnDefinition = "jsonb")

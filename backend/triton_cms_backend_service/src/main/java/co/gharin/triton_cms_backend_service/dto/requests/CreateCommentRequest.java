@@ -8,6 +8,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -26,6 +28,6 @@ public class CreateCommentRequest {
     @NotNull(message = "comment field is required")
     private String comment;
 
-    @Min(value = 1 ,message = "the article id  value is lower than Minimum , min is 1 ")
-    private int article_id;
+    @NotNull(message = "article_id field is required")
+    private UUID article_id;
 }

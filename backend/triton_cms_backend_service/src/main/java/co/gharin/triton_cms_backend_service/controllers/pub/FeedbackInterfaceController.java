@@ -29,20 +29,20 @@ public class FeedbackInterfaceController {
     }
 
 
-    @PostMapping("/tracking_feedback")
-    public ResponseEntity<?> tracking_feedback_request(@Valid @RequestBody TrackingFeedbackRequest trackingFeedbackRequest){
+//    @PostMapping("/tracking_feedback")
+//    public ResponseEntity<?> tracking_feedback_request(@Valid @RequestBody TrackingFeedbackRequest trackingFeedbackRequest){
+//
+//        //TODO
+//        return ResponseEntity.ok(null);
+//    }
 
-        //TODO
-        return ResponseEntity.ok(null);
-    }
-
-    public ResponseEntity<?> forget_tracking_feedback_code(@Valid @RequestBody
-                                                           ForgetTrackingFeedbackCodeRequest
-                                                                   forgetTrackingFeedbackCodeRequest){
-//        TODO
-
-        return ResponseEntity.ok(null);
-    }
+//    public ResponseEntity<?> forget_tracking_feedback_code(@Valid @RequestBody
+//                                                           ForgetTrackingFeedbackCodeRequest
+//                                                                   forgetTrackingFeedbackCodeRequest){
+////        TODO
+//
+//        return ResponseEntity.ok(null);
+//    }
 
 
 }

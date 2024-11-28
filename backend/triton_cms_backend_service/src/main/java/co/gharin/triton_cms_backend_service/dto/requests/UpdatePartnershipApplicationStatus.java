@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class UpdatePartnershipApplicationStatus {
 
-    private Feedback.StatusEnum Status;
+    private String status;
 
     private String response_message;
 

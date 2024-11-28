@@ -3,6 +3,7 @@ package co.gharin.triton_cms_backend_service.controllers.staff;
 import co.gharin.triton_cms_backend_service.dto.requests.CreateCommentRequest;
 import co.gharin.triton_cms_backend_service.dto.requests.UpdateCommentRequest;
 import co.gharin.triton_cms_backend_service.dto.responses.DefaultResponse;
+import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessage;
 import co.gharin.triton_cms_backend_service.services.database.comments.ICommentsDatabaseService;
 import co.gharin.triton_cms_backend_service.services.utility.IUtilityFunctionsService;
 import jakarta.validation.Valid;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/comments/")
@@ -25,8 +27,8 @@ public class CommentStaffController {
 
     @PostMapping("/create")
     public ResponseEntity<?> createComment(@Valid @RequestBody CreateCommentRequest createCommentRequest){
-        var newComment = commentsDatabaseService.createComment(createCommentRequest);
-        return ResponseEntity.ok(newComment);
+        commentsDatabaseService.createComment(createCommentRequest);
+        return ResponseEntity.ok(new ResponseWithMessage("comment.created.successfully"));
     }
     @GetMapping("/get-all")
     public ResponseEntity<?> getAllComment(@RequestParam(required = false)Optional<Integer> page){
@@ -36,7 +38,7 @@ public class CommentStaffController {
         return ResponseEntity.ok(result);
     }
     @GetMapping("/get-one")
-    public ResponseEntity<?> getOneComment(@RequestParam(required = true) int comment_id){
+    public ResponseEntity<?> getOneComment(@RequestParam UUID comment_id){
         var comment = commentsDatabaseService.getCommentByIdNotDeleted(comment_id);
         return ResponseEntity.ok(comment);
     }
@@ -47,22 +49,22 @@ public class CommentStaffController {
     }
     @PutMapping("/update")
     public ResponseEntity<?> updateComment(@Valid @RequestBody UpdateCommentRequest updateCommentRequest ,
-                                           @RequestParam(required = true) int comment_id){
-        var updatedComment = commentsDatabaseService.updateComment(comment_id,updateCommentRequest);
-        return ResponseEntity.ok(updatedComment);
+                                           @RequestParam UUID comment_id){
+        commentsDatabaseService.updateComment(comment_id,updateCommentRequest);
+        return ResponseEntity.ok(new ResponseWithMessage("comment.status.updated.successfully"));
     }
     @PutMapping("/move-to-trash")
-    public ResponseEntity<?> moveCommentToTrash(@RequestParam(required = true) int comment_id ){
+    public ResponseEntity<?> moveCommentToTrash(@RequestParam UUID comment_id ){
         commentsDatabaseService.moveCommentToTrash(comment_id);
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(new ResponseWithMessage("comment.moved.to.trash.successfully"));
     }@PutMapping("/restore-from-trash")
-    public ResponseEntity<?> RestoreCommentFromTrash(@RequestParam(required = true) int comment_id){
-        var restoredCommentFromTrash = commentsDatabaseService.restoreCommentFromTrash(comment_id);
-        return ResponseEntity.ok(restoredCommentFromTrash);
+    public ResponseEntity<?> RestoreCommentFromTrash(@RequestParam UUID comment_id){
+        commentsDatabaseService.restoreCommentFromTrash(comment_id);
+        return ResponseEntity.ok(new ResponseWithMessage("comment.restore.from.trash.successfully"));
     }
     @DeleteMapping("/delete")
-    public ResponseEntity<?> createComment(@RequestParam(required = true) int comment_id){
+    public ResponseEntity<?> deleteComment(@RequestParam UUID comment_id){
         commentsDatabaseService.deleteComment(comment_id);
-        return ResponseEntity.ok(null);
+        return ResponseEntity.ok(new ResponseWithMessage("comment.deleted.from.trash.successfully"));
     }
 }

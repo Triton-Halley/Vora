@@ -11,20 +11,22 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.UUID;
+
 @Repository
-public interface IAttachmentRepository extends JpaRepository<Attachment, Integer> {
+public interface IAttachmentRepository extends JpaRepository<Attachment, UUID> {
 
 
-    @Query("select attachment from Attachment attachment where attachment.id =:integer and attachment.deleted !=1")
-    Optional<Attachment> findByIdNotDeleted(Integer integer);
+    @Query("select attachment from Attachment attachment where attachment.id =:id and attachment.deleted !=1")
+    Optional<Attachment> findByIdNotDeleted(UUID id);
 
     @Query("select attachment from  Attachment  attachment where attachment.deleted !=1")
     Page<Attachment> findAllNotDeletedPageable(Pageable pageable);
 
-    @Query("select attachment from Attachment attachment where attachment.id =:integer and attachment.deleted =1")
-    Optional<Attachment> findByIdDeleted(Integer integer);
+    @Query("select attachment from Attachment attachment where attachment.id =:id and attachment.deleted =1")
+    Optional<Attachment> findByIdDeleted(UUID id);
 
     @Modifying
     @Query("update Article a set a.coverImage = null where a.coverImage.id =:attachmentId")
-    void unlinkAttachmentFromArticle(@Param("attachmentId") Integer attachmentId);
+    void unlinkAttachmentFromArticle(@Param("attachmentId") UUID attachmentId);
 }

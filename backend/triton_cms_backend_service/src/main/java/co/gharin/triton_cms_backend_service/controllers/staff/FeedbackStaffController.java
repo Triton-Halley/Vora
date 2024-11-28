@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/feedback")
@@ -32,7 +33,7 @@ public class FeedbackStaffController {
     }
 
     @GetMapping("/get_one")
-    public ResponseEntity<?> get_one (@RequestParam String id){
+    public ResponseEntity<?> get_one (@RequestParam UUID id){
         var feedback = feedbackDBService.get_one_feedback(id);
         return ResponseEntity.ok(feedback);
     }
@@ -45,19 +46,19 @@ public class FeedbackStaffController {
     }
 
     @PutMapping("/move_to_trash")
-    public ResponseEntity<?> move_feedback_to_trash(@RequestParam String id){
+    public ResponseEntity<?> move_feedback_to_trash(@RequestParam UUID id){
         feedbackDBService.move_feedback_to_trash(id);
         return ResponseEntity.ok(new ResponseWithMessage("feedback.successfully.moved.to.trash"));
     }
 
     @PutMapping("/restore_from_trash")
-    public ResponseEntity<?> restore_feedback_from_trash(@RequestParam String id){
+    public ResponseEntity<?> restore_feedback_from_trash(@RequestParam UUID id){
         feedbackDBService.restore_from_trash(id);
         return ResponseEntity.ok(new ResponseWithMessage("feedback.successfully.restored.from.trash"));
     }
 
     @DeleteMapping("/delete")
-    public ResponseEntity<?> delete_feedback(@RequestParam String id){
+    public ResponseEntity<?> delete_feedback(@RequestParam UUID id){
         feedbackDBService.delete_feedback(id);
         return ResponseEntity.ok(new ResponseWithMessage("feedback.successfully.deleted"));
     }

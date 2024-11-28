@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/stocks/")
@@ -40,33 +41,33 @@ public class StocksStaffController {
     }
 
     @GetMapping("/get_one")
-    public ResponseEntity<?> get_one(@RequestParam(required = true) String id){
+    public ResponseEntity<?> get_one(@RequestParam(required = true) UUID id){
         var stock = stockDBService.get_stock_by_id(id);
         return ResponseEntity.ok(stock);
     }
 
 
     @PutMapping("/update")
-    public ResponseEntity<?> update_stock(@RequestParam(required = true) String id , @RequestBody CreateStockRequest stockRequest){
+    public ResponseEntity<?> update_stock(@RequestParam(required = true) UUID id , @RequestBody CreateStockRequest stockRequest){
         var stock = stockDBService.update_stock(id,stockRequest);
         return ResponseEntity.ok(new ResponseWithMessageAndData("stock.successfully.updated",stock));
     }
 
 
     @PutMapping("/move_to_trash")
-    public ResponseEntity<?> move_stock_to_trash(@RequestParam String id){
+    public ResponseEntity<?> move_stock_to_trash(@RequestParam UUID id){
         stockDBService.move_stock_to_trash(id);
         return ResponseEntity.ok(new ResponseWithMessage("stock.moved.to.trash"));
     }
 
     @PutMapping("/restore_from_trash")
-    public ResponseEntity<?> restore_stock_from_trash(@RequestParam String id){
+    public ResponseEntity<?> restore_stock_from_trash(@RequestParam UUID id){
         stockDBService.restore_stock_from_trash(id);
         return ResponseEntity.ok(new ResponseWithMessage("stock.restored.from.trash"));
     }
 
     @DeleteMapping("/delete")
-    public ResponseEntity<?> delete_stock_from_trash(@RequestParam String id){
+    public ResponseEntity<?> delete_stock_from_trash(@RequestParam UUID id){
         stockDBService.delete_deleted_stock(id);
         return ResponseEntity.ok(new ResponseWithMessage("stocked.deleted.from.trash"));
     }

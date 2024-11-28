@@ -32,7 +32,7 @@ public class ContactusDatabaseService implements IContactusDatabaseService{
     @Transactional(rollbackFor = Throwable.class)
     public Contactus createContactusFormMessage(PostContactUsMessageRequest contactus_data) {
         Contactus new_contactus = Contactus.builder()
-                .id(UUID.randomUUID().toString())
+                .id(UUID.randomUUID())
                 .name(contactus_data.getName())
                 .email(contactus_data.getEmail())
                 .phoneNumber(contactus_data.getPhoneNumber())
@@ -47,7 +47,7 @@ public class ContactusDatabaseService implements IContactusDatabaseService{
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void moveContactusToTrash(String contactus_id) {
+    public void moveContactusToTrash(UUID contactus_id) {
         var old_contactus = contactusRepository.findById(contactus_id).orElseThrow();
         old_contactus.setDeleted(1);
         old_contactus.setUpdated_date(new Date().getTime());
@@ -56,7 +56,7 @@ public class ContactusDatabaseService implements IContactusDatabaseService{
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void restoreContactusFromTrash(String contactus_id) {
+    public void restoreContactusFromTrash(UUID contactus_id) {
         var old_contactus = contactusRepository.findById(contactus_id).orElseThrow();
         old_contactus.setDeleted(0);
         old_contactus.setUpdated_date(new Date().getTime());
@@ -65,13 +65,13 @@ public class ContactusDatabaseService implements IContactusDatabaseService{
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void deleteContactus(String contactus_id) {
-        var old_contactus = contactusRepository.findById(contactus_id).orElseThrow();
+    public void deleteContactus(UUID contactus_id) {
+        var old_contactus = contactusRepository.findContactusByIdAndDeleted(contactus_id).orElseThrow();
         contactusRepository.delete(old_contactus);
     }
 
     @Override
-    public Contactus getContactusByIdNotDeleted(String id) {
+    public Contactus getContactusByIdNotDeleted(UUID id) {
         return contactusRepository.findContactusByIdAndNotDeleted(id).orElseThrow();
     }
 }

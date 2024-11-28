@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/staff/our-team")
@@ -40,14 +41,14 @@ public class OurTeamStaffController {
 
 
     @GetMapping("/get_one")
-    public ResponseEntity<?> get_one(@RequestParam String id){
+    public ResponseEntity<?> get_one(@RequestParam UUID id){
         var profile = ourTeamDBService.get_profile_by_id(id);
         return ResponseEntity.ok(profile);
     }
 
 
     @PutMapping("/update")
-    public ResponseEntity<?> update_ourTeam(@RequestParam String id ,
+    public ResponseEntity<?> update_ourTeam(@RequestParam UUID id ,
                                             @RequestBody CreateOurTeamProfileRequest ourTeamProfileRequest){
         var update = ourTeamDBService.update_profile(id, ourTeamProfileRequest);
         return ResponseEntity.ok(new ResponseWithMessageAndData("profile.updated.successfully",update));
@@ -55,19 +56,19 @@ public class OurTeamStaffController {
 
 
     @PutMapping("/move_to_trash")
-    public ResponseEntity<?> move_profile_to_trash(@RequestParam String id){
+    public ResponseEntity<?> move_profile_to_trash(@RequestParam UUID id){
         ourTeamDBService.move_profile_to_trash(id);
         return ResponseEntity.ok(new ResponseWithMessage("profile.moved.to.trash"));
     }
 
     @PutMapping("/restore_from_trash")
-    public ResponseEntity<?> restore_profile_from_trash(@RequestParam String id){
+    public ResponseEntity<?> restore_profile_from_trash(@RequestParam UUID id){
         ourTeamDBService.restore_profile_from_trash(id);
         return ResponseEntity.ok(new ResponseWithMessage("profile.restored.from.trash"));
     }
 
         @DeleteMapping("/delete")
-    public ResponseEntity<?> delete_profile_from_trash(@RequestParam String id){
+    public ResponseEntity<?> delete_profile_from_trash(@RequestParam UUID id){
         ourTeamDBService.delete_deleted_profile(id);
         return ResponseEntity.ok(new ResponseWithMessage("profile.deleted.from.trash"));
     }

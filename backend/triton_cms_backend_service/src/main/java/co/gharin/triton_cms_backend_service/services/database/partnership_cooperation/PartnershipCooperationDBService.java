@@ -29,7 +29,7 @@ public class PartnershipCooperationDBService implements IPartnerShipCooperationD
     public PartnershipCooperationRequest createApplication(CreatePartnershipCooperationRequest pcr) {
         PartnershipCooperationRequest request =
                 PartnershipCooperationRequest.builder()
-                        .id(UUID.randomUUID().toString())
+                        .id(UUID.randomUUID())
                         .application(pcr.getApplication())
                         .create_date(new Date().getTime())
                         .update_date(new Date().getTime())
@@ -47,13 +47,13 @@ public class PartnershipCooperationDBService implements IPartnerShipCooperationD
     }
 
     @Override
-    public PartnershipCooperationRequest getApplication(String id) {
+    public PartnershipCooperationRequest getApplication(UUID id) {
         return repository.findByIdAndNotDeleted(id).orElseThrow();
     }
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public PartnershipCooperationRequest updateApplication(String id, CreatePartnershipCooperationRequest pcr) {
+    public PartnershipCooperationRequest updateApplication(UUID id, CreatePartnershipCooperationRequest pcr) {
         var old_pcr = repository.findByIdAndNotDeleted(id).orElseThrow();
         old_pcr.setApplication(pcr.getApplication());
         old_pcr.setUpdate_date(new Date().getTime());
@@ -62,7 +62,7 @@ public class PartnershipCooperationDBService implements IPartnerShipCooperationD
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void moveApplicationToTrash(String id) {
+    public void moveApplicationToTrash(UUID id) {
         var old_pcr = repository.findByIdAndNotDeleted(id).orElseThrow();
         old_pcr.setDelete(1);
         repository.save(old_pcr);
@@ -70,24 +70,24 @@ public class PartnershipCooperationDBService implements IPartnerShipCooperationD
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void RestoreApplicationFromTrash(String id) {
-        var old_pcr = repository.findByIdAndNotDeleted(id).orElseThrow();
+    public void restoreApplicationFromTrash(UUID id) {
+        var old_pcr = repository.findByIdAndDeleted(id).orElseThrow();
         old_pcr.setDelete(0);
         repository.save(old_pcr);
     }
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void deleteApplication(String id) {
-        var old_pcr = repository.findByIdAndNotDeleted(id).orElseThrow();
+    public void deleteApplication(UUID id) {
+        var old_pcr = repository.findByIdAndDeleted(id).orElseThrow();
         repository.delete(old_pcr);
     }
 
     @Override
     @Transactional(rollbackFor = Throwable.class)
-    public void updateApplicationStatus(String id, UpdatePartnershipApplicationStatus applicationStatus) {
+    public void updateApplicationStatus(UUID id, UpdatePartnershipApplicationStatus applicationStatus) {
         var old_pcr = repository.findByIdAndNotDeleted(id).orElseThrow();
-        old_pcr.setStatus(applicationStatus.getStatus());
+        old_pcr.setStatus(Feedback.StatusEnum.valueOf(applicationStatus.getStatus()));
         old_pcr.setResponse_message(applicationStatus.getResponse_message());
         repository.save(old_pcr);
     }

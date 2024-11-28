@@ -7,6 +7,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Table(name = "our_team")
 @Entity
 @Data
@@ -15,9 +17,9 @@ import lombok.NoArgsConstructor;
 @Builder
 public class OurTeam {
 
-    @Column(name = "id")
     @Id
-    private String id;
+    @Column(name = "id")
+    private UUID id;
 
     @Column(name = "name")
     private String name;

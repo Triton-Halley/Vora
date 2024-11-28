@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Null;
 import lombok.Data;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Data
 public class UpdateArticleRequest {
@@ -23,7 +24,7 @@ public class UpdateArticleRequest {
 
     private List<Map<String,Object>> content;
 
-    private Integer coverImage_id;
+    private UUID coverImage_id;
 
     private String summery;
 

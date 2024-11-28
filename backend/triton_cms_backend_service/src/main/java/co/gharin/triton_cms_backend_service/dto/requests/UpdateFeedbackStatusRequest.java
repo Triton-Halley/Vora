@@ -7,14 +7,15 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateFeedbackStatusRequest {
 
     @NotNull(message = "feedback Id is required")
-    @NotBlank(message = "feedback Id is required")
-    private String id;
+    private UUID id;
 
     @NotBlank(message = "feedback status is required")
     @NotNull(message = "feedback status is required")

@@ -8,17 +8,18 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface IOurTeamRepository extends JpaRepository<OurTeam,String> {
+public interface IOurTeamRepository extends JpaRepository<OurTeam, UUID> {
 
 
     @Query("select o from OurTeam o where o.deleted!=1")
     Page<OurTeam> getNotDeletedProfilesPerPage(Pageable pageable);
 
     @Query("select o from OurTeam o where o.id =:id and o.deleted!=1")
-    Optional<OurTeam> getNotDeletedOurTeamById(String id);
+    Optional<OurTeam> getNotDeletedOurTeamById(UUID id);
 
     @Query("select o from OurTeam o where o.id =:id and o.deleted=1")
-    Optional<OurTeam> getDeletedOurTeamById(String id);
+    Optional<OurTeam> getDeletedOurTeamById(UUID id);
 }

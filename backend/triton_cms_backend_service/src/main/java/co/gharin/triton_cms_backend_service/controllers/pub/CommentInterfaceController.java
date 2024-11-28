@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/interface/comments/")
@@ -28,7 +29,7 @@ public class CommentInterfaceController {
     }
 
     @GetMapping("/get-all")
-    public ResponseEntity<?> getAllComment(@RequestParam(required = false)Optional<Integer> page , @RequestParam int article_id)
+    public ResponseEntity<?> getAllComment(@RequestParam(required = false)Optional<Integer> page , @RequestParam UUID article_id)
     {
         var publishComments = commentsDatabaseService.getPublishCommentsPerPageByArticleId(article_id,page);
         var result = utilityFunctionsService.getPageDetail(publishComments);
