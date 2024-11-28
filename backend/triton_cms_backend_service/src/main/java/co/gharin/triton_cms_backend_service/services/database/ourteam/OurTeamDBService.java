@@ -3,6 +3,7 @@ package co.gharin.triton_cms_backend_service.services.database.ourteam;
 import co.gharin.triton_cms_backend_service.dto.requests.CreateOurTeamProfileRequest;
 import co.gharin.triton_cms_backend_service.entities.OurTeam;
 import co.gharin.triton_cms_backend_service.services.database.attachments.IAttachmentsDBService;
+import co.gharin.triton_cms_backend_service.services.database.ourteamrole.IOurTeamRoleDBService;
 import co.gharin.triton_cms_backend_service.services.repositories.IOurTeamRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,10 +20,12 @@ public class OurTeamDBService implements IOurTeamDBService {
     private final IOurTeamRepository ourTeamRepository;
 
     private final IAttachmentsDBService attachmentsDBService;
+    private final IOurTeamRoleDBService ourTeamRoleDBService;
 
-    public OurTeamDBService(IOurTeamRepository ourTeamRepository, IAttachmentsDBService attachmentsDBService) {
+    public OurTeamDBService(IOurTeamRepository ourTeamRepository, IAttachmentsDBService attachmentsDBService, IOurTeamRoleDBService ourTeamRoleDBService) {
         this.ourTeamRepository = ourTeamRepository;
         this.attachmentsDBService = attachmentsDBService;
+        this.ourTeamRoleDBService = ourTeamRoleDBService;
     }
 
 
@@ -30,10 +33,11 @@ public class OurTeamDBService implements IOurTeamDBService {
     @Transactional(rollbackFor = Throwable.class)
     public OurTeam create_profile(CreateOurTeamProfileRequest ourTeamProfileRequest) {
         var attachment = attachmentsDBService.getAttachmentByIdOptional(ourTeamProfileRequest.getAttachment_id());
+        var role = ourTeamRoleDBService.get_role_by_id(ourTeamProfileRequest.getRole_id());
         var new_profile = OurTeam.builder()
                 .id(UUID.randomUUID())
                 .name(ourTeamProfileRequest.getName())
-                .role(ourTeamProfileRequest.getRole())
+                .role(role)
                 .description(ourTeamProfileRequest.getDescription())
                 .created_date(new Date().getTime())
                 .updated_date(new Date().getTime())
@@ -61,8 +65,9 @@ public class OurTeamDBService implements IOurTeamDBService {
             if(ourTeamProfileRequest.getName() != null){
                 old_profile.setName(ourTeamProfileRequest.getName());
             }
-            if(ourTeamProfileRequest.getRole() != null){
-                old_profile.setRole(ourTeamProfileRequest.getRole());
+            if(ourTeamProfileRequest.getRole_id() != null){
+                var role = ourTeamRoleDBService.get_role_by_id(ourTeamProfileRequest.getRole_id());
+                old_profile.setRole(role);
 
             }
             if(ourTeamProfileRequest.getDescription() != null){

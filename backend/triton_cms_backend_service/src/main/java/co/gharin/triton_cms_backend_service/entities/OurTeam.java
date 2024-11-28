@@ -24,8 +24,9 @@ public class OurTeam {
     @Column(name = "name")
     private String name;
 
-    @Column(name = "role")
-    private String role;
+    @OneToOne
+    @JoinColumn(name = "role_id")
+    private OurTeamRole role;
 
     @Column(name = "description")
     private String description;

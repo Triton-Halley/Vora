@@ -18,9 +18,8 @@ public class CreateOurTeamProfileRequest {
     private String name;
 
 
-    @NotNull(message = "role field must not be null")
-    @NotBlank(message = "role field must not be empty")
-    private String role;
+    @NotNull(message = "role_id field must not be null")
+    private UUID role_id;
 
     private String description;
 
