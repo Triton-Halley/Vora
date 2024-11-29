@@ -40,8 +40,8 @@ public class AttachmentController {
             newAttach.setFileName(fileUniqName);
             newAttach.setType(type);
             fileStorageService.saveFile(file, fileUniqName);
-            attachmentsDBService.createAttachment(newAttach);
-            return ResponseEntity.ok(new ResponseWithMessage("file.uploaded.successfully"));
+            var attachment = attachmentsDBService.createAttachment(newAttach);
+            return ResponseEntity.ok(attachment);
         } else {
             throw new NotSupportedException(type + " file not supported");
         }

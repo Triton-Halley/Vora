@@ -4,6 +4,7 @@ import co.gharin.triton_cms_backend_service.dto.requests.article.CreateOurTeamRo
 import co.gharin.triton_cms_backend_service.entities.OurTeamRole;
 import org.springframework.data.domain.Page;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -12,7 +13,8 @@ public interface IOurTeamRoleDBService {
     OurTeamRole create_role(CreateOurTeamRole createOurTeamRole);
     
     Page<OurTeamRole> get_role_perpage(Optional<Integer> page , Optional<Integer> length);
-    
+    List<OurTeamRole> get_roles();
+
     OurTeamRole get_role_by_id(UUID id);
     
     OurTeamRole update_role(UUID id , CreateOurTeamRole updateOurTeamRole);

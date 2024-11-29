@@ -1,6 +1,7 @@
 package co.gharin.triton_cms_backend_service.controllers.staff;
 
 import co.gharin.triton_cms_backend_service.dto.requests.article.CreateOurTeamRole;
+import co.gharin.triton_cms_backend_service.dto.responses.DefaultResponse;
 import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessage;
 import co.gharin.triton_cms_backend_service.dto.responses.ResponseWithMessageAndData;
 import co.gharin.triton_cms_backend_service.services.database.ourteamrole.IOurTeamRoleDBService;
@@ -9,6 +10,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -36,6 +38,11 @@ public class OurTeamRoleStaffController {
         var result = utilityFunctionsService.getPageDetail(roles);
         result.put("data",roles.toList());
         return ResponseEntity.ok(result);
+    }
+    @GetMapping("/get_all_roles")
+    private ResponseEntity<?> get_all_roles(){
+        var roles = ourTeamRoleDBService.get_roles();
+        return ResponseEntity.ok(new DefaultResponse(roles));
     }
     @GetMapping("/get_one")
     private ResponseEntity<?> get_one_role(@RequestParam UUID id){
