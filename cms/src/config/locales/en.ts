@@ -43,7 +43,7 @@ export default {
         article: {
             header: {
                 articles: "Articles",
-                newArticle:"New Article"
+                newArticle: "New Article"
             },
             filterButton: {
                 search: {
@@ -82,10 +82,12 @@ export default {
                     articleStatus: {
                         publish: "Publish",
                         draft: "Draft",
-                        review: "Review"
+                        review: "Review",
+                        archive: "Archive"
                     },
                     save: "Save",
-                    cancel: "Cancel"
+                    cancel: "Cancel",
+                    minute: "Minute"
                 }
             },
             metatags: {
@@ -465,6 +467,33 @@ export default {
                 }
             }
         },
+        ourteamRole: {
+            header: {
+                teamRole: "Team Role",
+                back: "Back"
+            },
+            filterButton: {
+                search: {
+                    placeholder: "Search"
+                },
+            },
+            buttons: {
+                "create_role": "Create Role"
+            },
+            table: {
+                header: {
+                    id: "ID",
+                    name: "Name",
+                    dateCreated: "Date Created",
+                    lastUpdate: "Last Update"
+                }
+            },
+            form: {
+                labels: {
+                    name: "Name",
+                },
+            }
+        },
         ourteam: {
             header: {
                 ourteam: "Our Team",
@@ -530,12 +559,15 @@ export default {
             "are_you_sure_?": "Are you sure ?",
             "article_created_successfully": "Article created successfully",
             "article_updated_successfully": "Article updated successfully",
+            "article.moved.to.trash.successfully": "Article moved to trash successfully",
             "asset_successfully_uploaded": "Asset successfully uploaded",
             "asset_successfully_deleted": "Asset successfully deleted",
             "alt_attribute_image_edit_description": "A brief image description for screen readers and SEO",
             "no_index_attribute_image_edit_description": "This image won't be indexed by search engines",
             "asset_attribute_updated_successfully": "Asset attribute updated successfully",
             "category_successfully_moved_to_trash": "Category successfully moved to trash",
+            "category.created.successfully": "Category created successfully",
+            "category.updated.successfully": "Category updated successfully",
             "user_successfully_moved_to_trash": "User successfully moved to trash",
             "user_successfully_created": "User successfully created",
             "user_successfully_updated": "User successfully updated",
@@ -555,7 +587,10 @@ export default {
             "partnership_request_moved_to_trash_successfully": "Partnership Request Moved to Trash Successfully",
             "contact_us_request_moved_to_trash_successfully": "Contact us Request Moved to Trash Successfully",
             "feedback_moved_to_trash_successfully": "Feedback Moved to Trash Successfully",
-            "update_feedback_status_successfully": "Feedback Status Updated Successfully"
+            "update_feedback_status_successfully": "Feedback Status Updated Successfully",
+            "update.role.successfully": "Role Updated Successfully",
+            "role.move.to.trash.successfully": "Role Move to Trash Successfully",
+            "role.created.successfully": "Role Created Successfully"
         },
         signin: {
             form: {

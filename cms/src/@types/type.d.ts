@@ -47,6 +47,14 @@ export type TResponseError = {
 export type TResponseWithMessage = {
     message: string;
 }
+export type TResponseWithMessageAndData<T = unknown> = {
+    message: string;
+    data: T
+}
+
+export type TDefaultResponse<T = unknown> = {
+    data: T
+}
 
 export type TPerpageRequest = {
     page?: number;

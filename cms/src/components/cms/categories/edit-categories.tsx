@@ -3,11 +3,15 @@ import CategoryForm from './categories-form/category-form'
 import { TGetCategoryResponse } from '@/services/api/category-api';
 
 
-export default function EditCategories({ categoryData }: { categoryData?: TGetCategoryResponse }) {
+export interface IEditCategoryProps {
+    data?: TGetCategoryResponse
+}
+
+export default function EditCategories(props?: IEditCategoryProps) {
     return (
         <div className='w-full flex justify-center'>
             <div className='w-10/12 mt-5'>
-                <CategoryForm categoryData={categoryData} />
+                <CategoryForm data={props?.data} />
             </div>
         </div>
     )

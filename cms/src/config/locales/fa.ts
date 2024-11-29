@@ -78,10 +78,12 @@ export default {
                     "articleStatus": {
                         "publish": "انتشار",
                         "draft": "پیش‌نویس",
-                        "review": "بررسی"
+                        "review": "بررسی",
+                        archive: "بایگانی"
                     },
                     "save": "ذخیره",
-                    "cancel": "لغو"
+                    "cancel": "لغو",
+                    minute: "دقیقه"
                 }
             },
             "metatags": {
@@ -483,6 +485,33 @@ export default {
             }
 
         },
+        ourteamRole: {
+            header: {
+                teamRole: "سمت ها",
+                back: "بازگشت"
+            },
+            filterButton: {
+                search: {
+                    placeholder: "جستجو"
+                },
+            },
+            buttons: {
+                "create_role": "ایجاد سمت"
+            },
+            table: {
+                header: {
+                    id: "شناسه",
+                    name: "نام",
+                    dateCreated: "تاریخ ایجاد",
+                    lastUpdate: "آخرین بروزرسانی"
+                }
+            },
+            form: {
+                labels: {
+                    name: "نام",
+                },
+            }
+        },
         stocks: {
             header: {
                 stocks: "سهام ها",
@@ -515,12 +544,15 @@ export default {
             "are_you_sure_?": "آیا مطمئن هستید؟",
             "article_created_successfully": "مقاله با موفقیت ایجاد شد",
             "article_updated_successfully": "مقاله با موفقیت به‌روزرسانی شد",
+            "article.moved.to.trash.successfully": "مقاله با موفقیت به سطل زباله انتقال یافت",
             "asset_successfully_uploaded": "منبع با موفقیت بارگذاری شد",
             "asset_successfully_deleted": "منبع با موفقیت حذف شد",
             "alt_attribute_image_edit_description": "توضیح مختصر تصویر برای خوانندگان صفحه و SEO",
             "no_index_attribute_image_edit_description": "این تصویر توسط موتورهای جستجو ایندکس نخواهد شد",
             "asset_attribute_updated_successfully": "ویژگی منبع با موفقیت به‌روزرسانی شد",
             "category_successfully_moved_to_trash": "دسته‌بندی با موفقیت به سطل زباله منتقل شد",
+            "category.created.successfully": "دسته بندی جدید با موفقیت ایجاد شد",
+            "category.updated.successfully": "دسته بندی با موفقیت بروزرسانی شد",
             "user_successfully_moved_to_trash": "کاربر با موفقیت به سطل زباله منتقل شد",
             "user_successfully_created": "کاربر با موفقیت ایجاد شد",
             "user_successfully_updated": "کاربر با موفقیت به‌روزرسانی شد",

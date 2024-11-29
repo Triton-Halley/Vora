@@ -1,5 +1,5 @@
 "use client"
-import React, { Fragment, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import {
     Table,
     TableBody,
@@ -15,7 +15,7 @@ import { FiEdit, FiEdit2 } from "react-icons/fi";
 import { AiFillDelete } from "react-icons/ai";
 import { MdDeleteOutline } from "react-icons/md";
 import Link from 'next/link';
-import { useGetAllCategoryPerPage, useMoveToTrashCategoryByIdMutation } from '@/hooks/api-hooks/useCategories';
+import { useMoveToTrashCategoryByIdMutation } from '@/hooks/api-hooks/useCategories';
 import { Loading } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -24,27 +24,39 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from "@/components/ui/popover"
+import { TPageableResponse } from '@/@types/type'
+import { TGetCategoryResponse } from '@/services/api/category-api'
+import { usePathname, useRouter } from 'next/navigation'
+import { Application_Layout_Direction, dashboardPagesURL } from '@/config/application'
 
 
-export default function CategoryTable() {
-    const [page, setPage] = useState(0)
+export interface ICategoryTableProps {
+    data: TPageableResponse<TGetCategoryResponse>
+}
+
+export default function CategoryTable({ data }: ICategoryTableProps) {
     const scopeT = useScopedI18n("dashboard");
-    const { data: categories, isFetching, refetch } = useGetAllCategoryPerPage(page)
-    const { mutateAsync: moveToTrash } = useMoveToTrashCategoryByIdMutation()
+    const { mutateAsync: moveToTrash } = useMoveToTrashCategoryByIdMutation();
+    const router = useRouter();
+    const path = usePathname();
+    const appDirection = Application_Layout_Direction
     const [deletePopoverOpen, setDeletePopoverOpen] = useState<{
-        row_id: number | null,
+        row_id: string | null,
         isOpen: boolean
     }>({
         isOpen: false,
         row_id: null
     });
 
+    useEffect(() => {
+        router.refresh()
+    }, [path])
+
     return (
         <div className='mt-5'>
             <Table>
                 <TableHeader>
                     <TableRow >
-                        <TableHead>{scopeT("category.table.header.id")}</TableHead>
                         <TableHead>{scopeT("category.table.header.name")}</TableHead>
                         <TableHead >{scopeT("category.table.header.description")}</TableHead>
                         <TableHead>{scopeT("category.table.header.author")}</TableHead>
@@ -55,19 +67,15 @@ export default function CategoryTable() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {isFetching && <TableRow>
-                        <TableCell align='center' colSpan={9}><Loading /></TableCell>
-                    </TableRow>}
-                    {categories && categories.data.map((category, index) => {
-                        return <Fragment key={`category-row-${index}`}>
+                    {data.data.map((category, index) => {
+                        return <Fragment key={`${category.id}`}>
                             <TableRow >
-                                <TableCell>{category.id}</TableCell>
                                 <TableCell>{category.name}</TableCell>
                                 <TableCell className='text-ellipsis text-nowrap overflow-hidden max-w-xs'>{category.description}</TableCell>
                                 <TableCell>{category.user.name}</TableCell>
                                 <TableCell>{new Date(category.update_date).toISOString()}</TableCell>
                                 <TableCell>{new Date(category.created_date).toISOString()}</TableCell>
-                                <TableCell align='center'><Link href={`/categories/edit/${category.id}`} target='_blank' className='text-lg'><FiEdit2 /></Link></TableCell>
+                                <TableCell align='center'><Link href={`${dashboardPagesURL.categories}/edit/${category.id}`} className='text-lg'><FiEdit2 /></Link></TableCell>
                                 <TableCell align='center'>
                                     <Popover open={deletePopoverOpen.row_id === category.id && deletePopoverOpen.isOpen}>
                                         <PopoverTrigger asChild>
@@ -78,10 +86,16 @@ export default function CategoryTable() {
                                             <div className='flex gap-2'>
                                                 <Button variant={"outline"}>{scopeT("general.popover.cancel")}</Button>
                                                 <Button variant={"default"} className='bg-red-500' onClick={async (e) => {
-                                                    const response = await moveToTrash(category.id);
-                                                    refetch();
-                                                    toast.success("Category successfully moved to trash")
-                                                    setDeletePopoverOpen({ row_id: null, isOpen: false })
+                                                    await moveToTrash(category.id, {
+                                                        onError(error) {
+                                                            toast.error(error.message)
+                                                        },
+                                                        onSuccess() {
+                                                            toast.success(scopeT("messages.category_successfully_moved_to_trash"))
+                                                            setDeletePopoverOpen({ row_id: null, isOpen: false })
+                                                            router.refresh()
+                                                        }
+                                                    });
                                                 }}>{scopeT("general.popover.delete")}</Button>
                                             </div>
                                         </PopoverContent>
@@ -95,19 +109,18 @@ export default function CategoryTable() {
                 </TableBody>
                 <TableFooter>
                     <TableRow>
-                        <TableCell colSpan={8} align='right' className='w-full'>
-                            <Button className='mr-2' variant={"outline"} disabled={!categories?.meta.page.hasPrevious} onClick={() => {
-                                setPage((prev) => prev - 1)
-                            }}><IoIosArrowBack /></Button>
-                            {/* <span>{categories?.pages}</span> */}
+                        <TableCell colSpan={12} align={appDirection === "rtl" ? "left" : "right"} className='w-full'>
+                            <Button className='mr-2' variant={"outline"} disabled={!data?.meta.page.hasPrevious} onClick={() => {
+                                router.push(`categories?page=${data.meta.page.previousPage}`)
+                            }}>
+                                {appDirection === "rtl" ? <IoIosArrowForward /> : <IoIosArrowBack />}
+
+                            </Button>
                             <Button variant={"outline"} onClick={() => {
-                                setPage((prev) => prev + 1)
-                            }} disabled={!categories?.meta.page.hasNext}><IoIosArrowForward /></Button>
-                            {/* previous */}
-                            {/* current page */}
-                            {/* of */}
-                            {/* total page */}
-                            {/* next */}
+                                router.push(`categories?page=${data.meta.page.nextPage}`)
+                            }} disabled={!data?.meta.page.hasNext}>
+                                {appDirection === "rtl" ? <IoIosArrowBack /> : <IoIosArrowForward />}
+                            </Button>
                         </TableCell>
                     </TableRow>
                 </TableFooter>

@@ -44,18 +44,18 @@ export default function ArticleForm({ form, formSubmitFunction }: { form: UseFor
                                 <FormControl>
                                     <Input placeholder={scopeT("article.edit.form.labels.title")} {...field} className='rounded-full py-5 px-2 bg-white' />
                                 </FormControl>
-                                <FormMessage />
+                                <FormMessage className='text-red-600' />
                             </FormItem>
                         )}>
                         </FormField>
                         <FormField control={form.control} name='readingTime' render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel>{scopeT("article.edit.form.labels.readingTime")}</FormLabel>
+                                <FormLabel>{scopeT("article.edit.form.labels.readingTime")} ({scopeT("article.edit.form.minute")})</FormLabel>
                                 <FormControl>
                                     <Input type='number' {...form.register("readingTime")} {...field} placeholder={scopeT("article.edit.form.labels.readingTime")}
                                         onChange={(e) => field.onChange(Number.isNaN(e.target.value) ? 0 : Number(e.target.value))} className='rounded-full py-5 px-2 bg-white' />
                                 </FormControl>
-                                <FormMessage />
+                                <FormMessage className='text-red-600' />
                             </FormItem>
                         )}>
                         </FormField>
@@ -72,11 +72,12 @@ export default function ArticleForm({ form, formSubmitFunction }: { form: UseFor
                                         <SelectContent className='bg-white rounded-2xl !z-[60]'>
                                             <SelectItem value={"1"}>{scopeT("article.edit.form.articleStatus.publish")}</SelectItem>
                                             <SelectItem value="0">{scopeT("article.edit.form.articleStatus.draft")}</SelectItem>
-                                            {/* <SelectItem value="">{scopeT("article.edit.form.articleStatus.review")}</SelectItem> */}
+                                            <SelectItem value="2">{scopeT("article.edit.form.articleStatus.archive")}</SelectItem>
+                                            <SelectItem value="3">{scopeT("article.edit.form.articleStatus.review")}</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </FormControl>
-                                <FormMessage />
+                                <FormMessage className='text-red-600' />
                             </FormItem>
                         )}>
                         </FormField>
@@ -101,7 +102,7 @@ export default function ArticleForm({ form, formSubmitFunction }: { form: UseFor
                                         </SelectContent>
                                     </Select>
                                 </FormControl>
-                                <FormMessage />
+                                <FormMessage className='text-red-600' />
                             </FormItem>
                         )}>
                         </FormField>
@@ -117,7 +118,7 @@ export default function ArticleForm({ form, formSubmitFunction }: { form: UseFor
                                         {...field}
                                     />
                                 </FormControl>
-                                <FormMessage />
+                                <FormMessage className='text-red-600' />
                             </FormItem>
                         )}>
                         </FormField>

@@ -21,6 +21,7 @@ import { TGetArticleResponse } from '@/services/api/article-api'
 import { TGetAttachmentResponse } from '@/services/api/attachment-api'
 import { useAppArticleDispatch, useAppArticleSelector } from '@/lib/hooks'
 import { addMetatags, resetMetatags } from '@/lib/features/article/articleSlice'
+import { dashboardPagesURL } from '@/config/application'
 const PlateEditor = dynamic(
     () =>
         import("@/components/plate/plate-editor").then(
@@ -30,9 +31,9 @@ const PlateEditor = dynamic(
 );
 
 const formSchema = z.object({
-    title: z.string(),
-    category: z.string(),
-    status: z.string(),
+    title: z.string().min(1, "Please choose a Title for Article"),
+    category: z.string().min(1, "Please choose a Category for Article"),
+    status: z.string().min(1, "Please Choose Status"),
     readingTime: z.number().optional(),
     summery: z.string().optional()
     // tags: z.string()
@@ -98,7 +99,7 @@ export default function ArticleEdit({ article }: TArticleEditType) {
                 },
                 onSuccess() {
                     toast.success(scopeT("messages.article_updated_successfully"))
-                    router.push("/dashboard/articles")
+                    router.push(dashboardPagesURL.articles)
                 },
             })
 

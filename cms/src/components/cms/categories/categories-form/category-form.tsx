@@ -31,18 +31,20 @@ const formSchema = z.object({
 
 export type FormValues = z.infer<typeof formSchema>;
 
+export interface ICategoryFormProps {
+    data?: TGetCategoryResponse
+}
 
-
-export default function CategoryForm({ categoryData }: { categoryData?: TGetCategoryResponse }) {
+export default function CategoryForm(props?: ICategoryFormProps) {
     const scopeT = useScopedI18n("dashboard");
     const isEditing = usePathname().includes("edit")
     const { mutateAsync: create_category } = useCreateCategoryMutation()
     const { mutateAsync: update_category } = useUpdateCategoryByIdMutation();
 
     const defaultValues: FormValues = useMemo(() => ({
-        description: categoryData?.description ?? "",
-        name: categoryData?.name ?? ""
-    }), [categoryData])
+        description: props?.data?.description ?? "",
+        name: props?.data?.name ?? ""
+    }), [props?.data])
 
     const form = useForm<FormValues>({
         resolver: zodResolver(formSchema),
@@ -54,20 +56,33 @@ export default function CategoryForm({ categoryData }: { categoryData?: TGetCate
             create_category({
                 name: values.name,
                 description: values.description
+            }, {
+                onError(error) {
+                    toast.error(error.message)
+                },
+                onSuccess() {
+                    toast.success(scopeT("messages.category.created.successfully"))
+                    router.push(dashboardPagesURL.categories)
+                },
             })
-            toast.success('Category created successfully')
 
-        } else if (isEditing && categoryData) {
-            const response = await update_category({
-                category_id: categoryData.id,
+        } else if (isEditing && props?.data) {
+            update_category({
+                category_id: props.data.id,
                 category: {
                     description: values.description,
                     name: values.name
                 }
+            }, {
+                onError(error, variables, context) {
+                    toast.error(error.message)
+                },
+                onSuccess() {
+                    toast.success(scopeT("messages.category.updated.successfully"))
+                    router.push(dashboardPagesURL.categories)
+                },
             })
-            toast.success('Category updated successfully')
         }
-        router.push(dashboardPagesURL.categories)
     }
     return (
         <div>

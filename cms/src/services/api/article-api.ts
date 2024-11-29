@@ -5,6 +5,7 @@ import { TGetAttachmentResponse } from "./attachment-api";
 import { TUserResponse } from "./user-api";
 import { TGetCategoryResponse } from './category-api';
 import { TMetatags } from "@/lib/features/article/articleSlice";
+import { IRequestProps } from "./pcr-api";
 
 export type TCreateArticleRequest = {
     title: string;
@@ -47,6 +48,15 @@ export type TGetArticleResponse = {
     metatags?: TMetatags
 }
 
+export interface IGetArticleById extends IRequestProps {
+    article_id: string
+}
+
+export interface IGetAllArticle extends IRequestProps {
+    page?: number;
+    length?: number;
+}
+
 export async function create_article({ article }: { article: TCreateArticleRequest }) {
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/articles/create`;
     return await apiCall(url, {
@@ -54,20 +64,22 @@ export async function create_article({ article }: { article: TCreateArticleReque
         data: article
     });
 }
-export async function get_all_article({ page }: { page?: number }) {
+export async function get_all_article(params: IGetAllArticle) {
     const query_string = new URLSearchParams();
-    if (page) query_string.append("page", page.toString());
+    if (params.page) query_string.append("page", params.page.toString());
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/articles/get-all?${query_string.toString()}`;
     return await apiCall<TPageableResponse<TGetArticleResponse>>(url, {
-        method: "GET"
+        method: "GET",
+        ...params.options
     });
 }
-export async function get_one_article({ article_id }: { article_id: number }): Promise<TGetArticleResponse> {
+export async function get_one_article(params: IGetArticleById): Promise<TGetArticleResponse> {
     const query_string = new URLSearchParams();
-    if (article_id) query_string.append("article_id", article_id.toString())
+    if (params.article_id) query_string.append("article_id", params.article_id)
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.staff}/articles/get-one?${query_string.toString()}`;
     return await apiCall<TGetArticleResponse>(url, {
-        method: "GET"
+        method: "GET",
+        ...params.options
     }) as TGetArticleResponse;
 }
 export async function update_article({ article_id, article }: { article_id: number, article: TUpdateArticleRequest }) {

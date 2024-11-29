@@ -1,28 +1,33 @@
-"use client"
 import ArticleEdit from '@/components/cms/articles/article-form/article-edit'
-import { Loading } from '@/components/ui/loading'
-import { useGetArticleById } from '@/hooks/api-hooks/useArticles'
-import { notFound } from 'next/navigation'
-import React, { useEffect } from 'react'
+import { get_one_article } from '@/services/api/article-api';
+import { cookies } from 'next/headers';
 
-export default function page({ params }: { params: { id: string } }) {
-    console.log("article id : ", params.id)
-    if (isNaN(+params.id)) {
-        return notFound()
+import React from 'react'
+
+export interface IArticleEditPageProps {
+    params: { id: string };
+    searchParams: {}
+}
+
+export default async function ArticleEditPage(props: IArticleEditPageProps) {
+    const token = cookies().get("token")
+
+    try {
+        const article = await get_one_article({
+            article_id: props.params.id, options: {
+                headers: {
+                    Cookie: `token=${token?.value}`
+                }
+            }
+        })
+        return (
+            <div>
+                <ArticleEdit article={article} />
+            </div>
+        )
+    } catch (error) {
+
     }
-    const { data: article, isFetching, refetch } = useGetArticleById({ article_id: +params.id })
 
-    useEffect(() => {
-        if (!isFetching) {
-            console.log("i'm in oage [id]")
-            refetch()
-        }
-    }, [])
 
-    return (
-        <div>
-            {isFetching && <Loading />}
-            {article && <ArticleEdit article={article} />}
-        </div>
-    )
 }

@@ -9,24 +9,24 @@ export function useCreateArticle() {
     })
 }
 
-export function useGetAllArticle({
-    page
-}: { page?: number }) {
-    return useQuery({
-        queryKey: ["get_all_article", page],
-        queryFn: () => get_all_article({ page }),
-        placeholderData: keepPreviousData
-    })
-}
+// export function useGetAllArticle({
+//     page
+// }: { page?: number }) {
+//     return useQuery({
+//         queryKey: ["get_all_article", page],
+//         queryFn: () => get_all_article({ page }),
+//         placeholderData: keepPreviousData
+//     })
+// }
 
-export function useGetArticleById({
-    article_id
-}: { article_id: number }) {
-    return useQuery({
-        queryKey: ["get_one_article", article_id],
-        queryFn: () => get_one_article({ article_id })
-    })
-}
+// export function useGetArticleById({
+//     article_id
+// }: { article_id: number }) {
+//     return useQuery({
+//         queryKey: ["get_one_article", article_id],
+//         queryFn: () => get_one_article({ article_id })
+//     })
+// }
 
 export function useUpdateArticle() {
     return useMutation({

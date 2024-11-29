@@ -16,7 +16,7 @@ import { MdDeleteOutline } from "react-icons/md";
 import Chip from '@/components/ui/chip';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { useGetAllArticle, useMoveArticleToTrashByIdMutation } from '@/hooks/api-hooks/useArticles';
+import { useMoveArticleToTrashByIdMutation } from '@/hooks/api-hooks/useArticles';
 import { Loading } from '@/components/ui/loading';
 import { toast } from 'sonner'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -25,14 +25,21 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from "@/components/ui/popover"
+import { TPageableResponse } from '@/@types/type';
+import { TGetArticleResponse } from '@/services/api/article-api';
+import { usePathname, useRouter } from 'next/navigation';
+import { Application_Layout_Direction, dashboardPagesURL } from '@/config/application';
 
+export interface IArticleTableProps {
+    data: TPageableResponse<TGetArticleResponse>
+}
 
-
-export default function ArticleTable() {
+export default function ArticleTable({ data }: IArticleTableProps) {
     const scopeT = useScopedI18n("dashboard");
-    const [page, setPage] = useState(0);
-    const { data: articles, isFetching, refetch } = useGetAllArticle({ page });
     const { mutateAsync: moveToTrash } = useMoveArticleToTrashByIdMutation();
+    const appDirection = Application_Layout_Direction;
+    const router = useRouter();
+    const path = usePathname();
     const [deletePopoverOpen, setDeletePopoverOpen] = useState<{
         row_id: number | null,
         isOpen: boolean
@@ -42,10 +49,8 @@ export default function ArticleTable() {
     });
 
     useEffect(() => {
-        if (!isFetching) {
-            refetch()
-        }
-    }, [])
+        router.refresh()
+    }, [path])
     return (
         <div className='mt-5'>
             <Table>
@@ -66,11 +71,8 @@ export default function ArticleTable() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {isFetching && <TableRow>
-                        <TableCell align='center' colSpan={11}><Loading /></TableCell>
-                    </TableRow>}
-                    {articles && articles.data.map((article, index) => {
-                        return <Fragment key={`article-row-${index}`}>
+                    {data.data.map((article, index) => {
+                        return <Fragment key={`${article.id}`}>
                             <TableRow>
                                 <TableCell>{article.id}</TableCell>
                                 <TableCell>{article.title}</TableCell>
@@ -84,7 +86,7 @@ export default function ArticleTable() {
                                 </TableCell>
                                 <TableCell>{new Date(article.update_date).toISOString()}</TableCell>
                                 <TableCell>{new Date(article.create_date).toISOString()}</TableCell>
-                                <TableCell className='text-center'><Link href={`/dashboard/articles/edit/${article.id}`} className='text-lg'><FiEdit2 /></Link></TableCell>
+                                <TableCell className='text-center'><Link href={`${dashboardPagesURL.articles}/edit/${article.id}`} className='text-lg'><FiEdit2 /></Link></TableCell>
                                 <TableCell className='text-xl'>
                                     <Popover open={deletePopoverOpen.row_id === article.id && deletePopoverOpen.isOpen}>
                                         <PopoverTrigger asChild>
@@ -95,10 +97,16 @@ export default function ArticleTable() {
                                             <div className='flex gap-2'>
                                                 <Button variant={"outline"}>{scopeT("general.popover.cancel")}</Button>
                                                 <Button variant={"default"} className='bg-red-500' onClick={async (e) => {
-                                                    const response = await moveToTrash({ article_id: article.id });
-                                                    refetch();
-                                                    toast.success("Category successfully moved to trash")
-                                                    setDeletePopoverOpen({ row_id: null, isOpen: false })
+                                                    await moveToTrash({ article_id: article.id }, {
+                                                        onError(error) {
+                                                            toast.error(error.message)
+                                                        },
+                                                        onSuccess() {
+                                                            toast.success(scopeT("messages.article.moved.to.trash.successfully"))
+                                                            router.refresh()
+                                                            setDeletePopoverOpen({ row_id: null, isOpen: false })
+                                                        }
+                                                    });
                                                 }}>{scopeT("general.popover.delete")}</Button>
                                             </div>
                                         </PopoverContent>
@@ -111,19 +119,18 @@ export default function ArticleTable() {
                 </TableBody>
                 <TableFooter>
                     <TableRow>
-                        <TableCell colSpan={12} align='right' className='w-full'>
-                            <Button className='mr-2' variant={"outline"} disabled={!articles?.meta.page.hasPrevious} onClick={() => {
-                                setPage((prev) => prev - 1)
-                            }}><IoIosArrowBack /></Button>
-                            {/* <span>{categories?.pages}</span> */}
+                        <TableCell colSpan={12} align={appDirection === "rtl" ? "left" : "right"} className='w-full'>
+                            <Button className='mr-2' variant={"outline"} disabled={!data?.meta.page.hasPrevious} onClick={() => {
+                                router.push(`articles?page=${data.meta.page.previousPage}`)
+                            }}>
+                                {appDirection === "rtl" ? <IoIosArrowForward /> : <IoIosArrowBack />}
+
+                            </Button>
                             <Button variant={"outline"} onClick={() => {
-                                setPage((prev) => prev + 1)
-                            }} disabled={!articles?.meta.page.hasNext}><IoIosArrowForward /></Button>
-                            {/* previous */}
-                            {/* current page */}
-                            {/* of */}
-                            {/* total page */}
-                            {/* next */}
+                                router.push(`articles?page=${data.meta.page.nextPage}`)
+                            }} disabled={!data?.meta.page.hasNext}>
+                                {appDirection === "rtl" ? <IoIosArrowBack /> : <IoIosArrowForward />}
+                            </Button>
                         </TableCell>
                     </TableRow>
                 </TableFooter>
