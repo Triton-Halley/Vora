@@ -211,7 +211,6 @@ DROP TABLE IF EXISTS "cms"."our_team";
 CREATE TABLE "cms"."our_team" (
   "id" uuid  NOT NULL,
   "name" varchar(256)  NOT NULL,
-  "role" varchar(256)  NOT NULL,
   "description" text ,
   "attachment_id" uuid,
   "role_id" uuid,

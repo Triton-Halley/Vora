@@ -86,7 +86,7 @@ const navigation: TNavigation[] = [
     childNav: [
       { name: 'sections', href: '#', icon: BuildingOfficeIcon, current: false },
       { name: 'ourteam', href: dashboardPagesURL.ourteam, icon: UserGroupIcon, current: false },
-      { name: 'roles', href: '#', icon: ClipboardDocumentListIcon, current: false },
+      { name: 'roles', href: dashboardPagesURL.ourteamRole, icon: ClipboardDocumentListIcon, current: false },
       { name: 'stocks', href: dashboardPagesURL.stocks, icon: PresentationChartBarIcon, current: false },
     ]
   },

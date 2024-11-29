@@ -67,7 +67,7 @@ export default function OurTeamTable(props: IOurTeamTableProps) {
                             <TableCell className='flex justify-center'><Image src={profile.attachment.url} alt='avatar' width={100} height={100} className='rounded-full w-10 h-10 object-cover' /></TableCell>
                             <TableCell className='text-center'>{profile.id}</TableCell>
                             <TableCell className='text-center'>{profile.name}</TableCell>
-                            <TableCell className='text-center'>{profile.role}</TableCell>
+                            <TableCell className='text-center'>{profile.role.name}</TableCell>
                             <TableCell className='text-ellipsis text-nowrap overflow-hidden max-w-xs'>{profile.description}</TableCell>
                             <TableCell className='text-center'>{new Date(profile.updated_date).toISOString()}</TableCell>
                             <TableCell className='text-center'>{new Date(profile.created_date).toISOString()}</TableCell>

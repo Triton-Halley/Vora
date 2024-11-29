@@ -9,7 +9,12 @@ export type TGetOurTeamResponse = {
     id: string;
     name: string;
     attachment: TGetAttachmentResponse;
-    role: string;
+    role: {
+        id: string;
+        name: string;
+        update_date: number;
+        create_date: number;
+    };
     description: string;
     created_date: number;
     updated_date: number;
@@ -17,7 +22,7 @@ export type TGetOurTeamResponse = {
 
 export type TCreateProfileRequest = {
     name: string;
-    role: string;
+    role_id: string;
     description?: string;
     attachment_id?: number;
 }
@@ -36,7 +41,7 @@ export type TUpdateProfileRequest = {
     id: string;
     profile: {
         name?: string;
-        role?: string;
+        role_id?: string;
         description?: string;
         attachment_id?: number;
     }

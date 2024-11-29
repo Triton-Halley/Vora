@@ -24,6 +24,8 @@ import { TGetAttachmentResponse } from '@/services/api/attachment-api';
 import { useDeleteAttachmentMutation, useUploadAttachmentMutation } from '@/hooks/api-hooks/useAttachments';
 import { useCreateProfileMutation, useUpdateProfileMutation } from '@/hooks/api-hooks/useOurTeam';
 import Image from 'next/image';
+import { useGetRolesQuery } from '@/hooks/api-hooks/useOurTeamRole';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const formSchema = z.object({
     name: z.string().min(1),
@@ -44,12 +46,12 @@ export default function OurTeamForm(props?: IOurTeamFormProps) {
     const { mutateAsync: delete_attachment } = useDeleteAttachmentMutation();
     const { mutateAsync: create_profile } = useCreateProfileMutation();
     const { mutateAsync: update_profile } = useUpdateProfileMutation()
-
+    const { data: roles, status: fetching_roles_status } = useGetRolesQuery()
 
     const isEditing = usePathname().includes("edit");
     const router = useRouter();
 
-    const defaultValues: FormValues = useMemo(() => ({ ...props?.data || {} as FormValues }), [props?.data])
+    const defaultValues: FormValues = useMemo(() => (props?.data ? { ...props?.data, role: props?.data?.role.id || "" } : {} as FormValues), [props?.data])
 
     const form = useForm<FormValues>({
         resolver: zodResolver(formSchema),
@@ -62,7 +64,7 @@ export default function OurTeamForm(props?: IOurTeamFormProps) {
                 id: props.data.id,
                 profile: {
                     name: values.name,
-                    role: values.role,
+                    role_id: values.role,
                     description: values.description,
                     attachment_id: avatar?.id
                 }
@@ -79,7 +81,7 @@ export default function OurTeamForm(props?: IOurTeamFormProps) {
         } else {
             create_profile({
                 name: values.name,
-                role: values.role,
+                role_id: values.role,
                 description: values.description,
                 attachment_id: avatar?.id
             }, {
@@ -145,15 +147,19 @@ export default function OurTeamForm(props?: IOurTeamFormProps) {
                             </FormItem>
                         )}>
                         </FormField>
-                        <FormField control={form.control} name='role' render={({ field }) => (
+                        <FormField control={form.control} name='role' disabled={fetching_roles_status === "error" || fetching_roles_status === "pending"} render={({ field }) => (
                             <FormItem className='w-full'>
                                 <FormLabel>{scopeT("ourteam.form.labels.role")}</FormLabel>
                                 <FormControl>
-                                    <Input
-                                        placeholder={scopeT("ourteam.form.labels.role")}
-                                        className="resize-none"
-                                        {...field}
-                                    />
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <SelectTrigger >
+                                            <SelectValue placeholder={scopeT("ourteam.form.labels.role")} />
+                                        </SelectTrigger>
+                                        <SelectContent className='bg-white'>
+                                            {fetching_roles_status === "success" && roles.data.map((role, index) => (<SelectItem key={role.id} value={role.id}>{role.name}</SelectItem>))}
+
+                                        </SelectContent>
+                                    </Select>
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
