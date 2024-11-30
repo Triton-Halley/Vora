@@ -20,18 +20,18 @@ export function useCreateCategoryMutation() {
 //         placeholderData: keepPreviousData
 //     })
 // }
-// export function useGetAllCategoryInfinite({
-//     page = 0
-// }: {
-//     page?: number
-// }) {
-//     return useInfiniteQuery({
-//         queryKey: ["get-categories-infinite", page],
-//         queryFn: ({ pageParam }) => get_all({ pageParam }),
-//         initialPageParam: 0,
-//         getNextPageParam: (lastPage) => lastPage.meta.page.hasNext ? lastPage.meta.page.nextPage : null
-//     })
-// }
+export function useGetAllCategoryInfinite({
+    page = 0
+}: {
+    page?: number
+}) {
+    return useInfiniteQuery({
+        queryKey: ["get-categories-infinite", page],
+        queryFn: ({ pageParam }) => get_all({ page: pageParam }),
+        initialPageParam: 0,
+        getNextPageParam: (lastPage) => lastPage.meta.page.hasNext ? lastPage.meta.page.nextPage : null
+    })
+}
 
 
 // export function useGetCategoryById(category_id: number) {

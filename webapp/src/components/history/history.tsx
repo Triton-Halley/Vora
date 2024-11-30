@@ -48,9 +48,9 @@ export default function HospitalHistory() {
         <div className='relative'>
             <div className='absolute w-[1px] h-full bg-black right-28 -translate-x-1 -z-10'></div>
             <div className='w-full h-full overflow-hidden flex flex-col gap-3  py-10 bg-transparent'>
-                {data.map((item) => {
+                {data.map((item, index) => {
 
-                    return <DetailBox {...item} />
+                    return <DetailBox {...item} key={`detail-box-key-${index}${item.year}`} />
                 })}
             </div>
         </div>

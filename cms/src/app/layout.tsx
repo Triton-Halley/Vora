@@ -4,9 +4,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { env } from "@/env.mjs";
 import Providers from "./providers";
-import Navigation from "@/components/cms/navigation/Navigation";
-import Header from "@/components/cms/Header";
-
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {

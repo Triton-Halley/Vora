@@ -360,7 +360,7 @@ export default function Register() {
         }, 4000)
       },
     })
-  }, [])
+  }, [create_pcr])
 
   const get_form = useCallback(() => {
     switch (state.state.current_step.uniqueId) {
@@ -512,9 +512,9 @@ export default function Register() {
           defaultValue={state.data}
         />;
       default:
-        // throw new Error("wrong unique Id");
+      // throw new Error("wrong unique Id");
     }
-  }, [create_pcr, state.data, state.state.current_step.uniqueId, step_back]);
+  }, [create_pcr, state.data, state.state.current_step.uniqueId, step_back, onSubmitRequest]);
 
   return (
     <div className="w-full flex justify-center my-10">

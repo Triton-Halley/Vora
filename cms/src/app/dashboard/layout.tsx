@@ -157,7 +157,7 @@ export default function RootLayout({
                       <Fragment key={item.name}>
                         {item?.childNav ? <NavigationSubmenu data={item} /> : <li >
                           <Link
-                            href={item.href}
+                            href={item.href || "#"}
                             className={classNames(
                               item.current
                                 ? 'bg-gray-800 text-white'
@@ -166,6 +166,7 @@ export default function RootLayout({
                             )}
                           >
                             <item.icon aria-hidden="true" className="h-6 w-6 shrink-0" />
+                            {/* @ts-ignore */}
                             {scopedT(`navigation.${item.name}`)}
                           </Link>
                         </li>}
@@ -192,7 +193,7 @@ export default function RootLayout({
                   <Fragment key={item.name}>
                     {item?.childNav ? <NavigationSubmenu data={item} /> : <li >
                       <Link
-                        href={item.href}
+                        href={item.href || "#"}
                         className={classNames(
                           item.current
                             ? 'bg-gray-800 text-white'
@@ -201,6 +202,7 @@ export default function RootLayout({
                         )}
                       >
                         <item.icon aria-hidden="true" className="h-6 w-6 shrink-0" />
+                        {/* @ts-ignore */}
                         {scopedT(`navigation.${item.name}`)}
                       </Link>
                     </li>}
