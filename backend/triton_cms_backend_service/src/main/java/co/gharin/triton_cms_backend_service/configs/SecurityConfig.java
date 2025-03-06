@@ -37,7 +37,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of(cms_url,client_url , "http://localhost:3001" , "http://localhost:3000","https://cms-almahdi.gharin.co/" ,"https://almahdi.gharin.co/"));
+        configuration.setAllowedOrigins(List.of(cms_url,client_url));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);

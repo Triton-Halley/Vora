@@ -5,6 +5,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,7 +16,7 @@ import java.util.UUID;
 @Service
 public class FileStorageService implements IFileStorageService {
 
-    private final static String storageServerTrash = "\\trash";
+    private final static String storageServerTrash = File.separator + "trash";
     private final String storageServerPath;
 
     public FileStorageService(@Value("${attachment_server_path}") String storageServerPath) {

@@ -119,6 +119,7 @@ public class ExceptionAdviceHandler {
         errorBody.put("status",500);
         errorBody.put("message","Something Wrong on Server Side Please Contact to Administrator");
         logger.error("error cause :" +ex.getMessage());
+        logger.error("error cause :" +ex.getMessage());
         return ResponseEntity.internalServerError().body(errorBody);
     }
 

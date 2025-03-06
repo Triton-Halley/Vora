@@ -64,7 +64,7 @@ public class AuthenticationController {
             cookie.setPath("/");
             cookie.setSecure(true);
             cookie.setHttpOnly(true);
-//            cookie.setDomain("gharin.co");
+            cookie.setDomain("miladlab.com");
             cookie.setAttribute("sameSite","None");
             response.addCookie(cookie);
 
