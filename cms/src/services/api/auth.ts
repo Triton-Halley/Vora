@@ -10,7 +10,8 @@ export async function check_auth(config?: AxiosRequestConfig) {
     const url = `${API_DOMAIN}${API_FOLDER}/${apiNamespace.public_interface}/auth/check-auth`;
     return await apiCall(url, {
         method: "GET",
-        ...config
+        ...config,
+        timeout:5000
     });
 }
 

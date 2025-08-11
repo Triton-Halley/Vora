@@ -13,7 +13,7 @@ import java.util.UUID;
 public interface IArticleRepository extends JpaRepository<Article , UUID> {
 
 
-    @Query("select a from Article a where a.deleted!=1")
+    @Query("select a from Article a where a.deleted!1")
     Page<Article> findAllNotDeleted(Pageable pageable);
 
     @Query("select a from Article a where a.deleted!=1 and a.status=1")

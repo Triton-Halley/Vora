@@ -6,6 +6,8 @@ import co.gharin.triton_cms_backend_service.services.database.attachments.IAttac
 import co.gharin.triton_cms_backend_service.services.uploading.IFileStorageService;
 import co.gharin.triton_cms_backend_service.services.utility.IUtilityFunctionsService;
 import jakarta.transaction.NotSupportedException;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,20 +17,11 @@ import java.util.Objects;
 import java.util.UUID;
 
 @RestController
-//interface
-//interface
-//interface
 @RequestMapping("/api/v1/interface/attachments/")
+@RequiredArgsConstructor
 public class AttachmentInterfaceController {
     private final IFileStorageService fileStorageService;
     private final IAttachmentsDBService attachmentsDBService;
-    private final IUtilityFunctionsService utilityFunctionsService;
-
-    public AttachmentInterfaceController(IFileStorageService fileStorageService, IAttachmentsDBService attachmentsDBService, IUtilityFunctionsService utilityFunctionsService) {
-        this.fileStorageService = fileStorageService;
-        this.attachmentsDBService = attachmentsDBService;
-        this.utilityFunctionsService = utilityFunctionsService;
-    }
 
     @PostMapping("/upload")
     public ResponseEntity<?> uploadAttachment(@RequestParam("file") MultipartFile file) throws IOException, NotSupportedException {

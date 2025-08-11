@@ -3,46 +3,56 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { check_auth } from './services/api/auth'
 import { AxiosRequestConfig } from 'axios';
-// This function can be marked `async` if using `await` inside
-export async function middleware(request: NextRequest) {
 
+export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     const pathname = url.pathname;
 
-    // Filter out Next.js internal paths
-    if (pathname.startsWith('/_next') || pathname.startsWith('/api')) {
+    // Public paths that don't need auth check
+    const publicPaths = ['/_next', '/api', '/favicon.ico', '/signin', '/forget-password'];
+    if (publicPaths.some(path => pathname.startsWith(path))) {
         return NextResponse.next();
     }
-    if (pathname.startsWith("/favicon.ico")) {
-        return NextResponse.next()
+
+    const token = request.cookies.get("token");
+
+    // If no token, redirect to signin
+    if (!token) {
+        return NextResponse.redirect(new URL("/signin", request.url));
     }
-    if (pathname === '/signin') {
-        return NextResponse.next();
-    }
-    if (pathname.startsWith('/forget-password')) {
-        return NextResponse.next();
-    }
-    let cookie = request.cookies.get("token")
-    // const request_url = request.nextUrl.pathname;
-    // console.log("tokens : ", cookie)
+
     try {
-        const cookie_config: AxiosRequestConfig = {
-            headers: {
-                Cookie: `token=${cookie?.value}`
+        // Only check auth if we're not already authenticated
+        const lastAuthCheck = request.cookies.get("last_auth_check");
+        const currentTime = Date.now();
+        
+        // Only check auth every 5 minutes
+        if (!lastAuthCheck || (currentTime - parseInt(lastAuthCheck.value)) > 300000) {
+            console.log("checking auth");
+            const cookie_config: AxiosRequestConfig = {
+                headers: {
+                    Cookie: `token=${token.value}`
+                }
             }
+            await check_auth(cookie_config);
+            
+            // Set last auth check time
+            const response = NextResponse.next();
+            response.cookies.set("last_auth_check", currentTime.toString());
+            return response;
         }
-        await check_auth(cookie_config);
-        if (pathname === "/") {
-            return NextResponse.redirect(new URL("/dashboard", request.url))
-        }
-        if (pathname === "/signin") {
+
+        // Handle root and signin redirects
+        if (pathname === "/" || pathname === "/signin") {
             return NextResponse.redirect(new URL("/dashboard", request.url));
         }
+
+        return NextResponse.next();
     } catch (e) {
-        console.error("middleware error : ", e)
-        if (pathname !== "/signin") {
-            return NextResponse.redirect(new URL("/signin", request.url));
-        }
+        console.error("middleware error : ", e);
+        // Clear the auth check cookie on error
+        const response = NextResponse.redirect(new URL("/signin", request.url));
+        response.cookies.delete("last_auth_check");
+        return response;
     }
-    return NextResponse.next();
 }

@@ -2,14 +2,18 @@ import axios, { AxiosError, AxiosHeaders, AxiosRequestConfig, AxiosResponse } fr
 import { safe, Safe } from "./stafe";
 import { toast } from "sonner";
 import { TResponseError } from "@/@types/type";
-
+// import { cookies } from 'next/headers';
+import { redirect } from "next/navigation";
 export async function myFetch<T = any>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
     try {
         return await axios<T>(url, { ...config, withCredentials: true, proxy: false });
     } catch (err) {
         if (err instanceof AxiosError) {
             const response = err.response?.data as TResponseError
-            // toast.error(response.message);
+            console.log("response : Status ", response.status)
+            if (response.status === 401) {
+                redirect("/signin")
+            }
             throw new Error(response?.message || err.message, { cause: err.cause });
         }
 
